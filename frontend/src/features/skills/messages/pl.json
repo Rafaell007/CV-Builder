@@ -1,0 +1,22 @@
+{
+  "masteryLevel": "Poziom: {level}",
+  "mastery": {
+    "NONE": "Brak poziomu",
+    "BEGINNER": "Początkujący",
+    "ELEMENTARY": "Podstawowy",
+    "INTERMEDIATE": "Średnio zaawansowany",
+    "ADVANCED": "Zaawansowany",
+    "EXPERT": "Ekspert"
+  },
+  "selection": {
+    "delete": "Usuń",
+    "cancel": "Anuluj"
+  },
+  "remove": {
+    "title": "Usuń umiejętności",
+    "message": "{count, plural, one {Czy na pewno chcesz usunąć # umiejętność?} few {Czy na pewno chcesz usunąć # umiejętności?} many {Czy na pewno chcesz usunąć # umiejętności?} other {Czy na pewno chcesz usunąć # umiejętności?}}",
+    "close": "Zamknij",
+    "confirm": "Potwierdź",
+    "cancel": "Anuluj"
+  }
+}

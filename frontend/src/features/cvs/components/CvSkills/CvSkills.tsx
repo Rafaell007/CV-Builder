@@ -2,6 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import { useMemo } from "react";
+import { groupSkillsByCategory, RemoveSkillsModal, SkillGroups } from "@/features/skills";
 import {
   AddIcon,
   Button,
@@ -12,14 +13,11 @@ import {
 } from "@/shared/components";
 import { AddCvSkillModal } from "./AddCvSkillModal";
 import styles from "./CvSkills.module.css";
-import { RemoveCvSkillsModal } from "./RemoveCvSkillsModal";
-import { SkillGroups } from "./SkillGroups";
 import { UpdateCvSkillModal } from "./UpdateCvSkillModal";
 import { useAddCvSkill } from "./useAddCvSkill";
 import { useCvSkills } from "./useCvSkills";
 import { useRemoveCvSkills } from "./useRemoveCvSkills";
 import { useUpdateCvSkill } from "./useUpdateCvSkill";
-import { groupSkillsByCategory } from "./utils";
 
 export interface CvSkillsProps {
   cvId: string;
@@ -32,6 +30,7 @@ export interface CvSkillsProps {
  */
 export function CvSkills({ cvId }: CvSkillsProps) {
   const t = useTranslations("cvs.skills");
+  const tSkills = useTranslations("skills.selection");
   const { skills, loading, failed, retry } = useCvSkills(cvId);
   const adding = useAddCvSkill(cvId);
   const updating = useUpdateCvSkill();
@@ -74,8 +73,8 @@ export function CvSkills({ cvId }: CvSkillsProps) {
       {removal.selecting ? (
         <SelectionToolbar
           count={removal.count}
-          removeLabel={t("selection.remove")}
-          cancelLabel={t("selection.cancel")}
+          removeLabel={tSkills("delete")}
+          cancelLabel={tSkills("cancel")}
           onRemove={removal.askToRemove}
           onCancel={removal.cancel}
         />
@@ -104,12 +103,12 @@ export function CvSkills({ cvId }: CvSkillsProps) {
 
       <AddCvSkillModal adding={adding} />
       <UpdateCvSkillModal updating={updating} />
-      <RemoveCvSkillsModal
+      <RemoveSkillsModal
         open={removal.confirming}
         count={removal.count}
         pending={removal.pending}
         onConfirm={() => void removal.confirm()}
-        onCancel={removal.cancelConfirm}
+        onCancel={removal.closeConfirm}
       />
     </div>
   );

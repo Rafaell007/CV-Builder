@@ -105,7 +105,7 @@ export const SelectionMode: Story = {
     await userEvent.click(canvas.getByRole("button", { name: /JavaScript/ }));
     await userEvent.click(canvas.getByRole("button", { name: /React/ }));
 
-    await expect(canvas.getByRole("button", { name: "Remove 2" })).toBeEnabled();
+    await expect(canvas.getByRole("button", { name: "Delete 2" })).toBeEnabled();
     await expect(canvas.getByRole("button", { name: /JavaScript/ })).toHaveAttribute(
       "aria-pressed",
       "true",
@@ -153,7 +153,7 @@ export const RemoveSkillsModal: Story = {
     await userEvent.click(canvas.getByRole("button", { name: "REMOVE SKILLS" }));
     await userEvent.click(canvas.getByRole("button", { name: /JavaScript/ }));
     await userEvent.click(canvas.getByRole("button", { name: /TypeScript/ }));
-    await userEvent.click(canvas.getByRole("button", { name: "Remove 2" }));
+    await userEvent.click(canvas.getByRole("button", { name: "Delete 2" }));
 
     const dialog = await within(document.body).findByRole("alertdialog", {
       name: "Remove skills",

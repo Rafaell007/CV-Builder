@@ -133,11 +133,11 @@ test.describe("CV Skills page, as a user", () => {
     await page.reload();
 
     await page.getByRole("button", { name: "REMOVE SKILLS" }).click();
-    await expect(page.getByRole("button", { name: "Remove", exact: true })).toBeDisabled();
+    await expect(page.getByRole("button", { name: "Delete", exact: true })).toBeDisabled();
     await skill(page, "TypeScript").click();
     await skill(page, "JavaScript").click();
     await expect(skill(page, "TypeScript")).toHaveAttribute("aria-pressed", "true");
-    await page.getByRole("button", { name: "Remove 2" }).click();
+    await page.getByRole("button", { name: "Delete 2" }).click();
     const confirm = page.getByRole("alertdialog", { name: "Remove skills" });
     await expect(confirm).toContainText("Are you sure you want to remove 2 skills?");
 
@@ -145,7 +145,7 @@ test.describe("CV Skills page, as a user", () => {
     await expect(confirm).toBeHidden();
     await expect(skill(page, "TypeScript")).toBeVisible();
 
-    await page.getByRole("button", { name: "Remove 2" }).click();
+    await page.getByRole("button", { name: "Delete 2" }).click();
     await confirm.getByRole("button", { name: "Confirm" }).click();
 
     await expect(confirm).toBeHidden();
@@ -173,7 +173,7 @@ test.describe("CV Skills page, as a user", () => {
 
     await expect(page.getByRole("button", { name: "ADD SKILL" })).toBeVisible();
     await page.getByRole("button", { name: "REMOVE SKILLS" }).click();
-    await expect(page.getByRole("button", { name: "Remove", exact: true })).toBeDisabled();
+    await expect(page.getByRole("button", { name: "Delete", exact: true })).toBeDisabled();
   });
 });
 

@@ -1,7 +1,7 @@
 import { useTranslations } from "next-intl";
 import { ConfirmModal } from "@/shared/components";
 
-export interface RemoveCvSkillsModalProps {
+export interface RemoveSkillsModalProps {
   open: boolean;
   /** How many skills are chosen. */
   count: number;
@@ -12,15 +12,18 @@ export interface RemoveCvSkillsModalProps {
   onCancel: () => void;
 }
 
-/** "Are you sure you want to remove {count} skills?" with CONFIRM and CANCEL (page 22, Remove Skills Modal). */
-export function RemoveCvSkillsModal({
+/**
+ * "Are you sure you want to remove {count} skills?" with CONFIRM and CANCEL (pages 12, 16 and 22, Remove Skills
+ * Modal).
+ */
+export function RemoveSkillsModal({
   open,
   count,
   pending,
   onConfirm,
   onCancel,
-}: RemoveCvSkillsModalProps) {
-  const t = useTranslations("cvs.skills.remove");
+}: RemoveSkillsModalProps) {
+  const t = useTranslations("skills.remove");
 
   return (
     <ConfirmModal

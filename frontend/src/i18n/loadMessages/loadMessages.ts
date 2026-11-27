@@ -11,6 +11,7 @@ import type resetPassword from "@/features/reset-password/messages/en.json";
 import type settings from "@/features/settings/messages/en.json";
 import type signIn from "@/features/sign-in/messages/en.json";
 import type signUp from "@/features/sign-up/messages/en.json";
+import type skills from "@/features/skills/messages/en.json";
 import type userDetails from "@/features/user-details/messages/en.json";
 import type users from "@/features/users/messages/en.json";
 import type verifyEmail from "@/features/verify-email/messages/en.json";
@@ -32,6 +33,7 @@ export type Messages = {
   settings: typeof settings;
   signIn: typeof signIn;
   signUp: typeof signUp;
+  skills: typeof skills;
   userDetails: typeof userDetails;
   users: typeof users;
   verifyEmail: typeof verifyEmail;
@@ -54,6 +56,7 @@ const loaders: Record<Locale, () => Promise<Messages>> = {
     settings: (await import("@/features/settings/messages/en.json")).default,
     signIn: (await import("@/features/sign-in/messages/en.json")).default,
     signUp: (await import("@/features/sign-up/messages/en.json")).default,
+    skills: (await import("@/features/skills/messages/en.json")).default,
     userDetails: (await import("@/features/user-details/messages/en.json")).default,
     users: (await import("@/features/users/messages/en.json")).default,
     verifyEmail: (await import("@/features/verify-email/messages/en.json")).default,
@@ -72,6 +75,7 @@ const loaders: Record<Locale, () => Promise<Messages>> = {
     settings: (await import("@/features/settings/messages/pl.json")).default,
     signIn: (await import("@/features/sign-in/messages/pl.json")).default,
     signUp: (await import("@/features/sign-up/messages/pl.json")).default,
+    skills: (await import("@/features/skills/messages/pl.json")).default,
     userDetails: (await import("@/features/user-details/messages/pl.json")).default,
     users: (await import("@/features/users/messages/pl.json")).default,
     verifyEmail: (await import("@/features/verify-email/messages/pl.json")).default,

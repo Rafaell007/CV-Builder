@@ -1,24 +1,28 @@
-import type { CvSkillGroup, CvSkillItem } from "../cvSkills.types";
+import type { SkillGroup, SkillListItem } from "../../skills.types";
 import styles from "./SkillGroups.module.css";
 import { SkillItem } from "./SkillItem/SkillItem";
 
-export interface SkillGroupsProps {
-  groups: readonly CvSkillGroup[];
+export interface SkillGroupsProps<TSkill extends SkillListItem> {
+  groups: readonly SkillGroup<TSkill>[];
   /** Selection mode: a press on a skill chooses it instead of opening the Update skill modal. */
   selecting: boolean;
   selectedIds: readonly string[];
-  onOpen: (skill: CvSkillItem) => void;
-  onToggle: (id: string) => void;
+  /** Opens the Update skill modal. Leave out `onOpen` and `onToggle` for a read-only list (no buttons). */
+  onOpen?: ((skill: TSkill) => void) | undefined;
+  onToggle?: ((id: string) => void) | undefined;
 }
 
-/** The skills under the names of their categories. Only categories that hold a skill are in `groups`. */
-export function SkillGroups({
+/**
+ * The skills under the names of their categories. Only categories that hold a skill are in `groups`. Used by the
+ * Skills page, the Skills tab of a user and the Skills tab of a CV.
+ */
+export function SkillGroups<TSkill extends SkillListItem>({
   groups,
   selecting,
   selectedIds,
   onOpen,
   onToggle,
-}: SkillGroupsProps) {
+}: SkillGroupsProps<TSkill>) {
   return (
     <div className={styles.groups}>
       {groups.map((group) => (

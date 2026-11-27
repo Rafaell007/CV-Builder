@@ -1,9 +1,11 @@
-import { MASTERY_LEVELS } from "../../cvSkills.constants";
-import type { CvSkillMastery } from "../../cvSkills.types";
+import { MASTERY_LEVELS } from "../../../skills.constants";
+import type { SkillMastery } from "../../../skills.types";
 import styles from "./MasteryBar.module.css";
 
 export interface MasteryBarProps {
-  level: CvSkillMastery;
+  level: SkillMastery;
+  /** The skill is chosen in the selection mode: the whole bar turns one grey (Figma, REMOVE SKILLS frames). */
+  selected?: boolean;
 }
 
 /**
@@ -11,11 +13,14 @@ export interface MasteryBarProps {
  * so the bar is hidden from them. The level `NONE` (No mastery) is not in `MASTERY_LEVELS` on purpose: it shows the
  * empty grey bar. An unknown level (a new backend value) looks the same, not a broken page.
  */
-export function MasteryBar({ level }: MasteryBarProps) {
+export function MasteryBar({ level, selected = false }: MasteryBarProps) {
   const found = MASTERY_LEVELS.find((item) => item.level === level);
 
   return (
-    <span className={`${styles.bar} ${found ? styles[found.tone] : ""}`} aria-hidden="true">
+    <span
+      className={`${styles.bar} ${found ? styles[found.tone] : ""} ${selected ? styles.selected : ""}`}
+      aria-hidden="true"
+    >
       <span className={styles.fill} style={{ width: `${found?.percent ?? 0}%` }} />
     </span>
   );

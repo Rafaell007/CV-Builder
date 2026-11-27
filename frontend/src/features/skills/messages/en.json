@@ -1,0 +1,22 @@
+{
+  "masteryLevel": "Mastery: {level}",
+  "mastery": {
+    "NONE": "No mastery",
+    "BEGINNER": "Beginner",
+    "ELEMENTARY": "Elementary",
+    "INTERMEDIATE": "Intermediate",
+    "ADVANCED": "Advanced",
+    "EXPERT": "Expert"
+  },
+  "selection": {
+    "delete": "Delete",
+    "cancel": "Cancel"
+  },
+  "remove": {
+    "title": "Remove skills",
+    "message": "{count, plural, one {Are you sure you want to remove # skill?} other {Are you sure you want to remove # skills?}}",
+    "close": "Close",
+    "confirm": "Confirm",
+    "cancel": "Cancel"
+  }
+}

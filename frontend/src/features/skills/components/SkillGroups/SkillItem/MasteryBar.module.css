@@ -41,3 +41,10 @@
   --mastery-fill: var(--color-mastery-error);
   --mastery-track: var(--color-mastery-error-track);
 }
+
+/* Selection mode, chosen skill (Figma REMOVE SKILLS › 768w): fill and track are one grey, #AEAEAE / #454545 at 90%,
+   the same values as the neutral track. Last in the file, so it wins over the level colour. */
+.selected {
+  --mastery-fill: var(--color-mastery-neutral-track);
+  --mastery-track: var(--color-mastery-neutral-track);
+}
