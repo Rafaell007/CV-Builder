@@ -6,7 +6,7 @@ The skills of a user (PLAN.md S6.4, D13, D16): the Skills tab of User Details an
   - `userSkills(userId)` returns `[UserSkill]`: `id` (the link), `userId`, `skillId` (the catalog skill), `name`, `category { id name type }`, `mastery`, `createdAt`, `updatedAt`. The list is flat, sorted by category name, then skill name, then id; the page groups it by category (same shape as `cvSkills`). A user has few skills, so there is no paging.
   - `addUserSkill(input: { userId, skillId, mastery })` and `updateUserSkill(input: { id, mastery })` return the `UserSkill`. The skill of a link cannot change, only the mastery (page doc: the Skill field is disabled).
   - `removeUserSkills(input: { userId, ids })` returns `true`. 1 to 100 different link ids (`MAX_REMOVED_USER_SKILLS`).
-- **No "available skills" query.** The Add modal takes the catalog from `skills` and hides the skills the user already has. The page doc calls that a UI optimization; the backend still refuses a duplicate.
+- **No "available skills" query.** The Add modal takes the catalog from `skillOptions` (skills module, open to every signed-in user; `skills` is admin only) and hides the skills the user already has. The page doc calls that a UI optimization; the backend still refuses a duplicate.
 - **Mastery:** `BEGINNER` to `EXPERT` (`USER_SKILL_MASTERY_LEVELS`). `NONE` is in the shared `Mastery` enum only for the skills of a CV, so a user skill refuses it (`BAD_USER_INPUT` on `mastery`). The mastery names of the Skills page doc (Novice, Competent…) are not used: PLAN.md §8 and the user skills page doc say Beginner to Expert.
 - **Who:**
   - Reading: every signed-in user, for any user (an employee may view other profiles). No verified email needed.
