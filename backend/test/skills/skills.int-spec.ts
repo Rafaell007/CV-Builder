@@ -10,6 +10,7 @@ import type { GraphQLBody } from "../support/graphql-request";
 const SIGN_IN = `mutation ($input: SignInInput!) { signIn(input: $input) { id } }`;
 
 const SKILLS = `{ skills { id name } }`;
+const OPTIONS = `{ skillOptions { id name category { id name type } } }`;
 const CATALOG = `query ($search: String, $sort: SortInput, $page: PageInput) {
   skillCatalog(search: $search, sort: $sort, page: $page) {
     items { id name category { id name type } }
@@ -130,6 +131,32 @@ describe("skills", () => {
       });
 
       await expect(prisma.skill.count()).resolves.toBe(0);
+    });
+
+    it("skillOptions refuses a visitor who is not signed in", async () => {
+      const { body } = await graphqlRequest(app, OPTIONS);
+
+      expect(body.errors?.[0]?.extensions.code).toBe("UNAUTHENTICATED");
+    });
+  });
+
+  describe("skillOptions", () => {
+    it("lists every skill with its category for a user who is not an admin, by name", async () => {
+      const typeScriptId = await createSkill("TypeScript");
+      const viteId = await createSkill("Vite", tools.id);
+      const reactId = await createSkill("React");
+
+      const { body } = await graphqlRequest(app, OPTIONS, { cookies: user });
+
+      expect(body).toEqual({
+        data: {
+          skillOptions: [
+            { id: reactId, name: "React", category: frontend },
+            { id: typeScriptId, name: "TypeScript", category: frontend },
+            { id: viteId, name: "Vite", category: tools },
+          ],
+        },
+      });
     });
   });
 
