@@ -1,5 +1,8 @@
 import type { SkillMastery } from "./skills.types";
 
+/** The backend `reason` of a `FORBIDDEN` answer when the email of the signed-in user is not verified yet (D16). */
+export const EMAIL_NOT_VERIFIED_REASON = "EMAIL_NOT_VERIFIED";
+
 /** The colour of the bar (a theme token, so Light and Dark both work). Figma: grey, blue, green, yellow, red. */
 export type MasteryTone = "neutral" | "info" | "success" | "warning" | "error";
 

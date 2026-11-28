@@ -18,5 +18,43 @@
     "close": "Close",
     "confirm": "Confirm",
     "cancel": "Cancel"
+  },
+  "user": {
+    "add": {
+      "errors": {
+        "conflict": "This skill is already in the list",
+        "invalid": "This skill is not in the catalog any more",
+        "notFound": "This user does not exist any more.",
+        "forbidden": "You are not allowed to change the skills of this user.",
+        "notVerified": "Verify your email to change skills.",
+        "concurrentChange": "Someone changed these skills at the same time. Try again.",
+        "failed": "Something went wrong. Please try again later"
+      },
+      "success": {
+        "title": "Skill added",
+        "text": "{name} was added."
+      }
+    },
+    "update": {
+      "errors": {
+        "notFound": "This skill is not in the list any more. The list was updated.",
+        "forbidden": "You are not allowed to change the skills of this user.",
+        "notVerified": "Verify your email to change skills.",
+        "concurrentChange": "Someone changed these skills at the same time. Try again.",
+        "failed": "Something went wrong. Please try again later"
+      },
+      "success": {
+        "title": "Skill updated",
+        "text": "{name} was saved."
+      }
+    },
+    "remove": {
+      "failedTitle": "Could not remove the skills",
+      "failedText": "Something went wrong. Please try again.",
+      "notFound": "Some of these skills are not in the list any more. The list was updated.",
+      "forbidden": "You are not allowed to change the skills of this user.",
+      "notVerified": "Verify your email to change skills.",
+      "concurrentChange": "Someone changed these skills at the same time. Try again."
+    }
   }
 }

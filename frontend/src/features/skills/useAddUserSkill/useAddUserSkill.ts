@@ -1,0 +1,109 @@
+"use client";
+
+import { useApolloClient, useMutation } from "@apollo/client/react";
+import { useTranslations } from "next-intl";
+import { useRef, useState } from "react";
+import { useToast } from "@/shared/components";
+import { AddUserSkillDocument, UserSkillsDocument } from "@/shared/graphql";
+import type { UserSkillMastery } from "../skills.types";
+import { useSkillOptions } from "../useSkillOptions";
+import { readUserSkillFailure, type UserSkillFailure } from "../utils";
+
+/** The failures that belong to the Skill field; the others belong to the whole modal. */
+const FIELD_ERRORS: readonly UserSkillFailure[] = ["conflict", "invalid"];
+
+/**
+ * The Add skill flow of a user: the open state of the modal, the chosen skill and mastery, the options and the
+ * `addUserSkill` request (docs/pages/16-skills-page.md, Add Skill Modal). Both fields are required and start empty,
+ * so ADD (`canSave`) is possible only when both are chosen. The options are the catalog without the skills the user
+ * has (`assignedSkillIds`); the backend still refuses a duplicate. A failed request keeps the values. Only a successful
+ * request closes the modal; the skill appears in the list when the backend has answered and the list is loaded again.
+ */
+export function useAddUserSkill(userId: string, assignedSkillIds: readonly string[]) {
+  const t = useTranslations("skills.user.add");
+  const toast = useToast();
+  const client = useApolloClient();
+  const [isOpen, setIsOpen] = useState(false);
+  const [skillId, setSkillId] = useState("");
+  // "" is nothing chosen yet: a user skill always has a level, so there is no "No mastery".
+  const [mastery, setMastery] = useState<UserSkillMastery | "">("");
+  const [error, setError] = useState<UserSkillFailure | undefined>();
+  const catalog = useSkillOptions(isOpen);
+  const [addUserSkill, { loading }] = useMutation(AddUserSkillDocument);
+
+  // A ref changes at once, `loading` only after the next render: two calls in the same tick cannot both pass.
+  const sending = useRef(false);
+
+  const options = catalog.options?.filter((option) => !assignedSkillIds.includes(option.id));
+  const canSave = skillId !== "" && mastery !== "" && !loading;
+
+  function open() {
+    setSkillId("");
+    setMastery("");
+    setError(undefined);
+    setIsOpen(true);
+  }
+
+  function select(id: string) {
+    setSkillId(id);
+    setError(undefined);
+  }
+
+  function selectMastery(next: UserSkillMastery) {
+    setMastery(next);
+    setError(undefined);
+  }
+
+  async function submit() {
+    if (skillId === "" || mastery === "" || sending.current) return;
+    sending.current = true;
+    try {
+      const { data } = await addUserSkill({
+        variables: { input: { userId, skillId, mastery } },
+        // The list loads again for the new skill; the backend decides its place in the category.
+        refetchQueries: [UserSkillsDocument],
+      });
+      setIsOpen(false);
+      toast.success({
+        title: t("success.title"),
+        description: t("success.text", { name: data?.addUserSkill.name ?? "" }),
+      });
+    } catch (failure) {
+      const kind = readUserSkillFailure(failure);
+      // Nothing resets the chosen values here, so they stay.
+      setError(kind);
+      // The user has the skill already (another tab): load the list again, so the option leaves the select.
+      if (kind === "conflict") void client.refetchQueries({ include: [UserSkillsDocument] });
+      // The skill left the catalog: load the options again.
+      if (kind === "invalid") catalog.retry();
+    } finally {
+      sending.current = false;
+    }
+  }
+
+  const fieldError =
+    error !== undefined && FIELD_ERRORS.includes(error) ? t(`errors.${error}`) : undefined;
+  const generalError =
+    error !== undefined && fieldError === undefined ? t(`errors.${error}`) : undefined;
+
+  return {
+    isOpen,
+    open,
+    setOpen: setIsOpen,
+    skillId,
+    select,
+    mastery,
+    selectMastery,
+    submit,
+    canSave,
+    pending: loading,
+    options,
+    optionsLoading: catalog.loading,
+    optionsFailed: catalog.failed,
+    retryOptions: catalog.retry,
+    fieldError,
+    generalError,
+  };
+}
+
+export type UseAddUserSkillResult = ReturnType<typeof useAddUserSkill>;

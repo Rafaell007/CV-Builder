@@ -18,5 +18,43 @@
     "close": "Zamknij",
     "confirm": "Potwierdź",
     "cancel": "Anuluj"
+  },
+  "user": {
+    "add": {
+      "errors": {
+        "conflict": "Ta umiejętność jest już na liście",
+        "invalid": "Tej umiejętności nie ma już w katalogu",
+        "notFound": "Ten użytkownik już nie istnieje.",
+        "forbidden": "Nie masz uprawnień do zmiany umiejętności tego użytkownika.",
+        "notVerified": "Potwierdź swój adres e-mail, aby zmieniać umiejętności.",
+        "concurrentChange": "Ktoś zmienił te umiejętności w tym samym czasie. Spróbuj ponownie.",
+        "failed": "Coś poszło nie tak. Spróbuj ponownie później"
+      },
+      "success": {
+        "title": "Dodano umiejętność",
+        "text": "Umiejętność {name} została dodana."
+      }
+    },
+    "update": {
+      "errors": {
+        "notFound": "Tej umiejętności nie ma już na liście. Lista została odświeżona.",
+        "forbidden": "Nie masz uprawnień do zmiany umiejętności tego użytkownika.",
+        "notVerified": "Potwierdź swój adres e-mail, aby zmieniać umiejętności.",
+        "concurrentChange": "Ktoś zmienił te umiejętności w tym samym czasie. Spróbuj ponownie.",
+        "failed": "Coś poszło nie tak. Spróbuj ponownie później"
+      },
+      "success": {
+        "title": "Zaktualizowano umiejętność",
+        "text": "Umiejętność {name} została zapisana."
+      }
+    },
+    "remove": {
+      "failedTitle": "Nie udało się usunąć umiejętności",
+      "failedText": "Coś poszło nie tak. Spróbuj ponownie.",
+      "notFound": "Niektórych z tych umiejętności nie ma już na liście. Lista została odświeżona.",
+      "forbidden": "Nie masz uprawnień do zmiany umiejętności tego użytkownika.",
+      "notVerified": "Potwierdź swój adres e-mail, aby zmieniać umiejętności.",
+      "concurrentChange": "Ktoś zmienił te umiejętności w tym samym czasie. Spróbuj ponownie."
+    }
   }
 }
