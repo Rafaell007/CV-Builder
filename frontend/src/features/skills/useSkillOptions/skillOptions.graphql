@@ -1,0 +1,12 @@
+# Every catalog skill with its category, by name: the options of the Add skill modal. Any signed-in user.
+# The modal hides the skills the user already has; the backend still refuses a duplicate (CONFLICT).
+query SkillOptions {
+  skillOptions {
+    id
+    name
+    category {
+      id
+      name
+    }
+  }
+}

@@ -1,0 +1,16 @@
+# The skills of one user for the Skills page and the user Skills tab. Every signed-in user may read them.
+# The list is ordered by category name, then skill name, so the page only groups it (docs/pages/16-skills-page.md).
+# An unknown user answers NOT_FOUND.
+query UserSkills($userId: ID!) {
+  userSkills(userId: $userId) {
+    id
+    userId
+    skillId
+    name
+    mastery
+    category {
+      id
+      name
+    }
+  }
+}
