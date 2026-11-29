@@ -7,19 +7,22 @@ import {
 import { waitForHydration } from "../support/hydration";
 import { serverRows } from "../support/serverRows";
 import { ADMIN_EMAIL, signIn, USER_EMAIL } from "../support/signIn";
+import { addUserLanguagesByName } from "../support/userLanguages";
+import { createUser, deleteUsersByName } from "../support/users";
 
 // The Languages page is the shared CatalogPage (support/catalogPage.ts tests it with Departments and Positions) with
 // two more columns, an ISO sort and a three-field form, so it has its own spec. The seed
 // (backend/prisma/seed/catalogs.data.ts) has 12 languages, more than one page. The tests of this file run one after
 // another: the tests that add languages remove them in `afterEach`, so the list checks never see them.
-// Not here: the "in use" delete. No API gives a user a language yet, so this file cannot make a language in use
-// without touching seed data; Languages.test.tsx and the backend tests cover it (catalogs README).
+// The "in use" delete makes its own user and language, so it never presses Confirm on seed data.
 
 const PAGE_SIZE = 10;
 // Every language these tests make has this text in its name or an ISO code that starts with ISO_PREFIX (no seed
 // language does), so `afterEach` can remove all of them, also the "ENGLISH" one a failed letter-case test would leave.
 const PREFIX = "E2E Language";
 const ISO_PREFIX = "Q";
+// The last name of the user that holds a language; also the text that finds the user again for the cleanup.
+const USER_LAST_NAME = "E2ELanguageHolder";
 
 const search = (page: Page) => page.getByRole("searchbox", { name: "Search languages" });
 const columnHeader = (page: Page, name: string) =>
@@ -147,6 +150,8 @@ test.describe("languages, create, update and delete", () => {
   });
 
   test.afterEach(async ({ context }) => {
+    // The user first: a language that a user holds cannot be deleted (D18).
+    await deleteUsersByName(context, USER_LAST_NAME);
     await deleteLanguagesByName(context, PREFIX);
     await deleteLanguagesByIsoPrefix(context, ISO_PREFIX);
   });
@@ -238,5 +243,27 @@ test.describe("languages, create, update and delete", () => {
 
     await expect(confirmDialog(page)).toBeHidden();
     await expect(page.getByText("No languages found")).toBeVisible();
+  });
+
+  test("shows the in-use text inside the modal and keeps the row when a user has the language", async ({
+    context,
+    page,
+  }) => {
+    const name = `${PREFIX} In use`;
+    await createLanguage(context, { name, iso: "QF", nativeName: "In use" });
+    const userId = await createUser(context, { firstName: "Lena", lastName: USER_LAST_NAME });
+    await addUserLanguagesByName(context, userId, [[name, "B2"]]);
+    await find(page, name);
+
+    await openRowMenu(page, name, "Delete");
+    await confirmDialog(page).getByRole("button", { name: "Confirm" }).click();
+
+    await expect(confirmDialog(page).getByRole("alert")).toHaveText(
+      "Language cannot be deleted because it is currently in use",
+    );
+    await confirmDialog(page).getByRole("button", { name: "Cancel" }).click();
+
+    await expect(confirmDialog(page)).toBeHidden();
+    await expect(row(page, name)).toHaveCount(1);
   });
 });

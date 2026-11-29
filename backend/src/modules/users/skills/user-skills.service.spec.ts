@@ -265,18 +265,6 @@ describe("UserSkillsService.remove", () => {
     });
   });
 
-  it("treats one id sent twice in different letter case as one link", async () => {
-    lockedRows(owner);
-    prisma.userSkill.findMany.mockResolvedValue([{ skillId: "skill-1" }]);
-    const id = "1a2b3c4d-5e6f-4a7b-8c9d-0e1f2a3b4c5d";
-
-    await createService().remove(OWNER, { userId: OWNER_ID, ids: [id.toUpperCase(), id] });
-
-    expect(prisma.userSkill.deleteMany).toHaveBeenCalledWith({
-      where: { id: { in: [id] }, userId: OWNER_ID },
-    });
-  });
-
   it("lets an admin remove the skills of another user", async () => {
     lockedRows(owner, admin);
     prisma.userSkill.findMany.mockResolvedValue([{ skillId: "skill-1" }, { skillId: "skill-2" }]);

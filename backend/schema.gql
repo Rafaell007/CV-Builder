@@ -17,6 +17,12 @@ input AddCvSkillInput {
   skillId: ID!
 }
 
+input AddUserLanguageInput {
+  languageId: ID!
+  proficiency: Proficiency!
+  userId: ID!
+}
+
 input AddUserSkillInput {
   mastery: Mastery!
   skillId: ID!
@@ -218,6 +224,7 @@ enum Mastery {
 type Mutation {
   addCvProject(input: AddCvProjectInput!): CvProject!
   addCvSkill(input: AddCvSkillInput!): CvSkill!
+  addUserLanguage(input: AddUserLanguageInput!): UserLanguage!
   addUserSkill(input: AddUserSkillInput!): UserSkill!
   changePassword(input: ChangePasswordInput!): Boolean!
   createCv(input: CreateCvInput!): Cv!
@@ -238,6 +245,7 @@ type Mutation {
   refresh: Boolean!
   removeCvProjects(input: RemoveCvProjectsInput!): Boolean!
   removeCvSkills(input: RemoveCvSkillsInput!): Boolean!
+  removeUserLanguages(input: RemoveUserLanguagesInput!): Boolean!
   removeUserSkills(input: RemoveUserSkillsInput!): Boolean!
   resendVerificationCode: Boolean!
   resetPassword(input: ResetPasswordInput!): Boolean!
@@ -254,6 +262,7 @@ type Mutation {
   updateProject(input: UpdateProjectInput!): Project!
   updateSkill(input: UpdateSkillInput!): Skill!
   updateUser(input: UpdateUserInput!): User!
+  updateUserLanguage(input: UpdateUserLanguageInput!): UserLanguage!
   updateUserSkill(input: UpdateUserSkillInput!): UserSkill!
   verifyEmail(input: VerifyEmailInput!): SessionUser!
 }
@@ -317,6 +326,7 @@ type Query {
   departments(page: PageInput! = {number: 1, size: 10}, search: String, sort: SortInput): DepartmentPage!
   exportCvPdf(cvId: ID!, locale: String = "en"): CvPdf!
   health: Health!
+  languageOptions: [Language!]!
   languages(page: PageInput! = {number: 1, size: 10}, search: String, sort: SortInput): LanguagePage!
   me: SessionUser
   positionOptions: [Position!]!
@@ -328,6 +338,7 @@ type Query {
   skillOptions: [Skill!]!
   skills: [EnvironmentSkill!]!
   user(id: ID!): User!
+  userLanguages(userId: ID!): [UserLanguage!]!
   userSkills(userId: ID!): [UserSkill!]!
   users(page: PageInput! = {number: 1, size: 10}, search: String, sort: SortInput): UserPage!
 }
@@ -340,6 +351,11 @@ input RemoveCvProjectsInput {
 input RemoveCvSkillsInput {
   cvId: ID!
   ids: [ID!]!
+}
+
+input RemoveUserLanguagesInput {
+  ids: [ID!]!
+  userId: ID!
 }
 
 input RemoveUserSkillsInput {
@@ -474,6 +490,11 @@ input UpdateUserInput {
   role: Role!
 }
 
+input UpdateUserLanguageInput {
+  id: ID!
+  proficiency: Proficiency!
+}
+
 input UpdateUserSkillInput {
   id: ID!
   mastery: Mastery!
@@ -489,6 +510,16 @@ type User {
   lastName: String
   position: Position
   role: Role!
+}
+
+type UserLanguage {
+  createdAt: DateTime!
+  id: ID!
+  languageId: ID!
+  name: String!
+  proficiency: Proficiency!
+  updatedAt: DateTime!
+  userId: ID!
 }
 
 type UserPage {

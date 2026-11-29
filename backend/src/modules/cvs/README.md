@@ -75,7 +75,7 @@ The read model of the CV preview page, in `cv-preview/`: `cv-preview.service.ts`
   - Domains: the domains of the CV projects, each once.
 - **Period:** `MM.YYYY – MM.YYYY`, or `MM.YYYY – Till now` (`MM.YYYY – obecnie` for `locale: pl`) when the project has no end date. The words are in `cv-locale.ts` (`OPEN_PERIOD_WORDS`), together with the list of languages (`CV_LOCALES`), and the preview and the PDF both use them. The separator is an en dash. `startDate` and `endDate` are also returned for the client.
 - **Empty values:** a project without roles gives `[]`. A project without responsibilities gives `null`.
-- **Proficiency enum:** the Prisma enum is registered for GraphQL in `cv-preview/models/proficiency.enum.ts`, because the CV preview is the first type that uses it. If a languages module registers it later, merge the two registrations. Registering the same name twice breaks the schema.
+- **Proficiency enum:** the Prisma enum is registered for GraphQL in `models/proficiency.enum.ts` of the languages module, shared by the CV preview and the languages of a user. Register it only there: registering the same name twice breaks the schema.
 - **Tests:** specs next to the code (`cv-preview.service.spec.ts`, `cv-preview.resolver.spec.ts` and one spec per calculation). `backend/test/cvs/cv-preview.int-spec.ts` runs over HTTP against the test database. It takes the years from the real current date, because the test app uses the system clock.
 - **Docs:** [CV preview page](../../../../docs/pages/24-cv-preview-page.md) · [PLAN.md](../../../../PLAN.md)
 

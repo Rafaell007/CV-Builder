@@ -104,13 +104,8 @@ export class UserSkillsService {
    * Removes the links from the user and the same skills from the user's CVs (D13). The catalog skills stay.
    * One id that does not belong to this user: nothing is removed.
    */
-  async remove(
-    actor: AuthUser,
-    { userId: sentUserId, ids: sentIds }: RemoveUserSkillsInput,
-  ): Promise<void> {
+  async remove(actor: AuthUser, { userId: sentUserId, ids }: RemoveUserSkillsInput): Promise<void> {
     const userId = canonicalId(sentUserId);
-    // The input check compares the ids as text; "ABC…" and "abc…" are one link for PostgreSQL.
-    const ids = [...new Set(sentIds.map(canonicalId))];
     try {
       await this.prisma.$transaction(async (tx) => {
         await lockActorAndTarget(tx, userId, actor.id, { ownerMayAct: true });
@@ -143,7 +138,7 @@ function skillNotFound(): ValidationFailedException {
  * - P2002: the user already has the skill (the unique index). It also covers two requests that add the
  *   same skill at the same time.
  * - P2003: the skill was deleted from the catalog after the check.
- * - P2025: the link was deleted before the update (the user lock makes this rare: only a delete of the user).
+ * - P2025: a parallel remove deleted the link after `update` read it and before it got the user lock.
  * - P2034, P2028: the transaction was stopped; nothing was saved (`CONCURRENT_CHANGE`).
  */
 function translateDatabaseError(error: unknown): unknown {

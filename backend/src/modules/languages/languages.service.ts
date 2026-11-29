@@ -28,6 +28,14 @@ function failedUniqueIndex(error: Prisma.PrismaClientKnownRequestError): string 
 export class LanguagesService {
   constructor(private readonly prisma: PrismaService) {}
 
+  /** Every language, ordered by name, then id: the options of the Add language modal of a user. */
+  listOptions(): Promise<Language[]> {
+    return this.prisma.language.findMany({
+      select: LANGUAGE_SELECT,
+      orderBy: [{ name: "asc" }, { id: "asc" }],
+    });
+  }
+
   async list({ search, sort, page }: ListArgs): Promise<LanguagePage> {
     const { field, direction } = resolveSort(sort, SORT_FIELDS, {
       field: "name",
