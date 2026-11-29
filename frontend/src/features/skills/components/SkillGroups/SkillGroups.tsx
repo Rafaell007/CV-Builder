@@ -1,3 +1,5 @@
+"use client";
+
 import type { SkillGroup, SkillListItem } from "../../skills.types";
 import styles from "./SkillGroups.module.css";
 import { SkillItem } from "./SkillItem/SkillItem";

@@ -1,0 +1,11 @@
+/* Space above the first category: desktop 32 (estimate from the 1440 screenshot of /skills), tablet 24 (Figma SKILLS ›
+   768w). Keep 1023.98px in sync with DESKTOP_MIN_WIDTH. */
+.page {
+  padding: var(--space-8) 0 var(--space-6);
+}
+
+@media (max-width: 1023.98px) {
+  .page {
+    padding-top: var(--space-6);
+  }
+}
