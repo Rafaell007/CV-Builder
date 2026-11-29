@@ -11,6 +11,7 @@ const FIELDS = "id name iso nativeName";
 const LIST = `query ($search: String, $sort: SortInput, $page: PageInput) {
   languages(search: $search, sort: $sort, page: $page) { items { ${FIELDS} } total }
 }`;
+const OPTIONS = `{ languageOptions { ${FIELDS} } }`;
 const CREATE = `mutation ($input: CreateLanguageInput!) { createLanguage(input: $input) { ${FIELDS} } }`;
 const UPDATE = `mutation ($input: UpdateLanguageInput!) { updateLanguage(input: $input) { ${FIELDS} } }`;
 const DELETE = `mutation ($id: ID!) { deleteLanguage(id: $id) }`;
@@ -94,6 +95,32 @@ describe("languages", () => {
       await graphqlRequest(app, CREATE, { cookies: user, variables: { input: GERMAN } });
 
       await expect(prisma.language.count()).resolves.toBe(0);
+    });
+
+    it("languageOptions refuses a visitor who is not signed in", async () => {
+      const { body } = await graphqlRequest(app, OPTIONS);
+
+      expect(body.errors?.[0]?.extensions.code).toBe("UNAUTHENTICATED");
+    });
+  });
+
+  describe("languageOptions", () => {
+    it("lists every language for a user who is not an admin, by name", async () => {
+      const polishId = await createLanguage(POLISH);
+      const englishId = await createLanguage(ENGLISH);
+      const germanId = await createLanguage(GERMAN);
+
+      const { body } = await graphqlRequest(app, OPTIONS, { cookies: user });
+
+      expect(body).toEqual({
+        data: {
+          languageOptions: [
+            { id: englishId, ...ENGLISH },
+            { id: germanId, ...GERMAN },
+            { id: polishId, ...POLISH },
+          ],
+        },
+      });
     });
   });
 
