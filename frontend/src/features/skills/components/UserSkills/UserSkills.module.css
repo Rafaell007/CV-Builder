@@ -1,0 +1,51 @@
+/* Values: tablet from Figma SKILLS / USER SKILLS › 768w (2026-11-27); desktop as CV Skills (the 1440 screenshot of
+   /skills has the same block and buttons). The page that shows this block sets the space above it. */
+.block {
+  display: flex;
+  flex-direction: column;
+  gap: 52px;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 852px;
+  margin: 0 auto;
+}
+
+/* Two 220 × 40 buttons 16 apart, the right one ends 24 before the right edge of the block. */
+.actions {
+  display: flex;
+  gap: var(--space-4);
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: var(--space-6);
+}
+
+/* Icon and text are centred, 16 apart. Two classes, so the size wins over the shared Button. */
+.actions .action {
+  gap: var(--space-4);
+  min-width: 220px;
+  height: var(--space-10);
+  padding: 0 var(--space-3);
+}
+
+/* Tablet (keep 1023.98px in sync with DESKTOP_MIN_WIDTH): a 64 high sticky bar, its 48 high buttons 12 apart and flush
+   right, 24 under the last row (16 + the 8 inside the bar). Figma blurs what is behind the bar; a solid page background
+   keeps the buttons readable, as in the shared SelectionToolbar. */
+@media (max-width: 1023.98px) {
+  .block {
+    gap: var(--space-4);
+  }
+
+  .actions {
+    position: sticky;
+    bottom: 0;
+    gap: var(--space-3);
+    box-sizing: border-box;
+    height: 64px;
+    padding: var(--space-2) 0;
+    background: var(--color-bg);
+  }
+
+  .actions .action {
+    height: var(--space-12);
+  }
+}

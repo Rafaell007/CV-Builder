@@ -20,7 +20,27 @@
     "cancel": "Cancel"
   },
   "user": {
+    "actions": {
+      "add": "ADD SKILL",
+      "remove": "REMOVE SKILLS"
+    },
+    "states": {
+      "loading": "Loading skills",
+      "empty": "No skills added yet",
+      "error": "Failed to load skills",
+      "retry": "Retry"
+    },
     "add": {
+      "title": "Add skill",
+      "close": "Close",
+      "skill": "Skill",
+      "mastery": "Skill mastery",
+      "submit": "Add",
+      "cancel": "Cancel",
+      "loading": "Loading skills",
+      "loadFailed": "Failed to load the skills you can add.",
+      "retry": "Retry",
+      "none": "There are no more skills to add.",
       "errors": {
         "conflict": "This skill is already in the list",
         "invalid": "This skill is not in the catalog any more",
@@ -36,6 +56,12 @@
       }
     },
     "update": {
+      "title": "Update skill",
+      "close": "Close",
+      "skill": "Skill",
+      "mastery": "Skill mastery",
+      "submit": "Update",
+      "cancel": "Cancel",
       "errors": {
         "notFound": "This skill is not in the list any more. The list was updated.",
         "forbidden": "You are not allowed to change the skills of this user.",

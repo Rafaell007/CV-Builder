@@ -20,7 +20,27 @@
     "cancel": "Anuluj"
   },
   "user": {
+    "actions": {
+      "add": "DODAJ UMIEJĘTNOŚĆ",
+      "remove": "USUŃ UMIEJĘTNOŚCI"
+    },
+    "states": {
+      "loading": "Ładowanie umiejętności",
+      "empty": "Nie dodano jeszcze umiejętności",
+      "error": "Nie udało się wczytać umiejętności",
+      "retry": "Spróbuj ponownie"
+    },
     "add": {
+      "title": "Dodaj umiejętność",
+      "close": "Zamknij",
+      "skill": "Umiejętność",
+      "mastery": "Poziom umiejętności",
+      "submit": "Dodaj",
+      "cancel": "Anuluj",
+      "loading": "Ładowanie umiejętności",
+      "loadFailed": "Nie udało się wczytać umiejętności do dodania.",
+      "retry": "Spróbuj ponownie",
+      "none": "Nie ma więcej umiejętności do dodania.",
       "errors": {
         "conflict": "Ta umiejętność jest już na liście",
         "invalid": "Tej umiejętności nie ma już w katalogu",
@@ -36,6 +56,12 @@
       }
     },
     "update": {
+      "title": "Zmień umiejętność",
+      "close": "Zamknij",
+      "skill": "Umiejętność",
+      "mastery": "Poziom umiejętności",
+      "submit": "Zaktualizuj",
+      "cancel": "Anuluj",
       "errors": {
         "notFound": "Tej umiejętności nie ma już na liście. Lista została odświeżona.",
         "forbidden": "Nie masz uprawnień do zmiany umiejętności tego użytkownika.",

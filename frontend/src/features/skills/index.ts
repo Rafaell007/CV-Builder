@@ -1,3 +1,4 @@
+export { UserSkills, type UserSkillsProps } from "./components/UserSkills";
 export { SkillGroups, type SkillGroupsProps } from "./components/SkillGroups";
 export { RemoveSkillsModal, type RemoveSkillsModalProps } from "./components/RemoveSkillsModal";
 export { useSkillSelection, type UseSkillSelectionResult } from "./useSkillSelection";
