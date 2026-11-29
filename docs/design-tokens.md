@@ -499,7 +499,7 @@ Skills (2026-11-27 to 2026-11-29, KAN-108; also CV Skills where both use the par
 - Level names: Beginner, Elementary, Intermediate, Advanced, Expert (the backend's levels). Figma's sample "Proficient" and the 16 names of `docs/pages/16-skills-page.md` are not followed.
 - The admin frame of the Skills tab says "ADD LANGUAGE", and has narrower buttons and #626262: read as artefacts. Both pages use the values of the own page (220 wide, #767676).
 - Tablet button bar: Figma blurs what is behind it; a solid page background keeps the buttons readable.
-- Skill names and bars use the shared CV Skills part on every width: bar 80, not the 78 drawn on 768; bar → name 34 on tablet as on 768, also in CV Skills; radius 40 as on 768, also in CV Skills (seen on hover, focus and the chosen skill).
+- Skill names and bars use the shared CV Skills part on every width: on tablet the bar is 78 and bar → name 34 as on 768, also in CV Skills; radius 40 as on 768, also in CV Skills (seen on hover, focus and the chosen skill).
 - Keyboard focus (not drawn): starting the selection mode focuses CANCEL; leaving it focuses REMOVE SKILLS, or ADD SKILL when the list is empty.
 - Empty text: "No skills here" on both pages (Figma wins over `docs/pages/12` and `16`). CV Skills keeps "No skills added yet": Figma draws no empty CV Skills. Empty, loading and error use the shared `PageState`, with its secondary text colour and its spacing.
 

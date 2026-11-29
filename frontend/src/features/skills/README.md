@@ -30,7 +30,7 @@ Backend: [users/skills](../../../../backend/src/modules/users/skills/README.md).
 ## Design
 
 - Shared parts (KAN-110): `LevelGroup`, `LevelItem`, `AddRemoveActions` (`shared/components`), `useSelectionMode`, `useSelectionFocus` (`shared/hooks`).
-- Bar: 80 × 4, fill 20 to 100% and colour by level (`--color-mastery-*`), values in `docs/design-tokens.md` (CV Skills).
+- Bar: 80 × 4 (78 on tablet), fill 20 to 100% and colour by level (`--color-mastery-*`), values in `docs/design-tokens.md` (CV Skills).
 - Chosen skill: see the README of the shared `LevelItem`.
 - The selection toolbar button is DELETE (Figma), with the count.
 
