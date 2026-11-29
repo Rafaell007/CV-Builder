@@ -369,6 +369,7 @@ describe("UserSkills", () => {
       await enterSelectionMode();
 
       expect(button("Delete")).toBeDisabled();
+      expect(button("Cancel")).toHaveFocus();
       expect(screen.queryByRole("button", { name: "ADD SKILL" })).not.toBeInTheDocument();
     });
 
@@ -391,6 +392,7 @@ describe("UserSkills", () => {
       await chooseTwo(user);
 
       await leave(user);
+      expect(button("REMOVE SKILLS")).toHaveFocus();
       await user.click(button("REMOVE SKILLS"));
 
       expect(button("Delete")).toBeDisabled();
@@ -421,6 +423,22 @@ describe("UserSkills", () => {
       expect(screen.queryByRole("button", { name: /JavaScript/ })).not.toBeInTheDocument();
       expect(screen.queryByRole("region", { name: "Frontend" })).not.toBeInTheDocument();
       expect(button(/TypeScript/)).toBeInTheDocument();
+      await waitFor(() => expect(button("REMOVE SKILLS")).toHaveFocus());
+    });
+
+    it("moves the focus to ADD SKILL when the last skills are removed", async () => {
+      // The ids go out in the order they were chosen.
+      const all = [...ids, "link-2"];
+      const { user } = await enterSelectionMode(removeUserSkillsMock(all), userSkillsMock([]));
+      await chooseTwo(user);
+      await user.click(button(/TypeScript/));
+      await user.click(button("Delete 3"));
+      const dialog = within(await screen.findByRole("alertdialog", { name: "Remove skills" }));
+
+      await user.click(dialog.getByRole("button", { name: "Confirm" }));
+
+      expect(await screen.findByText("No skills added yet")).toBeInTheDocument();
+      await waitFor(() => expect(button("ADD SKILL")).toHaveFocus());
     });
 
     it("keeps the skills and the choice when the backend refuses", async () => {

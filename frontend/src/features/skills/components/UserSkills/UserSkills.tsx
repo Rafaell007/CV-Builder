@@ -12,6 +12,7 @@ import {
 } from "@/shared/components";
 import { useAddUserSkill } from "../../useAddUserSkill";
 import { useRemoveUserSkills } from "../../useRemoveUserSkills";
+import { useSelectionFocus } from "../../useSelectionFocus";
 import { useUpdateUserSkill } from "../../useUpdateUserSkill";
 import { useUserSkills } from "../../useUserSkills";
 import { groupSkillsByCategory } from "../../utils";
@@ -41,6 +42,10 @@ export function UserSkills({ userId, canEdit }: UserSkillsProps) {
   const adding = useAddUserSkill(userId, assignedSkillIds);
   const updating = useUpdateUserSkill();
   const removal = useRemoveUserSkills(userId);
+  const { addRef, removeRef, cancelRef } = useSelectionFocus(
+    removal.selecting,
+    skills?.length === 0,
+  );
 
   const labels: PageStateLabels = {
     loading: t("states.loading"),
@@ -80,10 +85,12 @@ export function UserSkills({ userId, canEdit }: UserSkillsProps) {
               cancelLabel={tSelection("cancel")}
               onRemove={removal.askToRemove}
               onCancel={removal.cancel}
+              cancelRef={cancelRef}
             />
           ) : (
             <div className={styles.actions}>
               <Button
+                ref={addRef}
                 variant="ghost"
                 className={styles.action}
                 onClick={adding.open}
@@ -93,6 +100,7 @@ export function UserSkills({ userId, canEdit }: UserSkillsProps) {
                 {t("actions.add")}
               </Button>
               <Button
+                ref={removeRef}
                 variant="text"
                 className={styles.action}
                 onClick={removal.start}

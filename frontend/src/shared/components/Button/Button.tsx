@@ -1,5 +1,5 @@
 import { Slot } from "radix-ui";
-import type { ButtonHTMLAttributes, MouseEvent } from "react";
+import type { ButtonHTMLAttributes, MouseEvent, Ref } from "react";
 import styles from "./Button.module.css";
 
 // "text" is Figma's "Primary (V2)": red text, no fill (docs/design-tokens.md › Components › Button).
@@ -11,9 +11,9 @@ type ButtonBaseProps = ButtonHTMLAttributes<HTMLButtonElement> & {
 
 export type ButtonProps = ButtonBaseProps &
   (
-    | { asChild?: false; loading?: boolean }
-    // The single child (e.g. a Link) gets the button's look. It has no spinner, so no loading state.
-    | { asChild: true; loading?: never }
+    | { asChild?: false; loading?: boolean; ref?: Ref<HTMLButtonElement> | undefined }
+    // The single child (e.g. a Link) gets the button's look. It has no spinner, so no loading state. A ref goes on the child itself.
+    | { asChild: true; loading?: never; ref?: never }
   );
 
 export function Button({
@@ -22,6 +22,7 @@ export function Button({
   asChild = false,
   type = "button",
   className,
+  ref,
   onClick,
   children,
   ...props
@@ -49,6 +50,7 @@ export function Button({
   return (
     <button
       {...props}
+      ref={ref}
       // Default "button", not the HTML default "submit": a form's submit button says so explicitly.
       type={type}
       className={classes}

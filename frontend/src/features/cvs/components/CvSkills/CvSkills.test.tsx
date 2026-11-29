@@ -456,7 +456,7 @@ describe("CvSkills", () => {
       await enterSelectionMode({ mocks: [cvSkillsMock()] });
 
       expect(screen.getByRole("button", { name: "Delete" })).toBeDisabled();
-      expect(screen.getByRole("button", { name: "Cancel" })).toBeEnabled();
+      expect(screen.getByRole("button", { name: "Cancel" })).toHaveFocus();
       expect(screen.queryByRole("button", { name: "ADD SKILL" })).not.toBeInTheDocument();
     });
 
@@ -498,6 +498,7 @@ describe("CvSkills", () => {
       await user.keyboard("{Escape}");
 
       expect(screen.getByRole("button", { name: "ADD SKILL" })).toBeInTheDocument();
+      expect(screen.getByRole("button", { name: "REMOVE SKILLS" })).toHaveFocus();
     });
 
     it("asks with the number of chosen skills and removes nothing on CANCEL (AC-32)", async () => {

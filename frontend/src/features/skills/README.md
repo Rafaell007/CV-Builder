@@ -9,6 +9,7 @@ Docs: [12-user-skills-page.md](../../../../docs/pages/12-user-skills-page.md), [
 - `SkillGroups({ groups, selecting, selectedIds, onOpen?, onToggle? })`: the categories as headings with their skills below. Each skill is a `SkillItem`: the bar (`MasteryBar`), the name and the level in words for screen readers (`TypeScript Mastery: Advanced`). With `onOpen` and `onToggle` a skill is a button (opens Update, or in the selection mode toggles with `aria-pressed`); without them the list is read-only, plain text with no buttons.
 - `groupSkillsByCategory(skills)`: groups a flat list sorted by the backend; keeps its order, so no empty category.
 - `useSkillSelection()`: the selection mode (REMOVE SKILLS) and its confirmation step, no request. Skills are chosen by the id of their link. CANCEL and Escape leave the mode and send nothing.
+- `useSelectionFocus(selecting, isEmpty)`: refs that keep the keyboard focus when the mode swaps the buttons: CANCEL when it starts, REMOVE SKILLS (or ADD SKILL when the list is empty) when it ends.
 - `RemoveSkillsModal`: "Are you sure you want to remove {count} skills?" with CONFIRM and CANCEL.
 - `MASTERY_LEVELS` (5 levels, fill and colour of the bar) and `useMasteryLabel()` (translated level name).
 - Types: `SkillListItem` (what a list item needs: `id`, `name`, `mastery`, `category`), `SkillGroup`, `SkillMastery`.

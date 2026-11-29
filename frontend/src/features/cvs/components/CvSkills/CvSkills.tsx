@@ -2,7 +2,12 @@
 
 import { useTranslations } from "next-intl";
 import { useMemo } from "react";
-import { groupSkillsByCategory, RemoveSkillsModal, SkillGroups } from "@/features/skills";
+import {
+  groupSkillsByCategory,
+  RemoveSkillsModal,
+  SkillGroups,
+  useSelectionFocus,
+} from "@/features/skills";
 import {
   AddIcon,
   Button,
@@ -35,6 +40,10 @@ export function CvSkills({ cvId }: CvSkillsProps) {
   const adding = useAddCvSkill(cvId);
   const updating = useUpdateCvSkill();
   const removal = useRemoveCvSkills(cvId);
+  const { addRef, removeRef, cancelRef } = useSelectionFocus(
+    removal.selecting,
+    skills?.length === 0,
+  );
   const groups = useMemo(() => groupSkillsByCategory(skills ?? []), [skills]);
 
   const labels: PageStateLabels = {
@@ -77,10 +86,12 @@ export function CvSkills({ cvId }: CvSkillsProps) {
           cancelLabel={tSkills("cancel")}
           onRemove={removal.askToRemove}
           onCancel={removal.cancel}
+          cancelRef={cancelRef}
         />
       ) : (
         <div className={styles.actions}>
           <Button
+            ref={addRef}
             variant="ghost"
             className={styles.action}
             onClick={adding.open}
@@ -90,6 +101,7 @@ export function CvSkills({ cvId }: CvSkillsProps) {
             {t("actions.add")}
           </Button>
           <Button
+            ref={removeRef}
             variant="text"
             className={styles.action}
             onClick={removal.start}
