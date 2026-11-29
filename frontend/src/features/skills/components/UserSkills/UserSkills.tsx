@@ -67,13 +67,15 @@ export function UserSkills({ userId, canEdit }: UserSkillsProps) {
       ) : skills.length === 0 ? (
         <PageState kind="empty" labels={labels} />
       ) : (
-        <SkillGroups
-          groups={groups}
-          selecting={removal.selecting}
-          selectedIds={removal.selectedIds}
-          onOpen={canEdit ? updating.open : undefined}
-          onToggle={canEdit ? removal.toggle : undefined}
-        />
+        <div className={styles.list}>
+          <SkillGroups
+            groups={groups}
+            selecting={removal.selecting}
+            selectedIds={removal.selectedIds}
+            onOpen={canEdit ? updating.open : undefined}
+            onToggle={canEdit ? removal.toggle : undefined}
+          />
+        </div>
       )}
 
       {canEdit && (
