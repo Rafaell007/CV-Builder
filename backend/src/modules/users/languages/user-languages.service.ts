@@ -109,11 +109,9 @@ export class UserLanguagesService {
    */
   async remove(
     actor: AuthUser,
-    { userId: sentUserId, ids: sentIds }: RemoveUserLanguagesInput,
+    { userId: sentUserId, ids }: RemoveUserLanguagesInput,
   ): Promise<void> {
     const userId = canonicalId(sentUserId);
-    // The input check compares the ids as text; "ABC…" and "abc…" are one link for PostgreSQL.
-    const ids = [...new Set(sentIds.map(canonicalId))];
     try {
       await this.prisma.$transaction(async (tx) => {
         await lockActorAndTarget(tx, userId, actor.id, { ownerMayAct: true });

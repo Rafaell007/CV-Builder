@@ -16,7 +16,7 @@ The languages of a user (PLAN.md S6.5, D16): the Languages tab of User Details a
   2. `NOT_FOUND` "User not found": an admin sends an unknown user.
   3. The input: an unknown catalog language → `BAD_USER_INPUT` with a field error on `languageId` ("Language not found"), also when the language is deleted between the check and the write (`P2003`).
 - **Update:** the user is read from the link, so a link of another user cannot be changed by sending its id. Unknown link → `FORBIDDEN` for a user and `NOT_FOUND` "User language not found" for an admin, the same order as add and remove.
-- **Remove:** one transaction. It lowercases the ids and drops repeats (the input check compares them as text), then deletes with `id in ids AND userId`; when one id is missing or belongs to another user, it answers `NOT_FOUND` and the delete is rolled back. Other users and the catalog language stay.
+- **Remove:** one transaction. The input refuses the same id sent twice, also in another letter case. It deletes with `id in ids AND userId`; when one id is missing or belongs to another user, it answers `NOT_FOUND` and the delete is rolled back. Other users and the catalog language stay.
 - **Errors:**
   - The user already has the language (unique index, `P2002`) → `CONFLICT` "The user already has this language". It also covers two parallel adds.
   - The transaction was stopped (`P2034`) or timed out (`P2028`) → `CONFLICT` with `reason: "CONCURRENT_CHANGE"` (`toTransactionConflict` in `common/errors`). Nothing was saved, so the client can try again.
