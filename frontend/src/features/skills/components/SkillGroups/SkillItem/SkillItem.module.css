@@ -9,7 +9,7 @@
   /* 15 + the 1px border = 16: the bar starts 16 from the column edge, as in Figma. */
   padding: 0 calc(var(--space-4) - 1px);
   border: 1px solid transparent;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-pill);
   background: transparent;
   color: var(--color-text-secondary);
   font: var(--text-body);
