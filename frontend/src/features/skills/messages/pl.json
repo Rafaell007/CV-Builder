@@ -64,7 +64,7 @@
       "cancel": "Anuluj",
       "errors": {
         "notFound": "Tej umiejętności nie ma już na liście. Lista została odświeżona.",
-        "forbidden": "Nie masz uprawnień do zmiany umiejętności tego użytkownika.",
+        "forbidden": "Nie możesz zmienić tej umiejętności. Mogła zostać usunięta z listy.",
         "notVerified": "Potwierdź swój adres e-mail, aby zmieniać umiejętności.",
         "concurrentChange": "Ktoś zmienił te umiejętności w tym samym czasie. Spróbuj ponownie.",
         "failed": "Coś poszło nie tak. Spróbuj ponownie później"

@@ -16,8 +16,9 @@ const FIELD_ERRORS: readonly UserSkillFailure[] = ["conflict", "invalid"];
  * The Add skill flow of a user: the open state of the modal, the chosen skill and mastery, the options and the
  * `addUserSkill` request (docs/pages/16-skills-page.md, Add Skill Modal). Both fields are required and start empty,
  * so ADD (`canSave`) is possible only when both are chosen. The options are the catalog without the skills the user
- * has (`assignedSkillIds`); the backend still refuses a duplicate. A failed request keeps the values. Only a successful
- * request closes the modal; the skill appears in the list when the backend has answered and the list is loaded again.
+ * has (`assignedSkillIds`); the backend still refuses a duplicate. A failed request keeps the values; a chosen skill
+ * that is not an option any more cannot be sent again. Only a successful request closes the modal, after the list is
+ * loaded again, so the skill is in the list and no longer an option when the modal opens the next time.
  */
 export function useAddUserSkill(userId: string, assignedSkillIds: readonly string[]) {
   const t = useTranslations("skills.user.add");
@@ -35,7 +36,9 @@ export function useAddUserSkill(userId: string, assignedSkillIds: readonly strin
   const sending = useRef(false);
 
   const options = catalog.options?.filter((option) => !assignedSkillIds.includes(option.id));
-  const canSave = skillId !== "" && mastery !== "" && !loading;
+  // After a refusal (the user has the skill already, or it left the catalog) the chosen skill is not an option any more.
+  const isOption = options?.some((option) => option.id === skillId) ?? false;
+  const canSave = isOption && mastery !== "" && !loading;
 
   function open() {
     setSkillId("");
@@ -55,13 +58,16 @@ export function useAddUserSkill(userId: string, assignedSkillIds: readonly strin
   }
 
   async function submit() {
-    if (skillId === "" || mastery === "" || sending.current) return;
+    if (!isOption || mastery === "" || sending.current) return;
     sending.current = true;
     try {
       const { data } = await addUserSkill({
         variables: { input: { userId, skillId, mastery } },
         // The list loads again for the new skill; the backend decides its place in the category.
         refetchQueries: [UserSkillsDocument],
+        // The modal waits for that reload. A failed reload is not a failed add: the page shows it with Retry. That is
+        // why this is not `awaitRefetchQueries`, which would reject the whole request.
+        onQueryUpdated: (query) => query.refetch().catch(() => undefined),
       });
       setIsOpen(false);
       toast.success({

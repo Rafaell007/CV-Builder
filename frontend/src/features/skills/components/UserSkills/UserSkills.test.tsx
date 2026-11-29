@@ -327,6 +327,8 @@ describe("UserSkills", () => {
     it("keeps the chosen mastery and the old list when the backend refuses", async () => {
       const { user, dialog, mastery } = await openUpdateModal(
         updateUserSkillRefusedMock(typescript.id, "EXPERT", "FORBIDDEN"),
+        // FORBIDDEN loads the list again.
+        userSkillsMock(),
       );
       await user.click(mastery);
       await user.click(screen.getByRole("option", { name: "Expert" }));
@@ -334,7 +336,7 @@ describe("UserSkills", () => {
       await user.click(dialog.getByRole("button", { name: "Update" }));
 
       expect(await dialog.findByRole("alert")).toHaveTextContent(
-        "You are not allowed to change the skills of this user.",
+        "You cannot change this skill. It may have been removed from the list.",
       );
       expect(mastery).toHaveTextContent("Expert");
       // The open modal hides the page from the accessibility tree, so the list is read with `hidden`.

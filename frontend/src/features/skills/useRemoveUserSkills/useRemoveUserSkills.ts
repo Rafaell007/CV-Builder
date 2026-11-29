@@ -22,7 +22,7 @@ const CV_SKILL_FIELDS = ["cvSkills", "availableCvSkills", "cvPreview"] as const;
  * The Remove skills flow of a user: the selection mode, the chosen skills and the confirmation (docs/pages/16 and 12,
  * Remove Skills). The selection mode is the shared `useSkillSelection`; the confirmation sends `removeUserSkills`.
  * Skills leave the list only after the backend answered: the answer leaves them out of the cached list and the list
- * loads again. On success the mode ends. On failure the confirmation closes and a toast shows the reason (a toast
+ * loads again; then the mode ends. On failure the confirmation closes and a toast shows the reason (a toast
  * behind an open modal is out of reach for a keyboard user); the choice stays, so the user can try again. When a skill
  * is gone already (`NOT_FOUND`), the list loads again and the mode ends, as the choice is old.
  */
@@ -57,6 +57,9 @@ export function useRemoveUserSkills(userId: string) {
         },
         // The list loads again, so it shows what the backend holds now.
         refetchQueries: [UserSkillsDocument],
+        // The mode ends after that reload, so it never shows the removed skills. A failed reload is not a failed
+        // removal: the page shows it with Retry (so not `awaitRefetchQueries`, which would reject the request).
+        onQueryUpdated: (query) => query.refetch().catch(() => undefined),
       });
       selection.cancel();
       return true;

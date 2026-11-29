@@ -8,12 +8,14 @@ import {
   addUserSkillMock,
   addUserSkillNetworkErrorMock,
   addUserSkillRefusedMock,
+  sampleSkillOptions,
   sampleUserSkills,
   skillOption,
   skillOptionsMock,
   USER_ID,
   userSkill,
   userSkillsMock,
+  userSkillsNetworkErrorMock,
 } from "../userSkills.mocks";
 import { useAddUserSkill, type UseAddUserSkillResult } from "./useAddUserSkill";
 
@@ -113,7 +115,27 @@ describe("useAddUserSkill", () => {
     await act(() => result().submit());
 
     expect(result().isOpen).toBe(false);
-    await expect.poll(() => list().skills?.map((skill) => skill.name)).toContain("Docker");
+    // No wait here: the modal closes only after the list is loaded, so a new Add does not offer Docker again.
+    expect(list().skills?.map((skill) => skill.name)).toContain("Docker");
+  });
+
+  it("closes the modal when the skill was added but the list does not load", async () => {
+    const { result, list } = setup({
+      mocks: [
+        userSkillsMock(),
+        skillOptionsMock(),
+        addUserSkillMock(docker, "EXPERT"),
+        userSkillsNetworkErrorMock(),
+      ],
+    });
+    await openWithOptions(result, list);
+    act(() => result().select(docker.id));
+    act(() => result().selectMastery("EXPERT"));
+
+    await act(() => result().submit());
+
+    expect(result()).toMatchObject({ isOpen: false, generalError: undefined });
+    await expect.poll(() => list().failed).toBe(true);
   });
 
   it("sends one request when submit is called twice in the same tick", async () => {
@@ -163,8 +185,41 @@ describe("useAddUserSkill", () => {
       fieldError: "This skill is already in the list",
       generalError: undefined,
     });
-    // The reloaded list has Docker, so it leaves the options.
+    // The reloaded list has Docker, so it leaves the options and cannot be sent again.
     await expect.poll(() => result().options?.map((option) => option.name)).toEqual(["Vue"]);
+    expect(result()).toMatchObject({
+      canSave: false,
+      fieldError: "This skill is already in the list",
+    });
+    // A second request has no mock and would replace the error.
+    await act(() => result().submit());
+    expect(result()).toMatchObject({
+      fieldError: "This skill is already in the list",
+      generalError: undefined,
+    });
+  });
+
+  it("shows BAD_USER_INPUT on the Skill field and stops ADD when the skill left the catalog", async () => {
+    const { result, list } = setup({
+      mocks: [
+        userSkillsMock(),
+        skillOptionsMock(),
+        addUserSkillRefusedMock(docker.id, "EXPERT", "BAD_USER_INPUT"),
+        skillOptionsMock(sampleSkillOptions.filter((option) => option.id !== docker.id)),
+      ],
+    });
+    await openWithOptions(result, list);
+    act(() => result().select(docker.id));
+    act(() => result().selectMastery("EXPERT"));
+
+    await act(() => result().submit());
+
+    expect(result().fieldError).toBe("This skill is not in the catalog any more");
+    await expect.poll(() => result().options?.map((option) => option.name)).toEqual(["Vue"]);
+    expect(result().canSave).toBe(false);
+
+    act(() => result().select("skill-8"));
+    expect(result()).toMatchObject({ canSave: true, fieldError: undefined });
   });
 
   it.each([

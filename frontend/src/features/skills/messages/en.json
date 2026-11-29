@@ -64,7 +64,7 @@
       "cancel": "Cancel",
       "errors": {
         "notFound": "This skill is not in the list any more. The list was updated.",
-        "forbidden": "You are not allowed to change the skills of this user.",
+        "forbidden": "You cannot change this skill. It may have been removed from the list.",
         "notVerified": "Verify your email to change skills.",
         "concurrentChange": "Someone changed these skills at the same time. Try again.",
         "failed": "Something went wrong. Please try again later"

@@ -12,6 +12,7 @@ import {
   sampleUserSkills,
   USER_ID,
   userSkillsMock,
+  userSkillsNetworkErrorMock,
 } from "../userSkills.mocks";
 import { useRemoveUserSkills, type UseRemoveUserSkillsResult } from "./useRemoveUserSkills";
 
@@ -68,7 +69,22 @@ describe("useRemoveUserSkills", () => {
     });
 
     expect(result()).toMatchObject({ selecting: false, confirming: false, count: 0 });
-    await expect.poll(() => list().skills).toEqual(withoutJavaScript);
+    // No wait here: the mode ends only after the list is loaded.
+    expect(list().skills).toEqual(withoutJavaScript);
+  });
+
+  it("leaves the mode when the skills were removed but the list does not load", async () => {
+    const { result, list } = setup({
+      mocks: [userSkillsMock(), removeUserSkillsMock(["link-1"]), userSkillsNetworkErrorMock()],
+    });
+    await chooseJavaScript(result, list);
+
+    await act(async () => {
+      await expect(result().confirm()).resolves.toBe(true);
+    });
+
+    expect(result()).toMatchObject({ selecting: false, confirming: false });
+    await expect.poll(() => list().failed).toBe(true);
   });
 
   it("drops the cached CV skills, because the backend removed the skills from the CVs too (D13)", async () => {

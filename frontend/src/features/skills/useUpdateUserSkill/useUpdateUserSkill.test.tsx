@@ -79,9 +79,31 @@ describe("useUpdateUserSkill", () => {
     await expect.poll(() => list().skills).toEqual(withoutTypeScript);
   });
 
+  it("loads the list again on FORBIDDEN: the owner gets it when the skill is gone", async () => {
+    const withoutTypeScript = sampleUserSkills.filter((skill) => skill.id !== typeScript.id);
+    const { result, list } = setup({
+      mocks: [
+        userSkillsMock(),
+        updateUserSkillRefusedMock(typeScript.id, "EXPERT", "FORBIDDEN"),
+        userSkillsMock(withoutTypeScript),
+      ],
+    });
+    await expect.poll(() => list().skills).toEqual(sampleUserSkills);
+    act(() => result().open(typeScript));
+    act(() => result().select("EXPERT"));
+
+    await act(() => result().submit());
+
+    expect(result()).toMatchObject({
+      isOpen: true,
+      mastery: "EXPERT",
+      error: "You cannot change this skill. It may have been removed from the list.",
+    });
+    await expect.poll(() => list().skills).toEqual(withoutTypeScript);
+  });
+
   it.each([
     ["FORBIDDEN", "EMAIL_NOT_VERIFIED", "Verify your email to change skills."],
-    ["FORBIDDEN", undefined, "You are not allowed to change the skills of this user."],
     ["CONFLICT", "CONCURRENT_CHANGE", "Someone changed these skills at the same time. Try again."],
     ["BAD_USER_INPUT", undefined, "Something went wrong. Please try again later"],
   ])("shows %s (%s) in the modal", async (code, reason, text) => {

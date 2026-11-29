@@ -16,7 +16,8 @@ const OWN_TEXTS = ["notFound", "forbidden", "notVerified", "concurrentChange"] a
  * (docs/pages/16-skills-page.md, Update Skill Modal). The skill itself cannot change (the Skill field is disabled),
  * so the only value is the mastery. UPDATE (`canSave`) is possible only when the mastery differs from the saved one.
  * The list shows the new mastery when the backend has answered (the answer updates the cached skill). A failed request
- * keeps the chosen mastery; when the skill is gone (`NOT_FOUND`), the list loads again. Only a success closes the modal.
+ * keeps the chosen mastery; when the skill is gone, the list loads again. The backend says `NOT_FOUND` for that only to
+ * an Admin; the owner gets `FORBIDDEN`, so nobody can probe ids. Only a success closes the modal.
  */
 export function useUpdateUserSkill() {
   const t = useTranslations("skills.user.update");
@@ -62,8 +63,9 @@ export function useUpdateUserSkill() {
       // Nothing resets the chosen mastery here, so the value stays.
       const kind = readUserSkillFailure(failure);
       setError(t(`errors.${OWN_TEXTS.find((item) => item === kind) ?? "failed"}`));
-      // The skill was removed (another tab): load the list again, so it leaves the list.
-      if (kind === "notFound") void client.refetchQueries({ include: [UserSkillsDocument] });
+      // The skill was removed (another tab): load the list again, so it leaves the list. `forbidden` can mean that too.
+      if (kind === "notFound" || kind === "forbidden")
+        void client.refetchQueries({ include: [UserSkillsDocument] });
     } finally {
       sending.current = false;
     }
