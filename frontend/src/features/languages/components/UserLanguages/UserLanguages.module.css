@@ -1,0 +1,28 @@
+/* Values: Figma LANGUAGES / USER LANGUAGES, 1440 and 768 (read 2026-11-29): the buttons sit 47 under the list. The block
+   is 852 wide, as in User skills. The page that shows this block sets the space above it. */
+.block {
+  display: flex;
+  flex-direction: column;
+  gap: 47px;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 852px;
+  margin: 0 auto;
+}
+
+/* 47 too: 39 + the 8 inside the SelectionToolbar. */
+.selecting {
+  gap: 39px;
+}
+
+/* Tablet (keep 1023.98px in sync with DESKTOP_MIN_WIDTH): 39 + the 8 inside the sticky bar of AddRemoveActions. */
+@media (max-width: 1023.98px) {
+  .block {
+    gap: 39px;
+  }
+
+  /* Figma tablet: the list is 22 narrower on each side than the block; the buttons keep its full width. */
+  .list {
+    padding: 0 22px;
+  }
+}

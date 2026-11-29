@@ -1,3 +1,5 @@
+export { OwnLanguages } from "./components/OwnLanguages";
+export { UserLanguages, type UserLanguagesProps } from "./components/UserLanguages";
 export { useUserLanguages, type UseUserLanguagesResult } from "./useUserLanguages";
 export { useLanguageOptions, type UseLanguageOptionsResult } from "./useLanguageOptions";
 export { useAddUserLanguage, type UseAddUserLanguageResult } from "./useAddUserLanguage";

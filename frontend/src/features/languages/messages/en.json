@@ -1,6 +1,40 @@
 {
+  "item": "{name} — {level}",
+  "native": "Native",
+  "selection": {
+    "remove": "Remove",
+    "cancel": "Cancel"
+  },
+  "remove": {
+    "title": "Remove languages",
+    "message": "{count, plural, one {Are you sure you want to remove <strong># language</strong>?} other {Are you sure you want to remove <strong># languages</strong>?}}",
+    "close": "Close",
+    "confirm": "Confirm",
+    "cancel": "Cancel"
+  },
   "user": {
+    "current": "Current languages",
+    "actions": {
+      "add": "ADD LANGUAGE",
+      "remove": "REMOVE LANGUAGES"
+    },
+    "states": {
+      "loading": "Loading languages",
+      "empty": "No languages here",
+      "error": "Failed to load languages",
+      "retry": "Retry"
+    },
     "add": {
+      "title": "Add language",
+      "close": "Close",
+      "language": "Language",
+      "proficiency": "Language proficiency",
+      "submit": "Add",
+      "cancel": "Cancel",
+      "loading": "Loading languages",
+      "loadFailed": "Failed to load the languages you can add.",
+      "retry": "Retry",
+      "none": "There are no more languages to add.",
       "errors": {
         "languageRequired": "Language is required",
         "proficiencyRequired": "Language proficiency is required",
@@ -18,6 +52,12 @@
       }
     },
     "update": {
+      "title": "Update language",
+      "close": "Close",
+      "language": "Language",
+      "proficiency": "Language proficiency",
+      "submit": "Update",
+      "cancel": "Cancel",
       "errors": {
         "notFound": "This language is not in the list any more. The list was updated.",
         "forbidden": "You cannot change this language. It may have been removed from the list.",
