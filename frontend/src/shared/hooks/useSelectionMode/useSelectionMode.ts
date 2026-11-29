@@ -3,12 +3,12 @@
 import { useEffect, useState } from "react";
 
 /**
- * The selection mode of a skills list and its confirmation step, without any request (the caller sends it).
- * REMOVE SKILLS calls `start`. A skill is chosen by the id of its link (user skill or CV skill), the id the backend
- * uses, not by its name. `cancel` (CANCEL, Escape) leaves the mode and clears the choice, and sends nothing.
+ * The selection mode of a list and its confirmation step, without any request (the caller sends it).
+ * The REMOVE button calls `start`. An item is chosen by the id of its link (e.g. user skill), the id the backend uses
+ * to remove it, not by its name. `cancel` (CANCEL, Escape) leaves the mode and clears the choice, and sends nothing.
  * `askToRemove` opens the confirmation when something is chosen; `closeConfirm` closes it and keeps the choice.
  */
-export function useSkillSelection() {
+export function useSelectionMode() {
   const [selecting, setSelecting] = useState(false);
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
   const [confirming, setConfirming] = useState(false);
@@ -59,4 +59,4 @@ export function useSkillSelection() {
   };
 }
 
-export type UseSkillSelectionResult = ReturnType<typeof useSkillSelection>;
+export type UseSelectionModeResult = ReturnType<typeof useSelectionMode>;

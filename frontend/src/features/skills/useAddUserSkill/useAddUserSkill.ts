@@ -5,12 +5,12 @@ import { useTranslations } from "next-intl";
 import { useRef, useState } from "react";
 import { useToast } from "@/shared/components";
 import { AddUserSkillDocument, UserSkillsDocument } from "@/shared/graphql";
+import { readUserItemFailure, type UserItemFailure } from "@/shared/userItems";
 import type { UserSkillMastery } from "../skills.types";
 import { useSkillOptions } from "../useSkillOptions";
-import { readUserSkillFailure, type UserSkillFailure } from "../utils";
 
 /** The failures that belong to the Skill field; the others belong to the whole modal. */
-const FIELD_ERRORS: readonly UserSkillFailure[] = ["conflict", "invalid"];
+const FIELD_ERRORS: readonly UserItemFailure[] = ["conflict", "invalid"];
 
 /**
  * The Add skill flow of a user: the open state of the modal, the chosen skill and mastery, the options and the
@@ -29,7 +29,7 @@ export function useAddUserSkill(userId: string, assignedSkillIds: readonly strin
   const [skillId, setSkillId] = useState("");
   // "" is nothing chosen yet: a user skill always has a level, so there is no "No mastery".
   const [mastery, setMastery] = useState<UserSkillMastery | "">("");
-  const [error, setError] = useState<UserSkillFailure | undefined>();
+  const [error, setError] = useState<UserItemFailure | undefined>();
   // The fields the user has left: an empty one of these says that it is required.
   const [skillTouched, setSkillTouched] = useState(false);
   const [masteryTouched, setMasteryTouched] = useState(false);
@@ -81,7 +81,7 @@ export function useAddUserSkill(userId: string, assignedSkillIds: readonly strin
         description: t("success.text", { name: data?.addUserSkill.name ?? "" }),
       });
     } catch (failure) {
-      const kind = readUserSkillFailure(failure);
+      const kind = readUserItemFailure(failure);
       // Nothing resets the chosen values here, so they stay.
       setError(kind);
       // The user has the skill already (another tab): load the list again, so the option leaves the select.

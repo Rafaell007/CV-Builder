@@ -2,20 +2,14 @@
 
 import { useTranslations } from "next-intl";
 import { useMemo } from "react";
+import { groupSkillsByCategory, RemoveSkillsModal, SkillGroups } from "@/features/skills";
 import {
-  groupSkillsByCategory,
-  RemoveSkillsModal,
-  SkillGroups,
-  useSelectionFocus,
-} from "@/features/skills";
-import {
-  AddIcon,
-  Button,
-  DeleteForeverIcon,
+  AddRemoveActions,
   PageState,
   SelectionToolbar,
   type PageStateLabels,
 } from "@/shared/components";
+import { useSelectionFocus } from "@/shared/hooks";
 import { AddCvSkillModal } from "./AddCvSkillModal";
 import styles from "./CvSkills.module.css";
 import { UpdateCvSkillModal } from "./UpdateCvSkillModal";
@@ -89,28 +83,16 @@ export function CvSkills({ cvId }: CvSkillsProps) {
           cancelRef={cancelRef}
         />
       ) : (
-        <div className={styles.actions}>
-          <Button
-            ref={addRef}
-            variant="ghost"
-            className={styles.action}
-            onClick={adding.open}
-            disabled={skills === undefined || busy}
-          >
-            <AddIcon />
-            {t("actions.add")}
-          </Button>
-          <Button
-            ref={removeRef}
-            variant="text"
-            className={styles.action}
-            onClick={removal.start}
-            disabled={skills === undefined || skills.length === 0 || busy}
-          >
-            <DeleteForeverIcon />
-            {t("actions.remove")}
-          </Button>
-        </div>
+        <AddRemoveActions
+          addLabel={t("actions.add")}
+          removeLabel={t("actions.remove")}
+          onAdd={adding.open}
+          onRemove={removal.start}
+          addDisabled={skills === undefined || busy}
+          removeDisabled={skills === undefined || skills.length === 0 || busy}
+          addRef={addRef}
+          removeRef={removeRef}
+        />
       )}
 
       <AddCvSkillModal adding={adding} />

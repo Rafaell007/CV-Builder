@@ -4,8 +4,8 @@ import { useEffect, useLayoutEffect, useRef } from "react";
 
 /**
  * Keyboard focus of the selection mode. The mode replaces the action buttons with the toolbar, so the pressed button
- * leaves the page and its focus would be lost. Entering the mode focuses CANCEL; leaving it focuses REMOVE SKILLS, or
- * ADD SKILL when the list is empty (REMOVE SKILLS is disabled then). Put each ref on its button.
+ * leaves the page and its focus would be lost. Entering the mode focuses CANCEL; leaving it focuses REMOVE, or ADD
+ * when the list is empty (REMOVE is disabled then). Put each ref on its button.
  */
 export function useSelectionFocus(selecting: boolean, isEmpty: boolean) {
   const addRef = useRef<HTMLButtonElement>(null);

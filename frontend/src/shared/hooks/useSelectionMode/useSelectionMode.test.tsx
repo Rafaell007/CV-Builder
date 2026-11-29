@@ -2,12 +2,12 @@ import { act } from "@testing-library/react";
 import type { ReactNode } from "react";
 import { describe, expect, it } from "vitest";
 import { renderWithProviders } from "@/shared/testing";
-import { useSkillSelection, type UseSkillSelectionResult } from "./useSkillSelection";
+import { useSelectionMode, type UseSelectionModeResult } from "./useSelectionMode";
 
 function setup() {
-  let current!: UseSkillSelectionResult;
+  let current!: UseSelectionModeResult;
   function Probe(): ReactNode {
-    current = useSkillSelection();
+    current = useSelectionMode();
     return null;
   }
   renderWithProviders(<Probe />);
@@ -20,14 +20,14 @@ function pressEscape() {
   });
 }
 
-describe("useSkillSelection", () => {
+describe("useSelectionMode", () => {
   it("is not in selection mode at the start", () => {
     const { result } = setup();
 
     expect(result()).toMatchObject({ selecting: false, count: 0, confirming: false });
   });
 
-  it("chooses and un-chooses skills by id and counts them", () => {
+  it("chooses and un-chooses items by id and counts them", () => {
     const { result } = setup();
     act(() => result().start());
 
@@ -48,7 +48,7 @@ describe("useSkillSelection", () => {
     expect(result().confirming).toBe(false);
   });
 
-  it("asks for a confirmation when a skill is chosen", () => {
+  it("asks for a confirmation when an item is chosen", () => {
     const { result } = setup();
     act(() => result().start());
     act(() => result().toggle("link-1"));

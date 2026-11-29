@@ -1,6 +1,6 @@
 import { CombinedGraphQLErrors } from "@apollo/client";
 import { describe, expect, it } from "vitest";
-import { readUserSkillFailure } from "./readUserSkillFailure";
+import { readUserItemFailure } from "./readUserItemFailure.utils";
 
 function graphQLError(code: string, reason?: string) {
   return new CombinedGraphQLErrors({
@@ -8,7 +8,7 @@ function graphQLError(code: string, reason?: string) {
   });
 }
 
-describe("readUserSkillFailure", () => {
+describe("readUserItemFailure", () => {
   it.each([
     [graphQLError("NOT_FOUND"), "notFound"],
     [graphQLError("FORBIDDEN"), "forbidden"],
@@ -19,6 +19,6 @@ describe("readUserSkillFailure", () => {
     [graphQLError("INTERNAL_SERVER_ERROR"), "failed"],
     [new Error("Failed to fetch"), "failed"],
   ])("reads %o as %s", (error, expected) => {
-    expect(readUserSkillFailure(error)).toBe(expected);
+    expect(readUserItemFailure(error)).toBe(expected);
   });
 });

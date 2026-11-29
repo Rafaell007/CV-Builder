@@ -5,8 +5,8 @@ import { useTranslations } from "next-intl";
 import { useRef, useState } from "react";
 import { useToast } from "@/shared/components";
 import { UpdateUserSkillDocument, UserSkillsDocument } from "@/shared/graphql";
+import { readUserItemFailure } from "@/shared/userItems";
 import type { SkillMastery, UserSkillItem, UserSkillMastery } from "../skills.types";
-import { readUserSkillFailure } from "../utils";
 
 /** The failures with an own text in the Update modal; every other one shows the general `failed` text. */
 const OWN_TEXTS = ["notFound", "forbidden", "notVerified", "concurrentChange"] as const;
@@ -61,7 +61,7 @@ export function useUpdateUserSkill() {
       });
     } catch (failure) {
       // Nothing resets the chosen mastery here, so the value stays.
-      const kind = readUserSkillFailure(failure);
+      const kind = readUserItemFailure(failure);
       setError(t(`errors.${OWN_TEXTS.find((item) => item === kind) ?? "failed"}`));
       // The skill was removed (another tab): load the list again, so it leaves the list. `forbidden` can mean that too.
       if (kind === "notFound" || kind === "forbidden")

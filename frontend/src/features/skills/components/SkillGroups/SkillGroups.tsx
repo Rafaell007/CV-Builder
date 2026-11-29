@@ -1,5 +1,6 @@
 "use client";
 
+import { LevelGroup } from "@/shared/components";
 import type { SkillGroup, SkillListItem } from "../../skills.types";
 import styles from "./SkillGroups.module.css";
 import { SkillItem } from "./SkillItem/SkillItem";
@@ -28,28 +29,19 @@ export function SkillGroups<TSkill extends SkillListItem>({
   return (
     <div className={styles.groups}>
       {groups.map((group) => (
-        <section
-          key={group.categoryId}
-          className={styles.group}
-          aria-labelledby={`category-${group.categoryId}`}
-        >
-          <h2 id={`category-${group.categoryId}`} className={styles.category}>
-            {group.categoryName}
-          </h2>
-          <ul className={styles.skills}>
-            {group.skills.map((skill) => (
-              <li key={skill.id}>
-                <SkillItem
-                  skill={skill}
-                  selecting={selecting}
-                  selected={selectedIds.includes(skill.id)}
-                  onOpen={onOpen}
-                  onToggle={onToggle}
-                />
-              </li>
-            ))}
-          </ul>
-        </section>
+        <LevelGroup key={group.categoryId} title={group.categoryName}>
+          {group.skills.map((skill) => (
+            <li key={skill.id}>
+              <SkillItem
+                skill={skill}
+                selecting={selecting}
+                selected={selectedIds.includes(skill.id)}
+                onOpen={onOpen}
+                onToggle={onToggle}
+              />
+            </li>
+          ))}
+        </LevelGroup>
       ))}
     </div>
   );
