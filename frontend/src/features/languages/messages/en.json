@@ -1,0 +1,42 @@
+{
+  "user": {
+    "add": {
+      "errors": {
+        "languageRequired": "Language is required",
+        "proficiencyRequired": "Language proficiency is required",
+        "conflict": "This language is already in the list",
+        "invalid": "This language is not in the catalog any more",
+        "notFound": "This user does not exist any more.",
+        "forbidden": "You are not allowed to change the languages of this user.",
+        "notVerified": "Verify your email to change languages.",
+        "concurrentChange": "Someone changed these languages at the same time. Try again.",
+        "failed": "Something went wrong. Please try again later"
+      },
+      "success": {
+        "title": "Language added",
+        "text": "{name} was added."
+      }
+    },
+    "update": {
+      "errors": {
+        "notFound": "This language is not in the list any more. The list was updated.",
+        "forbidden": "You cannot change this language. It may have been removed from the list.",
+        "notVerified": "Verify your email to change languages.",
+        "concurrentChange": "Someone changed these languages at the same time. Try again.",
+        "failed": "Something went wrong. Please try again later"
+      },
+      "success": {
+        "title": "Language updated",
+        "text": "{name} was saved."
+      }
+    },
+    "remove": {
+      "failedTitle": "Could not remove the languages",
+      "failedText": "Something went wrong. Please try again.",
+      "notFound": "Some of these languages are not in the list any more. The list was updated.",
+      "forbidden": "You are not allowed to change the languages of this user.",
+      "notVerified": "Verify your email to change languages.",
+      "concurrentChange": "Someone changed these languages at the same time. Try again."
+    }
+  }
+}
