@@ -1,0 +1,12 @@
+# Changes the proficiency of a user language. The language itself cannot change. Owner or admin, verified only (D16).
+# Errors: FORBIDDEN (not the owner or an admin, the link is gone (owner), or reason EMAIL_NOT_VERIFIED),
+# NOT_FOUND (the link is gone), CONFLICT (reason CONCURRENT_CHANGE: try again).
+mutation UpdateUserLanguage($input: UpdateUserLanguageInput!) {
+  updateUserLanguage(input: $input) {
+    id
+    userId
+    languageId
+    name
+    proficiency
+  }
+}

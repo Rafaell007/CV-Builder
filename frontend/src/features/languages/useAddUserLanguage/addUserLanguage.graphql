@@ -1,0 +1,12 @@
+# Adds a catalog language to a user with a proficiency. Owner or admin, verified only (D16).
+# Errors: FORBIDDEN (not the owner or an admin, or reason EMAIL_NOT_VERIFIED), NOT_FOUND (user), BAD_USER_INPUT
+# (unknown language or proficiency), CONFLICT (the user already has the language, or reason CONCURRENT_CHANGE: try again).
+mutation AddUserLanguage($input: AddUserLanguageInput!) {
+  addUserLanguage(input: $input) {
+    id
+    userId
+    languageId
+    name
+    proficiency
+  }
+}
