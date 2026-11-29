@@ -17,8 +17,9 @@ const FIELD_ERRORS: readonly UserSkillFailure[] = ["conflict", "invalid"];
  * `addUserSkill` request (docs/pages/16-skills-page.md, Add Skill Modal). Both fields are required and start empty,
  * so ADD (`canSave`) is possible only when both are chosen. The options are the catalog without the skills the user
  * has (`assignedSkillIds`); the backend still refuses a duplicate. A failed request keeps the values; a chosen skill
- * that is not an option any more cannot be sent again. Only a successful request closes the modal, after the list is
- * loaded again, so the skill is in the list and no longer an option when the modal opens the next time.
+ * that is not an option any more cannot be sent again. A field the user left empty says that it is required. Only a
+ * successful request closes the modal, after the list is loaded again, so the skill is in the list and no longer an
+ * option when the modal opens the next time.
  */
 export function useAddUserSkill(userId: string, assignedSkillIds: readonly string[]) {
   const t = useTranslations("skills.user.add");
@@ -29,6 +30,9 @@ export function useAddUserSkill(userId: string, assignedSkillIds: readonly strin
   // "" is nothing chosen yet: a user skill always has a level, so there is no "No mastery".
   const [mastery, setMastery] = useState<UserSkillMastery | "">("");
   const [error, setError] = useState<UserSkillFailure | undefined>();
+  // The fields the user has left: an empty one of these says that it is required.
+  const [skillTouched, setSkillTouched] = useState(false);
+  const [masteryTouched, setMasteryTouched] = useState(false);
   const catalog = useSkillOptions(isOpen);
   const [addUserSkill, { loading }] = useMutation(AddUserSkillDocument);
 
@@ -44,6 +48,8 @@ export function useAddUserSkill(userId: string, assignedSkillIds: readonly strin
     setSkillId("");
     setMastery("");
     setError(undefined);
+    setSkillTouched(false);
+    setMasteryTouched(false);
     setIsOpen(true);
   }
 
@@ -87,10 +93,13 @@ export function useAddUserSkill(userId: string, assignedSkillIds: readonly strin
     }
   }
 
-  const fieldError =
+  const refusal =
     error !== undefined && FIELD_ERRORS.includes(error) ? t(`errors.${error}`) : undefined;
   const generalError =
-    error !== undefined && fieldError === undefined ? t(`errors.${error}`) : undefined;
+    error !== undefined && refusal === undefined ? t(`errors.${error}`) : undefined;
+  const skillError =
+    refusal ?? (skillTouched && skillId === "" ? t("errors.skillRequired") : undefined);
+  const masteryError = masteryTouched && mastery === "" ? t("errors.masteryRequired") : undefined;
 
   return {
     isOpen,
@@ -98,8 +107,10 @@ export function useAddUserSkill(userId: string, assignedSkillIds: readonly strin
     setOpen: setIsOpen,
     skillId,
     select,
+    touchSkill: () => setSkillTouched(true),
     mastery,
     selectMastery,
+    touchMastery: () => setMasteryTouched(true),
     submit,
     canSave,
     pending: loading,
@@ -107,7 +118,8 @@ export function useAddUserSkill(userId: string, assignedSkillIds: readonly strin
     optionsLoading: catalog.loading,
     optionsFailed: catalog.failed,
     retryOptions: catalog.retry,
-    fieldError,
+    skillError,
+    masteryError,
     generalError,
   };
 }

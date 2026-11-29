@@ -90,7 +90,7 @@ export const Loading: Story = {
 export const Empty: Story = {
   parameters: { apollo: { mocks: [always(userSkillsMock([])), always(skillOptionsMock())] } },
   play: async ({ canvas }) => {
-    await expect(await canvas.findByText("No skills added yet")).toBeVisible();
+    await expect(await canvas.findByText("No skills here")).toBeVisible();
     await expect(canvas.getByRole("button", { name: "ADD SKILL" })).toBeEnabled();
     await expect(canvas.getByRole("button", { name: "REMOVE SKILLS" })).toBeDisabled();
   },

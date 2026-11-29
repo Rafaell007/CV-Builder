@@ -88,7 +88,7 @@ test("an employee opens their own tab and adds a skill, which is also on the Ski
   await waitForHydration(skillsTab);
   await skillsTab.click();
   await expect(page).toHaveURL(new RegExp(`${skillsUrl(alphaId)}$`));
-  await expect(page.getByText("No skills added yet")).toBeVisible();
+  await expect(page.getByText("No skills here")).toBeVisible();
   await waitForHydration(addButton(page));
 
   await openAddModal(page);

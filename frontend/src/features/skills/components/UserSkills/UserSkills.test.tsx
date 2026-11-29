@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  act,
   renderWithProviders,
   screen,
   waitFor,
@@ -64,7 +65,7 @@ describe("UserSkills", () => {
     it("shows the empty state, not an error, and keeps ADD SKILL available", async () => {
       setup([userSkillsMock([])]);
 
-      expect(await screen.findByText("No skills added yet")).toBeInTheDocument();
+      expect(await screen.findByText("No skills here")).toBeInTheDocument();
       expect(screen.queryByRole("alert")).not.toBeInTheDocument();
       expect(button("ADD SKILL")).toBeEnabled();
       expect(button("REMOVE SKILLS")).toBeDisabled();
@@ -101,7 +102,7 @@ describe("UserSkills", () => {
     it("shows the empty state without any button", async () => {
       setup([userSkillsMock([])], false);
 
-      expect(await screen.findByText("No skills added yet")).toBeInTheDocument();
+      expect(await screen.findByText("No skills here")).toBeInTheDocument();
       expect(screen.queryByRole("button")).not.toBeInTheDocument();
     });
   });
@@ -167,6 +168,24 @@ describe("UserSkills", () => {
 
       await chooseExpert(user, dialog);
       expect(dialog.getByRole("button", { name: "Add" })).toBeEnabled();
+    });
+
+    it("says under a field that it is required when the user leaves it empty", async () => {
+      const { user, dialog } = await openAddModal(skillOptionsMock());
+      await waitFor(() => expect(skillField(dialog)).toBeEnabled());
+      expect(dialog.queryByText(/is required/)).not.toBeInTheDocument();
+
+      act(() => skillField(dialog).focus());
+      await user.tab();
+      expect(dialog.getByText("Skill is required")).toBeInTheDocument();
+      expect(dialog.queryByText("Skill mastery is required")).not.toBeInTheDocument();
+
+      await user.tab();
+      expect(dialog.getByText("Skill mastery is required")).toBeInTheDocument();
+
+      await chooseDocker(user, dialog);
+      await chooseExpert(user, dialog);
+      expect(dialog.queryByText(/is required/)).not.toBeInTheDocument();
     });
 
     it("adds the skill, closes the modal and shows the skill in its category", async () => {
@@ -403,7 +422,11 @@ describe("UserSkills", () => {
     it("keeps the choice when the confirmation is cancelled", async () => {
       const { user } = await enterSelectionMode();
       const dialog = await askToRemove(user);
-      expect(dialog.getByText("Are you sure you want to remove 2 skills?")).toBeInTheDocument();
+      expect(screen.getByRole("alertdialog")).toHaveTextContent(
+        "Are you sure you want to remove 2 skills?",
+      );
+      // Only the count is bold.
+      expect(dialog.getByText("2 skills").tagName).toBe("STRONG");
 
       await user.click(dialog.getByRole("button", { name: "Cancel" }));
 
@@ -439,7 +462,7 @@ describe("UserSkills", () => {
 
       await user.click(dialog.getByRole("button", { name: "Confirm" }));
 
-      expect(await screen.findByText("No skills added yet")).toBeInTheDocument();
+      expect(await screen.findByText("No skills here")).toBeInTheDocument();
       await waitFor(() => expect(button("ADD SKILL")).toHaveFocus());
     });
 

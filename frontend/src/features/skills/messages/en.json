@@ -14,7 +14,7 @@
   },
   "remove": {
     "title": "Remove skills",
-    "message": "{count, plural, one {Are you sure you want to remove # skill?} other {Are you sure you want to remove # skills?}}",
+    "message": "{count, plural, one {Are you sure you want to remove <strong># skill</strong>?} other {Are you sure you want to remove <strong># skills</strong>?}}",
     "close": "Close",
     "confirm": "Confirm",
     "cancel": "Cancel"
@@ -26,7 +26,7 @@
     },
     "states": {
       "loading": "Loading skills",
-      "empty": "No skills added yet",
+      "empty": "No skills here",
       "error": "Failed to load skills",
       "retry": "Retry"
     },
@@ -42,6 +42,8 @@
       "retry": "Retry",
       "none": "There are no more skills to add.",
       "errors": {
+        "skillRequired": "Skill is required",
+        "masteryRequired": "Skill mastery is required",
         "conflict": "This skill is already in the list",
         "invalid": "This skill is not in the catalog any more",
         "notFound": "This user does not exist any more.",

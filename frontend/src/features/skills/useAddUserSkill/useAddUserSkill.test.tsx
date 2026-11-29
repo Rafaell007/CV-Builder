@@ -85,6 +85,28 @@ describe("useAddUserSkill", () => {
     expect(result().canSave).toBe(true);
   });
 
+  it("shows the required error of a field only after the user left it empty, and not at the next open", async () => {
+    const { result, list } = setup({
+      mocks: [userSkillsMock(), skillOptionsMock(), skillOptionsMock()],
+    });
+    await openWithOptions(result, list);
+    expect(result()).toMatchObject({ skillError: undefined, masteryError: undefined });
+
+    act(() => result().touchSkill());
+    expect(result()).toMatchObject({ skillError: "Skill is required", masteryError: undefined });
+
+    act(() => result().touchMastery());
+    expect(result().masteryError).toBe("Skill mastery is required");
+
+    act(() => result().select(docker.id));
+    act(() => result().selectMastery("EXPERT"));
+    expect(result()).toMatchObject({ skillError: undefined, masteryError: undefined });
+
+    act(() => result().setOpen(false));
+    act(() => result().open());
+    expect(result()).toMatchObject({ skillError: undefined, masteryError: undefined });
+  });
+
   it("starts empty each time the modal opens", async () => {
     const { result, list } = setup({
       mocks: [userSkillsMock(), skillOptionsMock(), skillOptionsMock()],
@@ -182,19 +204,19 @@ describe("useAddUserSkill", () => {
       isOpen: true,
       skillId: docker.id,
       mastery: "EXPERT",
-      fieldError: "This skill is already in the list",
+      skillError: "This skill is already in the list",
       generalError: undefined,
     });
     // The reloaded list has Docker, so it leaves the options and cannot be sent again.
     await expect.poll(() => result().options?.map((option) => option.name)).toEqual(["Vue"]);
     expect(result()).toMatchObject({
       canSave: false,
-      fieldError: "This skill is already in the list",
+      skillError: "This skill is already in the list",
     });
     // A second request has no mock and would replace the error.
     await act(() => result().submit());
     expect(result()).toMatchObject({
-      fieldError: "This skill is already in the list",
+      skillError: "This skill is already in the list",
       generalError: undefined,
     });
   });
@@ -214,12 +236,12 @@ describe("useAddUserSkill", () => {
 
     await act(() => result().submit());
 
-    expect(result().fieldError).toBe("This skill is not in the catalog any more");
+    expect(result().skillError).toBe("This skill is not in the catalog any more");
     await expect.poll(() => result().options?.map((option) => option.name)).toEqual(["Vue"]);
     expect(result().canSave).toBe(false);
 
     act(() => result().select("skill-8"));
-    expect(result()).toMatchObject({ canSave: true, fieldError: undefined });
+    expect(result()).toMatchObject({ canSave: true, skillError: undefined });
   });
 
   it.each([
@@ -241,7 +263,7 @@ describe("useAddUserSkill", () => {
 
     await act(() => result().submit());
 
-    expect(result()).toMatchObject({ isOpen: true, fieldError: undefined, generalError: text });
+    expect(result()).toMatchObject({ isOpen: true, skillError: undefined, generalError: text });
   });
 
   it("shows the general text when the request fails before the backend answers", async () => {

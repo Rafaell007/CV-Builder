@@ -15,7 +15,7 @@ export interface RemoveSkillsModalProps {
 }
 
 /**
- * "Are you sure you want to remove {count} skills?" with CONFIRM and CANCEL (pages 12, 16 and 22, Remove Skills
+ * "Are you sure you want to remove {count} skills?" (the count is bold, Figma) with CONFIRM and CANCEL (pages 12, 16 and 22, Remove Skills
  * Modal).
  */
 export function RemoveSkillsModal({
@@ -34,7 +34,7 @@ export function RemoveSkillsModal({
         if (!next) onCancel();
       }}
       title={t("title")}
-      message={t("message", { count })}
+      message={t.rich("message", { count, strong: (chunks) => <strong>{chunks}</strong> })}
       closeLabel={t("close")}
       confirmLabel={t("confirm")}
       cancelLabel={t("cancel")}

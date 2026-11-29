@@ -57,7 +57,7 @@ test.describe("Skills page", () => {
     await open(page);
 
     await expect(page.getByRole("navigation", { name: "Breadcrumbs" })).toContainText("Skills");
-    await expect(page.getByText("No skills added yet")).toBeVisible();
+    await expect(page.getByText("No skills here")).toBeVisible();
     await expect(removeButton(page)).toBeDisabled();
   });
 
@@ -216,7 +216,7 @@ test.describe("Skills page", () => {
     await deleteButton(page, 1).click();
     await removeDialog(page).getByRole("button", { name: "Confirm" }).click();
     await expect(removeDialog(page)).toBeHidden();
-    await expect(page.getByText("No skills added yet")).toBeVisible();
+    await expect(page.getByText("No skills here")).toBeVisible();
     await expect(removeButton(page)).toBeDisabled();
     await expect(addButton(page)).toBeFocused();
   });

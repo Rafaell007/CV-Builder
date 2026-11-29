@@ -13,8 +13,8 @@ export interface AddUserSkillModalProps {
 
 /**
  * The Add skill modal of a user (docs/pages/16 and 12, Add Skill Modal): Skill (the catalog without the skills the
- * user has) and Skill mastery, both required and empty at open, with ADD and CANCEL. There is no "No mastery": the
- * backend refuses it for the skills of a user.
+ * user has) and Skill mastery, both required and empty at open, with ADD and CANCEL. A field left empty says that
+ * it is required. There is no "No mastery": the backend refuses it for the skills of a user.
  */
 export function AddUserSkillModal({ adding }: AddUserSkillModalProps) {
   const t = useTranslations("skills.user.add");
@@ -24,8 +24,10 @@ export function AddUserSkillModal({ adding }: AddUserSkillModalProps) {
     setOpen,
     skillId,
     select,
+    touchSkill,
     mastery,
     selectMastery,
+    touchMastery,
     submit,
     canSave,
     pending,
@@ -33,7 +35,8 @@ export function AddUserSkillModal({ adding }: AddUserSkillModalProps) {
     optionsLoading,
     optionsFailed,
     retryOptions,
-    fieldError,
+    skillError,
+    masteryError,
     generalError,
   } = adding;
   const choices = (options ?? []).map((option) => ({ value: option.id, label: option.name }));
@@ -62,8 +65,9 @@ export function AddUserSkillModal({ adding }: AddUserSkillModalProps) {
         options={choices}
         value={skillId}
         onValueChange={select}
+        onBlur={touchSkill}
         disabled={optionsLoading || optionsFailed || noneLeft}
-        error={fieldError}
+        error={skillError}
         required
       />
       <Select
@@ -74,6 +78,8 @@ export function AddUserSkillModal({ adding }: AddUserSkillModalProps) {
           const next = toUserSkillMastery(value);
           if (next) selectMastery(next);
         }}
+        onBlur={touchMastery}
+        error={masteryError}
         required
       />
       {optionsLoading && (
