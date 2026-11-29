@@ -17,6 +17,13 @@
   text-align: left;
 }
 
+/* Figma SKILLS / LANGUAGES › 768w: 34 from the bar to the name. Keep 1023.98px in sync with DESKTOP_MIN_WIDTH. */
+@media (max-width: 1023.98px) {
+  .item {
+    gap: 34px;
+  }
+}
+
 /* Only an item that can be changed is a button with hover and focus; a read-only item is plain text. */
 .action {
   cursor: pointer;

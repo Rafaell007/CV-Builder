@@ -16,4 +16,9 @@
   .block {
     gap: var(--space-4);
   }
+
+  /* Figma tablet: the list is 22 narrower on each side than the block; the buttons keep its full width. */
+  .list {
+    padding: 0 22px;
+  }
 }
