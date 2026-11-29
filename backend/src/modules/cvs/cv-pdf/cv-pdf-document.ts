@@ -9,7 +9,7 @@ import type {
 } from "pdfmake/interfaces";
 import type { CvLocale } from "../cv-locale";
 import type { CvPreview } from "../cv-preview/models/cv-preview";
-import { Proficiency } from "../cv-preview/models/proficiency.enum";
+import { Proficiency } from "../../languages/models/proficiency.enum";
 import type { CvPreviewSkillGroup } from "../cv-preview/models/cv-preview-skill-group";
 import { pdfLabels } from "./cv-pdf-labels";
 import type { PdfLabels } from "./cv-pdf-labels";
