@@ -11,6 +11,13 @@
   background: var(--mastery-track);
 }
 
+/* Figma SKILLS › 768w: the bar is 78 wide. Keep 1023.98px in sync with DESKTOP_MIN_WIDTH. */
+@media (max-width: 1023.98px) {
+  .bar {
+    width: 78px;
+  }
+}
+
 .fill {
   display: block;
   height: 100%;

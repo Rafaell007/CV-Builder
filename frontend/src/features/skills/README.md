@@ -31,7 +31,7 @@ Backend: [users/skills](../../../../backend/src/modules/users/skills/README.md).
 
 ## Design
 
-- Bar: 80 × 4, fill 20 to 100% and colour by level (`--color-mastery-*`), values in `docs/design-tokens.md` (CV Skills).
+- Bar: 80 × 4 (78 on tablet), fill 20 to 100% and colour by level (`--color-mastery-*`), values in `docs/design-tokens.md` (CV Skills).
 - Selection mode, chosen skill: Figma turns the bar one grey and the name dark; we add a 1px primary border, a cue that is not colour alone (WCAG 1.4.1, accessibility wins over Figma).
 - The selection toolbar button is DELETE (Figma), with the count.
 
