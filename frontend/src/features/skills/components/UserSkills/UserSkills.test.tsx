@@ -255,6 +255,7 @@ describe("UserSkills", () => {
       [
         "the user has it already",
         "CONFLICT",
+        "This skill is already in the list",
         userSkillsMock([
           ...sampleUserSkills,
           userSkill({
@@ -266,10 +267,15 @@ describe("UserSkills", () => {
           }),
         ]),
       ],
-      ["it left the catalog", "BAD_USER_INPUT", skillOptionsMock(sampleSkillOptions.slice(1))],
+      [
+        "it left the catalog",
+        "BAD_USER_INPUT",
+        "This skill is not in the catalog any more",
+        skillOptionsMock(sampleSkillOptions.slice(1)),
+      ],
     ])(
       "keeps the name of a refused skill in the field, but not as a choice: %s",
-      async (_reason, code, reload) => {
+      async (_reason, code, message, reload) => {
         const { user, dialog } = await openAddModal(
           skillOptionsMock(),
           addUserSkillRefusedMock(docker.id, "EXPERT", code),
@@ -280,6 +286,8 @@ describe("UserSkills", () => {
 
         await user.click(dialog.getByRole("button", { name: "Add" }));
 
+        // Add is disabled while the request runs too, so wait for the refusal before the reload.
+        expect(await dialog.findByText(message)).toBeInTheDocument();
         await waitFor(() => expect(dialog.getByRole("button", { name: "Add" })).toBeDisabled());
         await waitFor(() => expect(skillField(dialog)).toBeEnabled());
         expect(skillField(dialog)).toHaveTextContent("Docker");

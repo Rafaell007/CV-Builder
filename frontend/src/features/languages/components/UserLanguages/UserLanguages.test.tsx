@@ -260,6 +260,7 @@ describe("UserLanguages", () => {
       [
         "the user has it already",
         "CONFLICT",
+        "This language is already in the list",
         userLanguagesMock([
           ...sampleUserLanguages,
           userLanguage({
@@ -273,11 +274,12 @@ describe("UserLanguages", () => {
       [
         "it left the catalog",
         "BAD_USER_INPUT",
+        "This language is not in the catalog any more",
         languageOptionsMock(sampleLanguageOptions.slice(1)),
       ],
     ])(
       "keeps the name of a refused language in the field, but not as a choice: %s",
-      async (_reason, code, reload) => {
+      async (_reason, code, message, reload) => {
         const { user, dialog } = await openAddModal(
           languageOptionsMock(),
           addUserLanguageRefusedMock(french.id, "C1", code),
@@ -288,6 +290,8 @@ describe("UserLanguages", () => {
 
         await user.click(dialog.getByRole("button", { name: "Add" }));
 
+        // Add is disabled while the request runs too, so wait for the refusal before the reload.
+        expect(await dialog.findByText(message)).toBeInTheDocument();
         await waitFor(() => expect(dialog.getByRole("button", { name: "Add" })).toBeDisabled());
         await waitFor(() => expect(languageField(dialog)).toBeEnabled());
         expect(languageField(dialog)).toHaveTextContent("French");
