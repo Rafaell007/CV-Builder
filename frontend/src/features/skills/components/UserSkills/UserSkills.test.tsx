@@ -251,6 +251,50 @@ describe("UserSkills", () => {
       expect(skillField(dialog)).toHaveTextContent("Docker");
     });
 
+    it.each([
+      [
+        "the user has it already",
+        "CONFLICT",
+        userSkillsMock([
+          ...sampleUserSkills,
+          userSkill({
+            id: "link-new",
+            skillId: docker.id,
+            name: docker.name,
+            mastery: "EXPERT",
+            category: docker.category,
+          }),
+        ]),
+      ],
+      ["it left the catalog", "BAD_USER_INPUT", skillOptionsMock(sampleSkillOptions.slice(1))],
+    ])(
+      "keeps the name of a refused skill in the field, but not as a choice: %s",
+      async (_reason, code, reload) => {
+        const { user, dialog } = await openAddModal(
+          skillOptionsMock(),
+          addUserSkillRefusedMock(docker.id, "EXPERT", code),
+          reload,
+        );
+        await chooseDocker(user, dialog);
+        await chooseExpert(user, dialog);
+
+        await user.click(dialog.getByRole("button", { name: "Add" }));
+
+        await waitFor(() => expect(dialog.getByRole("button", { name: "Add" })).toBeDisabled());
+        await waitFor(() => expect(skillField(dialog)).toBeEnabled());
+        expect(skillField(dialog)).toHaveTextContent("Docker");
+        await user.click(skillField(dialog));
+        expect(screen.getByRole("option", { name: "Docker" })).toHaveAttribute(
+          "aria-disabled",
+          "true",
+        );
+
+        await user.click(screen.getByRole("option", { name: "Vue" }));
+        expect(skillField(dialog)).toHaveTextContent("Vue");
+        expect(dialog.getByRole("button", { name: "Add" })).toBeEnabled();
+      },
+    );
+
     it("says that the email is not verified", async () => {
       const { user, dialog } = await openAddModal(
         skillOptionsMock(),
@@ -341,6 +385,20 @@ describe("UserSkills", () => {
       expect(
         await screen.findByRole("button", { name: "TypeScript Mastery: Expert" }),
       ).toBeInTheDocument();
+    });
+
+    it("disables UPDATE when the skill is not in the list any more", async () => {
+      const { user, dialog, mastery } = await openUpdateModal(
+        updateUserSkillRefusedMock(typescript.id, "EXPERT", "NOT_FOUND"),
+        userSkillsMock(sampleUserSkills.filter((skill) => skill.id !== typescript.id)),
+      );
+      await user.click(mastery);
+      await user.click(screen.getByRole("option", { name: "Expert" }));
+
+      await user.click(dialog.getByRole("button", { name: "Update" }));
+
+      expect(await dialog.findByRole("alert")).toHaveTextContent("not in the list any more");
+      await waitFor(() => expect(dialog.getByRole("button", { name: "Update" })).toBeDisabled());
     });
 
     it("keeps the chosen mastery and the old list when the backend refuses", async () => {

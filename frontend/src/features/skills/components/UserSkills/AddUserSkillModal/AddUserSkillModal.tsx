@@ -32,6 +32,7 @@ export function AddUserSkillModal({ adding }: AddUserSkillModalProps) {
     canSave,
     pending,
     options,
+    unavailable,
     optionsLoading,
     optionsFailed,
     retryOptions,
@@ -40,6 +41,12 @@ export function AddUserSkillModal({ adding }: AddUserSkillModalProps) {
     generalError,
   } = adding;
   const choices = (options ?? []).map((option) => ({ value: option.id, label: option.name }));
+  // A refused skill keeps its name in the field, but cannot be chosen again.
+  const unavailableChoice = unavailable && {
+    value: unavailable.id,
+    label: unavailable.name,
+    disabled: true,
+  };
   // Without options there is nothing to choose: say why, so the empty field does not look broken.
   const noneLeft = options !== undefined && options.length === 0;
 
@@ -62,7 +69,7 @@ export function AddUserSkillModal({ adding }: AddUserSkillModalProps) {
     >
       <Select
         label={t("skill")}
-        options={choices}
+        options={unavailableChoice ? [unavailableChoice, ...choices] : choices}
         value={skillId}
         onValueChange={select}
         onBlur={touchSkill}
