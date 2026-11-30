@@ -6,9 +6,8 @@ import { useRef, useState } from "react";
 import { useToast } from "@/shared/components";
 import { AddUserLanguageDocument, UserLanguagesDocument } from "@/shared/graphql";
 import { readUserItemFailure, type UserItemFailure } from "@/shared/userItems";
-import type { LanguageProficiency } from "../languages.types";
+import type { LanguageOptionItem, LanguageProficiency } from "../languages.types";
 import { useLanguageOptions } from "../useLanguageOptions";
-import { evictCvPreview } from "../utils";
 
 /** The failures that belong to the Language field; the others belong to the whole modal. */
 const FIELD_ERRORS: readonly UserItemFailure[] = ["conflict", "invalid"];
@@ -18,16 +17,17 @@ const FIELD_ERRORS: readonly UserItemFailure[] = ["conflict", "invalid"];
  * `addUserLanguage` request (docs/pages/18-languages-page.md, Add Language Modal). Both fields are required and start empty,
  * so ADD (`canSave`) is possible only when both are chosen. The options are the catalog without the languages the
  * user has (`assignedLanguageIds`); the backend still refuses a duplicate. A failed request keeps the values; a chosen language
- * that is not an option any more cannot be sent again. A field the user left empty says that it is required. Only a
- * successful request closes the modal, after the list is loaded again, so the language is in the list and no longer an
- * option when the modal opens the next time.
+ * that is not an option any more stays in the field (`unavailable`) but cannot be sent again. A field the user left
+ * empty says that it is required. Only a successful request closes the modal, after the list is loaded again, so the
+ * language is in the list and no longer an option when the modal opens the next time.
  */
 export function useAddUserLanguage(userId: string, assignedLanguageIds: readonly string[]) {
   const t = useTranslations("languages.user.add");
   const toast = useToast();
   const client = useApolloClient();
   const [isOpen, setIsOpen] = useState(false);
-  const [languageId, setLanguageId] = useState("");
+  // The whole option, not only its id: the field shows its name also after it left `options`.
+  const [chosen, setChosen] = useState<LanguageOptionItem | undefined>();
   // "" is nothing chosen yet: a user language always has a level, so there is no empty option.
   const [proficiency, setProficiency] = useState<LanguageProficiency | "">("");
   const [error, setError] = useState<UserItemFailure | undefined>();
@@ -40,13 +40,15 @@ export function useAddUserLanguage(userId: string, assignedLanguageIds: readonly
   // A ref changes at once, `loading` only after the next render: two calls in the same tick cannot both pass.
   const sending = useRef(false);
 
+  const languageId = chosen?.id ?? "";
   const options = catalog.options?.filter((option) => !assignedLanguageIds.includes(option.id));
   // After a refusal (the user has the language already, or it left the catalog) the chosen language is not an option any more.
   const isOption = options?.some((option) => option.id === languageId) ?? false;
+  const unavailable = isOption ? undefined : chosen;
   const canSave = isOption && proficiency !== "" && !loading;
 
   function open() {
-    setLanguageId("");
+    setChosen(undefined);
     setProficiency("");
     setError(undefined);
     setLanguageTouched(false);
@@ -55,7 +57,9 @@ export function useAddUserLanguage(userId: string, assignedLanguageIds: readonly
   }
 
   function select(id: string) {
-    setLanguageId(id);
+    const option = options?.find((item) => item.id === id);
+    if (option === undefined) return;
+    setChosen(option);
     setError(undefined);
   }
 
@@ -70,7 +74,6 @@ export function useAddUserLanguage(userId: string, assignedLanguageIds: readonly
     try {
       const { data } = await addUserLanguage({
         variables: { input: { userId, languageId, proficiency } },
-        update: evictCvPreview,
         // The list loads again for the new language; the backend decides its place.
         refetchQueries: [UserLanguagesDocument],
         // The modal waits for that reload. A failed reload is not a failed add: the page shows it with Retry. That is
@@ -118,6 +121,7 @@ export function useAddUserLanguage(userId: string, assignedLanguageIds: readonly
     canSave,
     pending: loading,
     options,
+    unavailable,
     optionsLoading: catalog.loading,
     optionsFailed: catalog.failed,
     retryOptions: catalog.retry,

@@ -256,6 +256,53 @@ describe("UserLanguages", () => {
       expect(languageField(dialog)).toHaveTextContent("French");
     });
 
+    it.each([
+      [
+        "the user has it already",
+        "CONFLICT",
+        userLanguagesMock([
+          ...sampleUserLanguages,
+          userLanguage({
+            id: "link-new",
+            languageId: french.id,
+            name: french.name,
+            proficiency: "C1",
+          }),
+        ]),
+      ],
+      [
+        "it left the catalog",
+        "BAD_USER_INPUT",
+        languageOptionsMock(sampleLanguageOptions.slice(1)),
+      ],
+    ])(
+      "keeps the name of a refused language in the field, but not as a choice: %s",
+      async (_reason, code, reload) => {
+        const { user, dialog } = await openAddModal(
+          languageOptionsMock(),
+          addUserLanguageRefusedMock(french.id, "C1", code),
+          reload,
+        );
+        await chooseFrench(user, dialog);
+        await chooseC1(user, dialog);
+
+        await user.click(dialog.getByRole("button", { name: "Add" }));
+
+        await waitFor(() => expect(dialog.getByRole("button", { name: "Add" })).toBeDisabled());
+        await waitFor(() => expect(languageField(dialog)).toBeEnabled());
+        expect(languageField(dialog)).toHaveTextContent("French");
+        await user.click(languageField(dialog));
+        expect(screen.getByRole("option", { name: "French" })).toHaveAttribute(
+          "aria-disabled",
+          "true",
+        );
+
+        await user.click(screen.getByRole("option", { name: "Spanish" }));
+        expect(languageField(dialog)).toHaveTextContent("Spanish");
+        expect(dialog.getByRole("button", { name: "Add" })).toBeEnabled();
+      },
+    );
+
     it("says that the email is not verified", async () => {
       const { user, dialog } = await openAddModal(
         languageOptionsMock(),
@@ -350,6 +397,20 @@ describe("UserLanguages", () => {
 
       await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
       expect(await screen.findByRole("button", { name: "German — C2" })).toBeInTheDocument();
+    });
+
+    it("disables UPDATE when the language is not in the list any more", async () => {
+      const { user, dialog, proficiency } = await openUpdateModal(
+        updateUserLanguageRefusedMock(german.id, "C2", "NOT_FOUND"),
+        userLanguagesMock(sampleUserLanguages.filter((language) => language.id !== german.id)),
+      );
+      await user.click(proficiency);
+      await user.click(screen.getByRole("option", { name: "C2" }));
+
+      await user.click(dialog.getByRole("button", { name: "Update" }));
+
+      expect(await dialog.findByRole("alert")).toHaveTextContent("not in the list any more");
+      await waitFor(() => expect(dialog.getByRole("button", { name: "Update" })).toBeDisabled());
     });
 
     it("keeps the chosen proficiency and the old list when the backend refuses", async () => {

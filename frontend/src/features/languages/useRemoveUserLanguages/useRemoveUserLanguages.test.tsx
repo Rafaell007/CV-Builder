@@ -1,10 +1,7 @@
-import type { ApolloClient } from "@apollo/client";
-import { useApolloClient } from "@apollo/client/react";
 import { act, screen } from "@testing-library/react";
 import type { ReactNode } from "react";
 import { describe, expect, it } from "vitest";
 import { renderWithProviders, type RenderWithProvidersOptions } from "@/shared/testing";
-import { hasCvPreview, writeCvPreview } from "../cvPreviewCache.mocks";
 import { useUserLanguages, type UseUserLanguagesResult } from "../useUserLanguages";
 import {
   removeUserLanguagesMock,
@@ -24,15 +21,13 @@ import {
 function setup(options: RenderWithProvidersOptions) {
   let current!: UseRemoveUserLanguagesResult;
   let list!: UseUserLanguagesResult;
-  let client!: ApolloClient;
   function Probe(): ReactNode {
-    client = useApolloClient();
     list = useUserLanguages(USER_ID);
     current = useRemoveUserLanguages(USER_ID);
     return null;
   }
   renderWithProviders(<Probe />, options);
-  return { result: () => current, list: () => list, client: () => client };
+  return { result: () => current, list: () => list };
 }
 
 const withoutEnglish = sampleUserLanguages.filter((language) => language.id !== "link-1");
@@ -94,24 +89,6 @@ describe("useRemoveUserLanguages", () => {
     await expect.poll(() => list().failed).toBe(true);
   });
 
-  it("drops the cached CV preview, which shows the languages", async () => {
-    const { result, list, client } = setup({
-      mocks: [
-        userLanguagesMock(),
-        removeUserLanguagesMock(["link-1"]),
-        userLanguagesMock(withoutEnglish),
-      ],
-    });
-    await chooseEnglish(result, list);
-    writeCvPreview(client().cache);
-
-    await act(async () => {
-      await result().confirm();
-    });
-
-    expect(hasCvPreview(client().cache)).toBe(false);
-  });
-
   it("on NOT_FOUND loads the list again, leaves the mode and shows a toast", async () => {
     const { result, list } = setup({
       mocks: [
@@ -129,7 +106,7 @@ describe("useRemoveUserLanguages", () => {
     expect(result()).toMatchObject({ selecting: false, confirming: false });
     expect(
       await screen.findByText(
-        "Some of these languages are not in the list any more. The list was updated.",
+        "Some of these languages are not in the list any more, or the user does not exist any more.",
       ),
     ).toBeInTheDocument();
     await expect.poll(() => list().languages).toEqual(withoutEnglish);

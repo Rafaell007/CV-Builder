@@ -1,11 +1,8 @@
 import type { MockLink } from "@apollo/client/testing";
-import type { ApolloClient } from "@apollo/client";
-import { useApolloClient } from "@apollo/client/react";
 import { act } from "@testing-library/react";
 import type { ReactNode } from "react";
 import { describe, expect, it } from "vitest";
 import { renderWithProviders, type RenderWithProvidersOptions } from "@/shared/testing";
-import { hasCvPreview, writeCvPreview } from "../cvPreviewCache.mocks";
 import { useUserLanguages, type UseUserLanguagesResult } from "../useUserLanguages";
 import {
   addUserLanguageMock,
@@ -26,9 +23,7 @@ import { useAddUserLanguage, type UseAddUserLanguageResult } from "./useAddUserL
 function setup(options: RenderWithProvidersOptions) {
   let current!: UseAddUserLanguageResult;
   let list!: UseUserLanguagesResult;
-  let client!: ApolloClient;
   function Probe(): ReactNode {
-    client = useApolloClient();
     list = useUserLanguages(USER_ID);
     current = useAddUserLanguage(
       USER_ID,
@@ -37,7 +32,7 @@ function setup(options: RenderWithProvidersOptions) {
     return null;
   }
   renderWithProviders(<Probe />, options);
-  return { result: () => current, list: () => list, client: () => client };
+  return { result: () => current, list: () => list };
 }
 
 const french = languageOption();
@@ -153,25 +148,6 @@ describe("useAddUserLanguage", () => {
     expect(list().languages?.map((language) => language.name)).toContain("French");
   });
 
-  it("drops the cached CV preview, which shows the languages", async () => {
-    const { result, list, client } = setup({
-      mocks: [
-        userLanguagesMock(),
-        languageOptionsMock(),
-        addUserLanguageMock(french, "C2"),
-        userLanguagesMock([frenchLanguage, ...sampleUserLanguages]),
-      ],
-    });
-    await openWithOptions(result, list);
-    writeCvPreview(client().cache);
-    act(() => result().select(french.id));
-    act(() => result().selectProficiency("C2"));
-
-    await act(() => result().submit());
-
-    expect(hasCvPreview(client().cache)).toBe(false);
-  });
-
   it("closes the modal when the language was added but the list does not load", async () => {
     const { result, list } = setup({
       mocks: [
@@ -242,6 +218,8 @@ describe("useAddUserLanguage", () => {
     await expect.poll(() => result().options?.map((option) => option.name)).toEqual(["Spanish"]);
     expect(result()).toMatchObject({
       canSave: false,
+      languageId: french.id,
+      unavailable: french,
       languageError: "This language is already in the list",
     });
     // A second request has no mock and would replace the error.
@@ -269,10 +247,14 @@ describe("useAddUserLanguage", () => {
 
     expect(result().languageError).toBe("This language is not in the catalog any more");
     await expect.poll(() => result().options?.map((option) => option.name)).toEqual(["Spanish"]);
-    expect(result().canSave).toBe(false);
+    expect(result()).toMatchObject({ canSave: false, unavailable: french });
 
     act(() => result().select("language-8"));
-    expect(result()).toMatchObject({ canSave: true, languageError: undefined });
+    expect(result()).toMatchObject({
+      canSave: true,
+      languageError: undefined,
+      unavailable: undefined,
+    });
   });
 
   it.each([

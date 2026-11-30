@@ -40,7 +40,7 @@ export function UserLanguages({ userId, canEdit }: UserLanguagesProps) {
     [languages],
   );
   const adding = useAddUserLanguage(userId, assignedLanguageIds);
-  const updating = useUpdateUserLanguage();
+  const updating = useUpdateUserLanguage(languages);
   const removal = useRemoveUserLanguages(userId);
   const { addRef, removeRef, cancelRef } = useSelectionFocus(
     removal.selecting,

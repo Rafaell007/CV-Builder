@@ -1,2 +1,1 @@
-export { evictCvPreview } from "./evictCvPreview";
-export { toProficiency } from "./toProficiency";
+export { toProficiency } from "./toProficiency.utils";

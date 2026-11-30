@@ -73,7 +73,7 @@
     "remove": {
       "failedTitle": "Could not remove the languages",
       "failedText": "Something went wrong. Please try again.",
-      "notFound": "Some of these languages are not in the list any more. The list was updated.",
+      "notFound": "Some of these languages are not in the list any more, or the user does not exist any more.",
       "forbidden": "You are not allowed to change the languages of this user.",
       "notVerified": "Verify your email to change languages.",
       "concurrentChange": "Someone changed these languages at the same time. Try again."

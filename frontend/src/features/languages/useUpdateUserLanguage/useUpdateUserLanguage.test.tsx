@@ -1,10 +1,7 @@
-import type { ApolloClient } from "@apollo/client";
-import { useApolloClient } from "@apollo/client/react";
 import { act } from "@testing-library/react";
 import type { ReactNode } from "react";
 import { describe, expect, it } from "vitest";
 import { renderWithProviders, type RenderWithProvidersOptions } from "@/shared/testing";
-import { hasCvPreview, writeCvPreview } from "../cvPreviewCache.mocks";
 import { useUserLanguages, type UseUserLanguagesResult } from "../useUserLanguages";
 import {
   sampleUserLanguages,
@@ -18,23 +15,22 @@ import { useUpdateUserLanguage, type UseUpdateUserLanguageResult } from "./useUp
 function setup(options: RenderWithProvidersOptions) {
   let current!: UseUpdateUserLanguageResult;
   let list!: UseUserLanguagesResult;
-  let client!: ApolloClient;
   function Probe(): ReactNode {
-    client = useApolloClient();
     list = useUserLanguages(USER_ID);
-    current = useUpdateUserLanguage();
+    current = useUpdateUserLanguage(list.languages);
     return null;
   }
   renderWithProviders(<Probe />, options);
-  return { result: () => current, list: () => list, client: () => client };
+  return { result: () => current, list: () => list };
 }
 
 // German, C1.
 const german = sampleUserLanguages[1]!;
 
 describe("useUpdateUserLanguage", () => {
-  it("opens with the saved proficiency, and UPDATE is possible only after a change", () => {
-    const { result } = setup({ mocks: [userLanguagesMock()] });
+  it("opens with the saved proficiency, and UPDATE is possible only after a change", async () => {
+    const { result, list } = setup({ mocks: [userLanguagesMock()] });
+    await expect.poll(() => list().languages).toEqual(sampleUserLanguages);
 
     act(() => result().open(german));
     expect(result()).toMatchObject({ isOpen: true, proficiency: "C1", canSave: false });
@@ -61,19 +57,33 @@ describe("useUpdateUserLanguage", () => {
     expect(list().languages?.find((language) => language.id === german.id)?.proficiency).toBe("C2");
   });
 
-  it("drops the cached CV preview, which shows the languages", async () => {
-    const { result, list, client } = setup({
-      mocks: [userLanguagesMock(), updateUserLanguageMock(german, "C2")],
-    });
-    await expect.poll(() => list().languages).toEqual(sampleUserLanguages);
-    writeCvPreview(client().cache);
-    act(() => result().open(german));
-    act(() => result().select("C2"));
+  it.each(["NOT_FOUND", "FORBIDDEN"])(
+    "stops UPDATE after %s when the reloaded list has no such language",
+    async (code) => {
+      const withoutGerman = sampleUserLanguages.filter((language) => language.id !== german.id);
+      const { result, list } = setup({
+        mocks: [
+          userLanguagesMock(),
+          updateUserLanguageRefusedMock(german.id, "C2", code),
+          userLanguagesMock(withoutGerman),
+        ],
+      });
+      await expect.poll(() => list().languages).toEqual(sampleUserLanguages);
+      act(() => result().open(german));
+      act(() => result().select("C2"));
 
-    await act(() => result().submit());
+      await act(() => result().submit());
+      await expect.poll(() => list().languages).toEqual(withoutGerman);
 
-    expect(hasCvPreview(client().cache)).toBe(false);
-  });
+      expect(result()).toMatchObject({ isOpen: true, canSave: false });
+      const { error } = result();
+      // A second request has no mock and would replace the error; another level does not help either.
+      await act(() => result().submit());
+      expect(result().error).toBe(error);
+      act(() => result().select("A1"));
+      expect(result().canSave).toBe(false);
+    },
+  );
 
   it("shows NOT_FOUND, keeps the proficiency and loads the list again", async () => {
     const withoutGerman = sampleUserLanguages.filter((language) => language.id !== german.id);
@@ -130,9 +140,10 @@ describe("useUpdateUserLanguage", () => {
     ],
     ["BAD_USER_INPUT", undefined, "Something went wrong. Please try again later"],
   ])("shows %s (%s) in the modal", async (code, reason, text) => {
-    const { result } = setup({
+    const { result, list } = setup({
       mocks: [userLanguagesMock(), updateUserLanguageRefusedMock(german.id, "C2", code, reason)],
     });
+    await expect.poll(() => list().languages).toEqual(sampleUserLanguages);
     act(() => result().open(german));
     act(() => result().select("C2"));
 

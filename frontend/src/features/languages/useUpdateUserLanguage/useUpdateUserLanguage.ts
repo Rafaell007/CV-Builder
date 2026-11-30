@@ -7,7 +7,6 @@ import { useToast } from "@/shared/components";
 import { UpdateUserLanguageDocument, UserLanguagesDocument } from "@/shared/graphql";
 import { readUserItemFailure } from "@/shared/userItems";
 import type { LanguageProficiency, UserLanguageItem } from "../languages.types";
-import { evictCvPreview } from "../utils";
 
 /** The failures with an own text in the Update modal; every other one shows the general `failed` text. */
 const OWN_TEXTS = ["notFound", "forbidden", "notVerified", "concurrentChange"] as const;
@@ -15,12 +14,13 @@ const OWN_TEXTS = ["notFound", "forbidden", "notVerified", "concurrentChange"] a
 /**
  * The Update language flow of a user: the open state of the modal, the chosen proficiency and the `updateUserLanguage` request
  * (docs/pages/18-languages-page.md, Update Language Modal). The language itself cannot change (the Language field is disabled),
- * so the only value is the proficiency. UPDATE (`canSave`) is possible only when the proficiency differs from the saved one.
+ * so the only value is the proficiency. UPDATE (`canSave`) is possible only when the proficiency differs from the saved one
+ * and the language is still in the list (`listed`).
  * The list shows the new proficiency when the backend has answered (the answer updates the cached language). A failed request
  * keeps the chosen proficiency; when the language is gone, the list loads again. The backend says `NOT_FOUND` for that only to
  * an Admin; the owner gets `FORBIDDEN`, so nobody can probe ids. Only a success closes the modal.
  */
-export function useUpdateUserLanguage() {
+export function useUpdateUserLanguage(listed: readonly UserLanguageItem[] | undefined) {
   const t = useTranslations("languages.user.update");
   const toast = useToast();
   const client = useApolloClient();
@@ -34,7 +34,9 @@ export function useUpdateUserLanguage() {
   // A ref changes at once, `loading` only after the next render: two calls in the same tick cannot both pass.
   const sending = useRef(false);
 
-  const canSave = language !== null && proficiency !== language.proficiency && !loading;
+  // After a refusal the list loads again: a language that is gone cannot be sent again.
+  const isListed = listed?.some((item) => item.id === language?.id) ?? false;
+  const canSave = language !== null && isListed && proficiency !== language.proficiency && !loading;
 
   function open(chosen: UserLanguageItem) {
     setLanguage(chosen);
@@ -49,13 +51,11 @@ export function useUpdateUserLanguage() {
   }
 
   async function submit() {
-    if (language === null || proficiency === language.proficiency || sending.current) return;
+    if (language === null || !isListed || proficiency === language.proficiency) return;
+    if (sending.current) return;
     sending.current = true;
     try {
-      await updateUserLanguage({
-        variables: { input: { id: language.id, proficiency } },
-        update: evictCvPreview,
-      });
+      await updateUserLanguage({ variables: { input: { id: language.id, proficiency } } });
       setIsOpen(false);
       toast.success({
         title: t("success.title"),

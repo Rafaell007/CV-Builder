@@ -8,7 +8,6 @@ import { useToast } from "@/shared/components";
 import { RemoveUserLanguagesDocument, UserLanguagesDocument } from "@/shared/graphql";
 import { useSelectionMode } from "@/shared/hooks";
 import { readUserItemFailure } from "@/shared/userItems";
-import { evictCvPreview } from "../utils";
 
 /** The failures with an own text in the error toast; every other one shows the general `failedText`. */
 const OWN_TEXTS = ["notFound", "forbidden", "notVerified", "concurrentChange"] as const;
@@ -47,7 +46,6 @@ export function useRemoveUserLanguages(userId: string) {
                 existing.filter((ref) => !ids.includes(readField<string>("id", ref) ?? "")),
             },
           });
-          evictCvPreview(cache);
         },
         // The list loads again, so it shows what the backend holds now.
         refetchQueries: [UserLanguagesDocument],

@@ -231,7 +231,7 @@ test.describe("Languages page", () => {
     await page.goto(`/en/cvs/${cvId}/preview`);
     await expect(preview).toContainText(languageText("English", "C1"));
 
-    // Client navigations only, so the Apollo cache still holds the old preview unless the update dropped it.
+    // Client navigations only, so the Apollo cache stays: the preview must ask the backend again when it opens.
     await waitForHydration(mainLink(page, "Languages"));
     await mainLink(page, "Languages").click();
     await languageButton(page, "English", "C1").click();
