@@ -1,9 +1,9 @@
 import { useTranslations } from "next-intl";
 import { FormErrorMessage, FormModal, Select } from "@/shared/components";
-import { MASTERY_LEVELS } from "../../../skills.constants";
-import { useMasteryLabel } from "../../../useMasteryLabel";
-import type { UseUpdateUserSkillResult } from "../../../useUpdateUserSkill";
-import { toUserSkillMastery } from "../../../utils";
+import { MASTERY_LEVELS } from "../../skills.constants";
+import { useMasteryLabel } from "../../useMasteryLabel";
+import type { UseUpdateUserSkillResult } from "../../useUpdateUserSkill";
+import { toUserSkillMastery } from "../../utils";
 
 export interface UpdateUserSkillModalProps {
   /** The state of the update flow: open state, the skill, the chosen mastery, submit and the error. */

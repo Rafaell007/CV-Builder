@@ -1,2 +1,2 @@
-export { groupSkillsByCategory } from "./groupSkillsByCategory";
-export { toUserSkillMastery } from "./toUserSkillMastery";
+export { groupSkillsByCategory } from "./groupSkillsByCategory.utils";
+export { toUserSkillMastery } from "./toUserSkillMastery.utils";

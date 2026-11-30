@@ -38,7 +38,7 @@ export function UserSkills({ userId, canEdit }: UserSkillsProps) {
   const assignedSkillIds = useMemo(() => (skills ?? []).map((skill) => skill.skillId), [skills]);
   const groups = useMemo(() => groupSkillsByCategory(skills ?? []), [skills]);
   const adding = useAddUserSkill(userId, assignedSkillIds);
-  const updating = useUpdateUserSkill();
+  const updating = useUpdateUserSkill(skills);
   const removal = useRemoveUserSkills(userId);
   const { addRef, removeRef, cancelRef } = useSelectionFocus(
     removal.selecting,

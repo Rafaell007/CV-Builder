@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { skillCategory, skillItem } from "../skills.mocks";
-import { groupSkillsByCategory } from "./groupSkillsByCategory";
+import { groupSkillsByCategory } from "./groupSkillsByCategory.utils";
 
 const frontend = skillCategory("c-1", "Frontend");
 const backend = skillCategory("c-2", "Backend");

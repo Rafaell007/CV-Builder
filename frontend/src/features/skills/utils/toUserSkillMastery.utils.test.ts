@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { toUserSkillMastery } from "./toUserSkillMastery";
+import { toUserSkillMastery } from "./toUserSkillMastery.utils";
 
 describe("toUserSkillMastery", () => {
   it.each(["BEGINNER", "ELEMENTARY", "INTERMEDIATE", "ADVANCED", "EXPERT"] as const)(
