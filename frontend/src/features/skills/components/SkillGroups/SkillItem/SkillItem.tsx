@@ -1,7 +1,8 @@
 import { useTranslations } from "next-intl";
+import { LevelItem } from "@/shared/components";
+import { MASTERY_LEVELS } from "../../../skills.constants";
 import type { SkillListItem } from "../../../skills.types";
 import { useMasteryLabel } from "../../../useMasteryLabel";
-import { MasteryBar } from "./MasteryBar";
 import styles from "./SkillItem.module.css";
 
 export interface SkillItemProps<TSkill extends SkillListItem> {
@@ -19,8 +20,9 @@ export interface SkillItemProps<TSkill extends SkillListItem> {
 }
 
 /**
- * One skill: the bar, the name, and the level in words for screen readers. When it can be changed it is a button, so
- * the keyboard works, and in the selection mode it exposes its chosen state with `aria-pressed`.
+ * One skill (`LevelItem`): the bar, the name, and the level in words for screen readers. The level `NONE` (No mastery)
+ * is not in `MASTERY_LEVELS` on purpose: it shows the empty grey bar. An unknown level (a new backend value) looks the
+ * same, not a broken page.
  */
 export function SkillItem<TSkill extends SkillListItem>({
   skill,
@@ -31,27 +33,23 @@ export function SkillItem<TSkill extends SkillListItem>({
 }: SkillItemProps<TSkill>) {
   const t = useTranslations("skills");
   const masteryLabel = useMasteryLabel();
-  const content = (
-    <>
-      <MasteryBar level={skill.mastery} selected={selected} />
-      <span className={styles.name}>{skill.name}</span>
+  const level = MASTERY_LEVELS.find((item) => item.level === skill.mastery);
+
+  return (
+    <LevelItem
+      percent={level?.percent ?? 0}
+      tone={level?.tone ?? "neutral"}
+      selecting={selecting}
+      selected={selected}
+      onPress={
+        onOpen && onToggle ? () => (selecting ? onToggle(skill.id) : onOpen(skill)) : undefined
+      }
+    >
+      {skill.name}
       {/* The space keeps the name and the level apart in the accessible name ("TypeScript Mastery: Advanced"). */}{" "}
       <span className={styles.hidden}>
         {t("masteryLevel", { level: masteryLabel(skill.mastery) })}
       </span>
-    </>
-  );
-
-  if (!onOpen || !onToggle) return <div className={styles.item}>{content}</div>;
-
-  return (
-    <button
-      type="button"
-      className={`${styles.item} ${styles.action} ${selected ? styles.selected : ""}`}
-      aria-pressed={selecting ? selected : undefined}
-      onClick={() => (selecting ? onToggle(skill.id) : onOpen(skill))}
-    >
-      {content}
-    </button>
+    </LevelItem>
   );
 }

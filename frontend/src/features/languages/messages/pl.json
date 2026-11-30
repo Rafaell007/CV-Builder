@@ -1,0 +1,82 @@
+{
+  "item": "{name} — {level}",
+  "native": "Ojczysty",
+  "selection": {
+    "remove": "Usuń",
+    "cancel": "Anuluj"
+  },
+  "remove": {
+    "title": "Usuń języki",
+    "message": "{count, plural, one {Czy na pewno chcesz usunąć <strong># język</strong>?} few {Czy na pewno chcesz usunąć <strong># języki</strong>?} many {Czy na pewno chcesz usunąć <strong># języków</strong>?} other {Czy na pewno chcesz usunąć <strong># języka</strong>?}}",
+    "close": "Zamknij",
+    "confirm": "Potwierdź",
+    "cancel": "Anuluj"
+  },
+  "user": {
+    "current": "Obecne języki",
+    "actions": {
+      "add": "DODAJ JĘZYK",
+      "remove": "USUŃ JĘZYKI"
+    },
+    "states": {
+      "loading": "Ładowanie języków",
+      "empty": "Brak języków",
+      "error": "Nie udało się wczytać języków",
+      "retry": "Spróbuj ponownie"
+    },
+    "add": {
+      "title": "Dodaj język",
+      "close": "Zamknij",
+      "language": "Język",
+      "proficiency": "Poziom znajomości języka",
+      "submit": "Dodaj",
+      "cancel": "Anuluj",
+      "loading": "Ładowanie języków",
+      "loadFailed": "Nie udało się wczytać języków do dodania.",
+      "retry": "Spróbuj ponownie",
+      "none": "Nie ma więcej języków do dodania.",
+      "errors": {
+        "languageRequired": "Język jest wymagany",
+        "proficiencyRequired": "Poziom znajomości języka jest wymagany",
+        "conflict": "Ten język jest już na liście",
+        "invalid": "Tego języka nie ma już w katalogu",
+        "notFound": "Ten użytkownik już nie istnieje.",
+        "forbidden": "Nie masz uprawnień do zmiany języków tego użytkownika.",
+        "notVerified": "Potwierdź swój adres e-mail, aby zmieniać języki.",
+        "concurrentChange": "Ktoś zmienił te języki w tym samym czasie. Spróbuj ponownie.",
+        "failed": "Coś poszło nie tak. Spróbuj ponownie później"
+      },
+      "success": {
+        "title": "Dodano język",
+        "text": "Język {name} został dodany."
+      }
+    },
+    "update": {
+      "title": "Zaktualizuj język",
+      "close": "Zamknij",
+      "language": "Język",
+      "proficiency": "Poziom znajomości języka",
+      "submit": "Zaktualizuj",
+      "cancel": "Anuluj",
+      "errors": {
+        "notFound": "Tego języka nie ma już na liście. Lista została odświeżona.",
+        "forbidden": "Nie możesz zmienić tego języka. Mógł zostać usunięty z listy.",
+        "notVerified": "Potwierdź swój adres e-mail, aby zmieniać języki.",
+        "concurrentChange": "Ktoś zmienił te języki w tym samym czasie. Spróbuj ponownie.",
+        "failed": "Coś poszło nie tak. Spróbuj ponownie później"
+      },
+      "success": {
+        "title": "Zaktualizowano język",
+        "text": "Język {name} został zapisany."
+      }
+    },
+    "remove": {
+      "failedTitle": "Nie udało się usunąć języków",
+      "failedText": "Coś poszło nie tak. Spróbuj ponownie.",
+      "notFound": "Niektórych z tych języków nie ma już na liście albo użytkownik już nie istnieje.",
+      "forbidden": "Nie masz uprawnień do zmiany języków tego użytkownika.",
+      "notVerified": "Potwierdź swój adres e-mail, aby zmieniać języki.",
+      "concurrentChange": "Ktoś zmienił te języki w tym samym czasie. Spróbuj ponownie."
+    }
+  }
+}

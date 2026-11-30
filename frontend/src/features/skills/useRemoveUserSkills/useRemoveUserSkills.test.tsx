@@ -16,7 +16,7 @@ import {
 } from "../userSkills.mocks";
 import { useRemoveUserSkills, type UseRemoveUserSkillsResult } from "./useRemoveUserSkills";
 
-// The selection mode itself (choose, count, Escape, cancel) is tested in `useSkillSelection`.
+// The selection mode itself (choose, count, Escape, cancel) is tested in `useSelectionMode` (shared/hooks).
 
 function setup(options: RenderWithProvidersOptions) {
   let current!: UseRemoveUserSkillsResult;

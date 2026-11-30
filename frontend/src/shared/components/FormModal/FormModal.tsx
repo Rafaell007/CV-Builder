@@ -77,7 +77,12 @@ export function FormModal({
       size={size}
       footer={
         <>
-          <Button variant="secondary" onClick={() => handleOpenChange(false)}>
+          <Button
+            variant="secondary"
+            // A press must not blur a field: its error would move the button away before the release (a lost click).
+            onMouseDown={(event) => event.preventDefault()}
+            onClick={() => handleOpenChange(false)}
+          >
             {cancelLabel}
           </Button>
           <Button type="submit" form={formId} disabled={!canSubmit} loading={isSubmitting}>

@@ -4,6 +4,7 @@ import type catalogs from "@/features/catalogs/messages/en.json";
 import type cvs from "@/features/cvs/messages/en.json";
 import type deviceError from "@/features/device-error/messages/en.json";
 import type forgotPassword from "@/features/forgot-password/messages/en.json";
+import type languages from "@/features/languages/messages/en.json";
 import type noInternet from "@/features/no-internet/messages/en.json";
 import type notFound from "@/features/not-found/messages/en.json";
 import type projects from "@/features/projects/messages/en.json";
@@ -26,6 +27,7 @@ export type Messages = {
   cvs: typeof cvs;
   deviceError: typeof deviceError;
   forgotPassword: typeof forgotPassword;
+  languages: typeof languages;
   noInternet: typeof noInternet;
   notFound: typeof notFound;
   projects: typeof projects;
@@ -49,6 +51,7 @@ const loaders: Record<Locale, () => Promise<Messages>> = {
     cvs: (await import("@/features/cvs/messages/en.json")).default,
     deviceError: (await import("@/features/device-error/messages/en.json")).default,
     forgotPassword: (await import("@/features/forgot-password/messages/en.json")).default,
+    languages: (await import("@/features/languages/messages/en.json")).default,
     noInternet: (await import("@/features/no-internet/messages/en.json")).default,
     notFound: (await import("@/features/not-found/messages/en.json")).default,
     projects: (await import("@/features/projects/messages/en.json")).default,
@@ -68,6 +71,7 @@ const loaders: Record<Locale, () => Promise<Messages>> = {
     cvs: (await import("@/features/cvs/messages/pl.json")).default,
     deviceError: (await import("@/features/device-error/messages/pl.json")).default,
     forgotPassword: (await import("@/features/forgot-password/messages/pl.json")).default,
+    languages: (await import("@/features/languages/messages/pl.json")).default,
     noInternet: (await import("@/features/no-internet/messages/pl.json")).default,
     notFound: (await import("@/features/not-found/messages/pl.json")).default,
     projects: (await import("@/features/projects/messages/pl.json")).default,

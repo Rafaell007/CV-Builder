@@ -290,6 +290,21 @@ describe("FormModal", () => {
     expect(screen.getByRole("dialog")).toBeInTheDocument();
   });
 
+  it.each(["Cancel", "Close"])(
+    "keeps the focus in the field while %s is pressed, so no error moves the button",
+    async (name) => {
+      const { user } = await renderOpen();
+      const input = screen.getByRole("textbox", { name: "Name" });
+      const closing = screen.getByRole("button", { name });
+
+      await user.pointer({ keys: "[MouseLeft>]", target: closing });
+      expect(input).toHaveFocus();
+
+      await user.pointer({ keys: "[/MouseLeft]", target: closing });
+      expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    },
+  );
+
   it("closes with CANCEL without sending", async () => {
     const { user, submit } = await renderOpen();
 
