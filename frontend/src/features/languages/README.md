@@ -8,8 +8,7 @@ Docs: [13-user-languages-page.md](../../../../docs/pages/13-user-languages-page.
 
 - `OwnLanguages`: content of the Languages page (`app/[locale]/(app)/languages/page.tsx`): `UserLanguages` of the signed-in user, always editable; the id comes from `me`.
 - `UserLanguages({ userId, canEdit })`: the languages of one user. Used by `OwnLanguages` and by `UserLanguagesTab` of `features/user-details`.
-- Hooks: `useUserLanguages`, `useLanguageOptions`, `useAddUserLanguage`, `useUpdateUserLanguage`, `useRemoveUserLanguages`.
-- `PROFICIENCY_LEVELS`: the seven levels with the fill and colour of the bar.
+- The hooks (`useUserLanguages`, `useLanguageOptions`, `useAddUserLanguage`, `useUpdateUserLanguage`, `useRemoveUserLanguages`) and `PROFICIENCY_LEVELS` stay inside the feature; nothing outside uses them.
 - Types: `UserLanguageItem`, `LanguageOptionItem`, `LanguageProficiency`.
 
 ## How it works
