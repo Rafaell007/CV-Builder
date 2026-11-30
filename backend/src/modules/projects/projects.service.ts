@@ -26,13 +26,9 @@ export class ProjectsService {
       field: "name",
       direction: "asc",
     });
-    const where: Prisma.ProjectWhereInput = search
-      ? {
-          OR: [
-            { name: { contains: escapeLike(search), mode: "insensitive" } },
-            { domain: { contains: escapeLike(search), mode: "insensitive" } },
-          ],
-        }
+    const contains = search ? { contains: escapeLike(search), mode: "insensitive" as const } : null;
+    const where: Prisma.ProjectWhereInput = contains
+      ? { OR: [{ name: contains }, { domain: contains }] }
       : {};
     const [rows, total] = await this.prisma.$transaction([
       this.prisma.project.findMany({
