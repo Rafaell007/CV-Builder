@@ -38,6 +38,7 @@ export function useRemoveUserLanguages(userId: string) {
       await removeUserLanguages({
         variables: { input: { userId, ids } },
         update: (cache) => {
+          // No cache id: this filters the list of every user in the cache. Safe, because a link id belongs to one user.
           // Leave the removed languages out of the cached list instead of evicting them: an evicted language makes the
           // cached list incomplete, and the page would fall back to the loading state until the list loads again.
           cache.modify({
