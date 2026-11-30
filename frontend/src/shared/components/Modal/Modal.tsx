@@ -74,7 +74,12 @@ export function Modal({
           <div className={styles.header}>
             <Dialog.Title className={styles.title}>{title}</Dialog.Title>
             <Dialog.Close asChild>
-              <CloseButton aria-label={closeLabel} className={styles.close} />
+              <CloseButton
+                aria-label={closeLabel}
+                className={styles.close}
+                // A press must not blur a field: its error would move the button away before the release (a lost click).
+                onMouseDown={(event) => event.preventDefault()}
+              />
             </Dialog.Close>
           </div>
           {hasDescription && (
