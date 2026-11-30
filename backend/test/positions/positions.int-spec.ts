@@ -206,6 +206,27 @@ describe("positions", () => {
       await expect(names({ search: "DEV" })).resolves.toEqual(["Developer"]);
     });
 
+    it.each(["%", "_", "\\"])(
+      "searches %s as a plain character, not as a wildcard",
+      async (search) => {
+        await expect(names({ search })).resolves.toEqual([]);
+      },
+    );
+
+    it.each([
+      ["o%B", "Foo%Bar"],
+      ["o_B", "Foo_Bar"],
+      ["o\\B", "Foo\\Bar"],
+    ])(
+      "finds a name that holds the characters of the search %s, and no other",
+      async (search, name) => {
+        await createPosition(name);
+        await createPosition("FooXBar");
+
+        await expect(names({ search })).resolves.toEqual([name]);
+      },
+    );
+
     it("pages the result and keeps the total of all matches", async () => {
       const { body } = await graphqlRequest(app, LIST, {
         cookies: admin,
