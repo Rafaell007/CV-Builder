@@ -1,5 +1,5 @@
 import { ConflictException, Injectable, NotFoundException } from "@nestjs/common";
-import { ListArgs, resolveSort, toSkipTake } from "../../common/pagination";
+import { escapeLike, ListArgs, resolveSort, toSkipTake } from "../../common/pagination";
 import { Prisma } from "../../generated/prisma/client";
 import { PrismaService } from "../../prisma/prisma.service";
 import type { CreatePositionInput } from "./dto/create-position.input";
@@ -19,7 +19,7 @@ export class PositionsService {
       direction: "asc",
     });
     const where: Prisma.PositionWhereInput = search
-      ? { name: { contains: search, mode: "insensitive" } }
+      ? { name: { contains: escapeLike(search), mode: "insensitive" } }
       : {};
     const [items, total] = await this.prisma.$transaction([
       this.prisma.position.findMany({

@@ -132,5 +132,14 @@ describe("UserLayout", () => {
       expect(await screen.findByText("Caught: INTERNAL_SERVER_ERROR")).toBeInTheDocument();
       expect(screen.queryByText("Tab page")).not.toBeInTheDocument();
     });
+
+    it("throws to the error page when the answer has no user and no error", async () => {
+      await setup("ADMIN", { ...userMock("10"), result: { data: { user: null } } });
+
+      expect(
+        await screen.findByText("Caught: The user query returned no user"),
+      ).toBeInTheDocument();
+      expect(screen.queryByText("Tab page")).not.toBeInTheDocument();
+    });
   });
 });

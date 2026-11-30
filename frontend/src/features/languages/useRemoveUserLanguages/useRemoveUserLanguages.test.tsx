@@ -128,4 +128,43 @@ describe("useRemoveUserLanguages", () => {
     expect(result()).toMatchObject({ selecting: true, confirming: false, selectedIds: ["link-1"] });
     expect(await screen.findByText("Verify your email to change languages.")).toBeInTheDocument();
   });
+
+  it("on any other failure keeps the choice and shows the general text", async () => {
+    const { result, list } = setup({
+      mocks: [
+        userLanguagesMock(),
+        removeUserLanguagesRefusedMock(["link-1"], "INTERNAL_SERVER_ERROR"),
+      ],
+    });
+    await chooseEnglish(result, list);
+
+    await act(async () => {
+      await expect(result().confirm()).resolves.toBe(false);
+    });
+
+    expect(result()).toMatchObject({ selecting: true, confirming: false, selectedIds: ["link-1"] });
+    expect(await screen.findByText("Could not remove the languages")).toBeInTheDocument();
+    expect(screen.getByText("Something went wrong. Please try again.")).toBeInTheDocument();
+  });
+
+  it("sends one request when it is confirmed twice in the same tick", async () => {
+    // One mock for `removeUserLanguages`: a second request would fail and show the error toast.
+    const { result, list } = setup({
+      mocks: [
+        userLanguagesMock(),
+        removeUserLanguagesMock(["link-1"]),
+        userLanguagesMock(withoutEnglish),
+      ],
+    });
+    await chooseEnglish(result, list);
+
+    await act(async () => {
+      // Both calls come from the same render, before `pending` could change.
+      const { confirm } = result();
+      await expect(Promise.all([confirm(), confirm()])).resolves.toEqual([true, false]);
+    });
+
+    expect(screen.queryByText("Could not remove the languages")).not.toBeInTheDocument();
+    expect(list().languages).toEqual(withoutEnglish);
+  });
 });

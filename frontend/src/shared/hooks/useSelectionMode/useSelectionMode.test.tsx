@@ -14,9 +14,9 @@ function setup() {
   return { result: () => current };
 }
 
-function pressEscape() {
+function pressKey(key: string) {
   act(() => {
-    document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }));
+    document.dispatchEvent(new KeyboardEvent("keydown", { key }));
   });
 }
 
@@ -75,15 +75,25 @@ describe("useSelectionMode", () => {
     act(() => result().start());
     act(() => result().toggle("link-1"));
 
-    pressEscape();
+    pressKey("Escape");
 
     expect(result()).toMatchObject({ selecting: false, count: 0 });
+  });
+
+  it("keeps the mode and the choice on any other key", () => {
+    const { result } = setup();
+    act(() => result().start());
+    act(() => result().toggle("link-1"));
+
+    pressKey("Enter");
+
+    expect(result()).toMatchObject({ selecting: true, selectedIds: ["link-1"] });
   });
 
   it("does nothing on Escape outside the selection mode", () => {
     const { result } = setup();
 
-    pressEscape();
+    pressKey("Escape");
 
     expect(result()).toMatchObject({ selecting: false, count: 0, confirming: false });
   });
@@ -94,7 +104,7 @@ describe("useSelectionMode", () => {
     act(() => result().toggle("link-1"));
     act(() => result().askToRemove());
 
-    pressEscape();
+    pressKey("Escape");
 
     expect(result()).toMatchObject({ selecting: true, confirming: true, count: 1 });
   });

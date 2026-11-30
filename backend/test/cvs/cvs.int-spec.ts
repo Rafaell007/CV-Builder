@@ -137,6 +137,28 @@ describe("cvs", () => {
       expect((await list(ann, { search: "Ben" })).total).toBe(0);
     });
 
+    it.each(["%", "_", "\\"])(
+      "searches %s as a plain character, not as a wildcard",
+      async (search) => {
+        expect((await list(admin, { search })).names).toEqual([]);
+      },
+    );
+
+    it("finds a name that holds the characters %, _ and \\ of the search, and no other", async () => {
+      const texts = ["Foo%Bar", "Foo_Bar", "Foo\\Bar", "FooXBar"];
+      const data = { userId: ann.id, education: "MSc", description: "Text" };
+      await prisma.cv.createMany({ data: texts.map((name) => ({ ...data, name })) });
+
+      try {
+        expect((await list(ann, { search: "o%B" })).names).toEqual(["Foo%Bar"]);
+        expect((await list(ann, { search: "o_B" })).names).toEqual(["Foo_Bar"]);
+        expect((await list(ann, { search: "o\\B" })).names).toEqual(["Foo\\Bar"]);
+      } finally {
+        // The other tests count the CVs.
+        await prisma.cv.deleteMany({ where: { name: { in: texts } } });
+      }
+    });
+
     it("sorts by name in both directions", async () => {
       const desc = await list(admin, { sort: { field: "name", direction: "DESC" } });
 

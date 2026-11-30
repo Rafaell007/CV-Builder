@@ -90,6 +90,14 @@ describe("DepartmentsService", () => {
       expect(prisma.department.count).toHaveBeenCalledWith({ where });
     });
 
+    it("treats % and _ in the search as plain characters", async () => {
+      await createService().list({ search: "a_b%", page: page() });
+
+      const where = { name: { contains: "a\\_b\\%", mode: "insensitive" } };
+      expect(prisma.department.findMany).toHaveBeenCalledWith(expect.objectContaining({ where }));
+      expect(prisma.department.count).toHaveBeenCalledWith({ where });
+    });
+
     it("returns all departments for an empty search and skips the earlier pages", async () => {
       await createService().list({ search: "", page: { number: 3, size: 10 } });
 
@@ -177,6 +185,13 @@ describe("DepartmentsService", () => {
 
       await expect(createService().update({ id: ID, name: "Sales" })).rejects.toBe(error);
     });
+
+    it("passes on an error without a Prisma code", async () => {
+      const error = new Error("Connection lost");
+      prisma.department.update.mockRejectedValue(error);
+
+      await expect(createService().update({ id: ID, name: "Sales" })).rejects.toBe(error);
+    });
   });
 
   describe("delete", () => {
@@ -206,6 +221,13 @@ describe("DepartmentsService", () => {
 
     it("passes on other database errors", async () => {
       const error = databaseError("P1001");
+      prisma.department.delete.mockRejectedValue(error);
+
+      await expect(createService().delete(ID)).rejects.toBe(error);
+    });
+
+    it("passes on an error without a Prisma code", async () => {
+      const error = new Error("Connection lost");
       prisma.department.delete.mockRejectedValue(error);
 
       await expect(createService().delete(ID)).rejects.toBe(error);

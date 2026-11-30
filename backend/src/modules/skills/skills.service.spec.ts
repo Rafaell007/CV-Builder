@@ -132,6 +132,14 @@ describe("SkillsService", () => {
       expect(prisma.skill.count).toHaveBeenCalledWith({ where });
     });
 
+    it("treats % and _ in the search as plain characters", async () => {
+      await createService().listPage({ search: "a_b%", page: page() });
+
+      const where = { name: { contains: "a\\_b\\%", mode: "insensitive" } };
+      expect(prisma.skill.findMany).toHaveBeenCalledWith(expect.objectContaining({ where }));
+      expect(prisma.skill.count).toHaveBeenCalledWith({ where });
+    });
+
     it("returns all skills for an empty search and skips the earlier pages", async () => {
       await createService().listPage({ search: "", page: { number: 3, size: 10 } });
 
@@ -226,6 +234,13 @@ describe("SkillsService", () => {
 
       await expect(createService().update({ id: ID, ...INPUT })).rejects.toBe(error);
     });
+
+    it("passes on an error without a Prisma code", async () => {
+      const error = new Error("Connection lost");
+      prisma.skill.update.mockRejectedValue(error);
+
+      await expect(createService().update({ id: ID, ...INPUT })).rejects.toBe(error);
+    });
   });
 
   describe("delete", () => {
@@ -255,6 +270,13 @@ describe("SkillsService", () => {
 
     it("passes on other database errors", async () => {
       const error = databaseError("P1001");
+      prisma.skill.delete.mockRejectedValue(error);
+
+      await expect(createService().delete(ID)).rejects.toBe(error);
+    });
+
+    it("passes on an error without a Prisma code", async () => {
+      const error = new Error("Connection lost");
       prisma.skill.delete.mockRejectedValue(error);
 
       await expect(createService().delete(ID)).rejects.toBe(error);

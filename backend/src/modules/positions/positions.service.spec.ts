@@ -90,6 +90,14 @@ describe("PositionsService", () => {
       expect(prisma.position.count).toHaveBeenCalledWith({ where });
     });
 
+    it("treats % and _ in the search as plain characters", async () => {
+      await createService().list({ search: "a_b%", page: page() });
+
+      const where = { name: { contains: "a\\_b\\%", mode: "insensitive" } };
+      expect(prisma.position.findMany).toHaveBeenCalledWith(expect.objectContaining({ where }));
+      expect(prisma.position.count).toHaveBeenCalledWith({ where });
+    });
+
     it("returns all positions for an empty search and skips the earlier pages", async () => {
       await createService().list({ search: "", page: { number: 3, size: 10 } });
 
@@ -177,6 +185,13 @@ describe("PositionsService", () => {
 
       await expect(createService().update({ id: ID, name: "Tester" })).rejects.toBe(error);
     });
+
+    it("passes on an error without a Prisma code", async () => {
+      const error = new Error("Connection lost");
+      prisma.position.update.mockRejectedValue(error);
+
+      await expect(createService().update({ id: ID, name: "Tester" })).rejects.toBe(error);
+    });
   });
 
   describe("delete", () => {
@@ -206,6 +221,13 @@ describe("PositionsService", () => {
 
     it("passes on other database errors", async () => {
       const error = databaseError("P1001");
+      prisma.position.delete.mockRejectedValue(error);
+
+      await expect(createService().delete(ID)).rejects.toBe(error);
+    });
+
+    it("passes on an error without a Prisma code", async () => {
+      const error = new Error("Connection lost");
       prisma.position.delete.mockRejectedValue(error);
 
       await expect(createService().delete(ID)).rejects.toBe(error);

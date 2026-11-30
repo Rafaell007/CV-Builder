@@ -20,4 +20,4 @@ The global catalog of departments (page 25). A user can be assigned one departme
 
 ## Notes
 
-- **Search:** `%` and `_` typed by the user act as wildcards. Use the escape helper from `common/pagination` (fixed first in languages, KAN-99).
+- **Search:** `%`, `_` and `\` are escaped with `escapeLike` from `common/pagination`, so they search as plain characters.

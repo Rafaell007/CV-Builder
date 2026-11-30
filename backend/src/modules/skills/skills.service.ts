@@ -1,6 +1,6 @@
 import { ConflictException, Injectable, NotFoundException } from "@nestjs/common";
 import { ValidationFailedException } from "../../common/errors";
-import { ListArgs, resolveSort, toSkipTake } from "../../common/pagination";
+import { escapeLike, ListArgs, resolveSort, toSkipTake } from "../../common/pagination";
 import { Prisma } from "../../generated/prisma/client";
 import { PrismaService } from "../../prisma/prisma.service";
 import type { EnvironmentSkill } from "../projects/models/environment-skill";
@@ -60,7 +60,7 @@ export class SkillsService {
       direction: "asc",
     });
     const where: Prisma.SkillWhereInput = search
-      ? { name: { contains: search, mode: "insensitive" } }
+      ? { name: { contains: escapeLike(search), mode: "insensitive" } }
       : {};
     const [items, total] = await this.prisma.$transaction([
       this.prisma.skill.findMany({

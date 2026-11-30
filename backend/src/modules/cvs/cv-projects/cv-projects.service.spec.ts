@@ -194,6 +194,16 @@ describe("CvProjectsService.list", () => {
     });
   });
 
+  it("treats % and _ in the search as plain characters", async () => {
+    await service.list(USER, { cvId: "cv-1", search: "a_b%" });
+
+    const contains = { contains: "a\\_b\\%", mode: "insensitive" };
+    expect(firstCall<{ where: unknown }>(prisma.cvProject.findMany).where).toEqual({
+      cvId: "cv-1",
+      project: { OR: [{ name: contains }, { domain: contains }] },
+    });
+  });
+
   it("sorts by the project name ascending by default, with the id as tie-breaker", async () => {
     await service.list(USER, { cvId: "cv-1" });
 
