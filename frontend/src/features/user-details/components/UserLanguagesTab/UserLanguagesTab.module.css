@@ -1,0 +1,13 @@
+/* The heading starts 32 under the tabs on both widths (Figma USER LANGUAGES, measured on the images, 2026-11-29);
+   UserLayout gives 24 of it. */
+.tab {
+  padding-top: var(--space-2);
+}
+
+/* Figma tablet: the block fills the content, so it takes back the 16px side padding of UserLayout. Keep 1023.98px in
+   sync with DESKTOP_MIN_WIDTH. */
+@media (max-width: 1023.98px) {
+  .tab {
+    margin: 0 calc(-1 * var(--space-4));
+  }
+}
