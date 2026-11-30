@@ -18,7 +18,8 @@ Docs: [13-user-languages-page.md](../../../../docs/pages/13-user-languages-page.
 - A language shows its level as visible text (`English — C1`), because a read-only viewer cannot open the modal and two levels can have the same colour. `NATIVE` is translated; A1 to C2 are the same in every language (`useProficiencyLabel`).
 - Data (PLAN D6, SSR): both routes preload `userLanguages` with `PrefetchQuery`, and `useUserLanguages` reads it with `useQuery`, so the first HTML has the list, the browser sends no request of its own, and a failure stays inside the page with Retry. `/languages` asks `me` first, because the languages are read by user id.
 - The options of the Add modal are the catalog (`languageOptions`, asked again each time the modal opens) without the assigned languages. Both fields are required: ADD stays disabled until both are chosen, and a field left empty says so.
-- The page changes only after the backend answered. Every change also drops the cached CV previews (`evictCvPreview`), which show the languages.
+- After a refused add the chosen language keeps its name in the field, but it is disabled in the list and ADD stays disabled. UPDATE is disabled when the language is not in the reloaded list any more.
+- The page changes only after the backend answered. The CV preview shows the languages too; it needs no update from here, because `useCvPreview` asks the backend each time the page opens.
 - An update refused with `NOT_FOUND` or `FORBIDDEN` loads the list again: the language may be gone, and the backend tells the owner `FORBIDDEN` then. `readUserItemFailure` (`shared/userItems`) turns an error into the text to show.
 - **No limit on the number of chosen languages in the UI.** The backend limits the ids in one remove, as for skills; more are refused as `BAD_USER_INPUT` (general text).
 
@@ -30,4 +31,4 @@ Docs: [13-user-languages-page.md](../../../../docs/pages/13-user-languages-page.
 ## Texts, mocks, tests
 
 - `messages/` (namespace `languages`, `en` and `pl`).
-- Mocks: `userLanguages.mocks.ts`, `cvPreviewCache.mocks.ts` (tests and stories only). Stories: `UserLanguages.stories.tsx`. E2E: `e2e/languages/languages.spec.ts` and `e2e/user-languages/user-languages.spec.ts`.
+- Mocks: `userLanguages.mocks.ts` (tests and stories only). Stories: `UserLanguages.stories.tsx`. E2E: `e2e/languages/languages.spec.ts` and `e2e/user-languages/user-languages.spec.ts`.
