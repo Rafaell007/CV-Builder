@@ -1,6 +1,6 @@
 import { ConflictException, Injectable, NotFoundException } from "@nestjs/common";
 import { ValidationFailedException } from "../../common/errors";
-import { ListArgs, resolveSort, toSkipTake } from "../../common/pagination";
+import { escapeLike, ListArgs, resolveSort, toSkipTake } from "../../common/pagination";
 import { Prisma } from "../../generated/prisma/client";
 import { PrismaService } from "../../prisma/prisma.service";
 import type { CreateProjectInput } from "./dto/create-project.input";
@@ -29,8 +29,8 @@ export class ProjectsService {
     const where: Prisma.ProjectWhereInput = search
       ? {
           OR: [
-            { name: { contains: search, mode: "insensitive" } },
-            { domain: { contains: search, mode: "insensitive" } },
+            { name: { contains: escapeLike(search), mode: "insensitive" } },
+            { domain: { contains: escapeLike(search), mode: "insensitive" } },
           ],
         }
       : {};

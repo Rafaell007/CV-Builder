@@ -1,6 +1,6 @@
 import { ForbiddenException, Injectable, NotFoundException } from "@nestjs/common";
 import type { AuthUser } from "../../common/auth";
-import { resolveSort, toSkipTake } from "../../common/pagination";
+import { escapeLike, resolveSort, toSkipTake } from "../../common/pagination";
 import type { Prisma } from "../../generated/prisma/client";
 import { Role } from "../../generated/prisma/enums";
 import { PrismaService } from "../../prisma/prisma.service";
@@ -135,7 +135,7 @@ export class CvsService {
 
 /** Users search by name; admins also by the email of the owner. */
 function searchConditions(search: string, isAdmin: boolean): Prisma.CvWhereInput[] {
-  const contains = { contains: search, mode: "insensitive" as const };
+  const contains = { contains: escapeLike(search), mode: "insensitive" as const };
   return isAdmin ? [{ name: contains }, { user: { email: contains } }] : [{ name: contains }];
 }
 

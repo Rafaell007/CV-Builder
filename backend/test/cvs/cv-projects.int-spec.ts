@@ -180,6 +180,42 @@ describe("cv projects", () => {
       expect((await list(ann, annCv, { search: "nothing" })).names).toEqual([]);
     });
 
+    it.each(["%", "_", "\\"])(
+      "searches %s as a plain character, not as a wildcard",
+      async (search) => {
+        await addedEntry(ann);
+
+        expect((await list(ann, annCv, { search })).names).toEqual([]);
+      },
+    );
+
+    it("finds a name that holds the characters %, _ and \\ of the search, and no other", async () => {
+      const texts = ["Foo%Bar", "Foo_Bar", "Foo\\Bar", "FooXBar"];
+
+      try {
+        for (const name of texts) {
+          const { id } = await prisma.project.create({
+            data: {
+              name,
+              domain: "Finance",
+              description: "Catalog text",
+              startDate: new Date("2026-01-01"),
+              endDate: new Date("2026-12-31"),
+            },
+          });
+          await addedEntry(ann, { projectId: id });
+        }
+
+        expect((await list(ann, annCv, { search: "o%B" })).names).toEqual(["Foo%Bar"]);
+        expect((await list(ann, annCv, { search: "o_B" })).names).toEqual(["Foo_Bar"]);
+        expect((await list(ann, annCv, { search: "o\\B" })).names).toEqual(["Foo\\Bar"]);
+      } finally {
+        // The other tests list the whole catalog.
+        await prisma.cvProject.deleteMany();
+        await prisma.project.deleteMany({ where: { name: { in: texts } } });
+      }
+    });
+
     it("never finds the entries of another CV by search (AC-40)", async () => {
       await addedEntry(ann, { cvId: annOtherCv });
 

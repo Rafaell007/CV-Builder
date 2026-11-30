@@ -1,7 +1,7 @@
 import { ConflictException, Injectable, NotFoundException } from "@nestjs/common";
 import type { AuthUser } from "../../../common/auth";
 import { ValidationFailedException } from "../../../common/errors";
-import { resolveSort } from "../../../common/pagination";
+import { escapeLike, resolveSort } from "../../../common/pagination";
 import type { ResolvedSort } from "../../../common/pagination";
 import { Prisma } from "../../../generated/prisma/client";
 import { PrismaService } from "../../../prisma/prisma.service";
@@ -177,7 +177,7 @@ export class CvProjectsService {
 
 /** Search matches the name and the domain of the project, without regard to case. */
 function searchConditions(search: string): Prisma.ProjectWhereInput[] {
-  const contains = { contains: search, mode: "insensitive" as const };
+  const contains = { contains: escapeLike(search), mode: "insensitive" as const };
   return [{ name: contains }, { domain: contains }];
 }
 

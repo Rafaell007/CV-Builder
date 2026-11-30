@@ -156,6 +156,13 @@ describe("CvsService.list", () => {
     });
   });
 
+  it("treats % and _ in the search as plain characters", async () => {
+    await service.list(ADMIN, args({ search: "a_b%" }));
+
+    const contains = { contains: "a\\_b\\%", mode: "insensitive" };
+    expect(whereOfList()).toEqual({ OR: [{ name: contains }, { user: { email: contains } }] });
+  });
+
   it("sorts by name with a stable tie-breaker and counts the same rows", async () => {
     await service.list(
       USER,

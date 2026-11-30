@@ -137,6 +137,19 @@ describe("ProjectsService", () => {
       expect(prisma.project.count).toHaveBeenCalledWith({ where });
     });
 
+    it("treats % and _ in the search as plain characters", async () => {
+      await createService().list({ search: "a_b%", page: page() });
+
+      const where = {
+        OR: [
+          { name: { contains: "a\\_b\\%", mode: "insensitive" } },
+          { domain: { contains: "a\\_b\\%", mode: "insensitive" } },
+        ],
+      };
+      expect(prisma.project.findMany).toHaveBeenCalledWith(expect.objectContaining({ where }));
+      expect(prisma.project.count).toHaveBeenCalledWith({ where });
+    });
+
     it("returns all projects for an empty search and skips the earlier pages", async () => {
       await createService().list({ search: "", page: { number: 3, size: 10 } });
 
