@@ -6,6 +6,7 @@ const LANGUAGE_ID = "6f1d3c52-8a0e-4f6c-9a43-2b7d5e1c9a10";
 
 function setup() {
   const service = {
+    listOptions: jest.fn().mockResolvedValue([]),
     list: jest.fn().mockResolvedValue({ items: [], total: 0 }),
     create: jest.fn().mockResolvedValue({ id: LANGUAGE_ID }),
     update: jest.fn().mockResolvedValue({ id: LANGUAGE_ID }),
@@ -15,9 +16,32 @@ function setup() {
 }
 
 describe("LanguagesResolver", () => {
-  it("is for admins only", () => {
-    expect(Reflect.getMetadata("auth:roles", LanguagesResolver)).toEqual([Role.ADMIN]);
+  // Reads the methods from the class, so a new operation without @Roles fails here.
+  it.each(
+    Object.getOwnPropertyNames(LanguagesResolver.prototype).filter(
+      (name) => name !== "constructor" && name !== "listOptions",
+    ),
+  )("%s is for admins only", (name) => {
+    const method = LanguagesResolver.prototype[name as keyof LanguagesResolver];
+
+    expect(Reflect.getMetadata("auth:roles", method)).toEqual([Role.ADMIN]);
+  });
+
+  it("listOptions is for every signed-in user", () => {
+    const proto = LanguagesResolver.prototype;
+
+    expect(Reflect.getMetadata("auth:roles", proto.listOptions)).toBeUndefined();
+    expect(Reflect.getMetadata("auth:roles", LanguagesResolver)).toBeUndefined();
+    expect(Reflect.getMetadata("auth:isPublic", proto.listOptions)).toBeUndefined();
     expect(Reflect.getMetadata("auth:isPublic", LanguagesResolver)).toBeUndefined();
+  });
+
+  it("listOptions returns the options of the service", async () => {
+    const { resolver, service } = setup();
+
+    await expect(resolver.listOptions()).resolves.toEqual([]);
+
+    expect(service.listOptions).toHaveBeenCalled();
   });
 
   it("list passes the arguments to the service", async () => {

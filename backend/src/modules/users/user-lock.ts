@@ -3,8 +3,8 @@ import { Prisma } from "../../generated/prisma/client";
 import { Role } from "../auth/models/role.enum";
 
 /**
- * Shared by the writes on a user (`UsersService`, `AvatarsService`, `UserSkillsService`): who may act and the row
- * lock. The transaction errors to retry are in `common/errors` (`toTransactionConflict`).
+ * Shared by the writes on a user (`UsersService`, `AvatarsService`, `UserSkillsService`, `UserLanguagesService`): who
+ * may act and the row lock. The transaction errors to retry are in `common/errors` (`toTransactionConflict`).
  */
 
 /**

@@ -51,6 +51,19 @@ describe("LanguagesService", () => {
     prisma.$transaction.mockImplementation((queries: Promise<unknown>[]) => Promise.all(queries));
   });
 
+  describe("listOptions", () => {
+    it("lists every language, by name, then id", async () => {
+      prisma.language.findMany.mockResolvedValue([LANGUAGE]);
+
+      await expect(createService().listOptions()).resolves.toEqual([LANGUAGE]);
+
+      expect(prisma.language.findMany).toHaveBeenCalledWith({
+        select: SELECT,
+        orderBy: [{ name: "asc" }, { id: "asc" }],
+      });
+    });
+  });
+
   describe("list", () => {
     beforeEach(() => {
       prisma.language.findMany.mockResolvedValue([LANGUAGE]);

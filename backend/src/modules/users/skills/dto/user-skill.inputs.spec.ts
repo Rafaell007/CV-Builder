@@ -66,5 +66,8 @@ describe("RemoveUserSkillsInput", () => {
     await expect(
       failedFields(RemoveUserSkillsInput, { userId: ID, ids: [ID, ID] }),
     ).resolves.toEqual(["ids"]);
+    await expect(
+      failedFields(RemoveUserSkillsInput, { userId: ID, ids: [ID, ID.toUpperCase()] }),
+    ).resolves.toEqual(["ids"]);
   });
 });
