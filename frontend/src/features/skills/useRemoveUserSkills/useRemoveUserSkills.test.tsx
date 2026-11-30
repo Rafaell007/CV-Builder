@@ -148,4 +148,40 @@ describe("useRemoveUserSkills", () => {
     expect(result()).toMatchObject({ selecting: true, confirming: false, selectedIds: ["link-1"] });
     expect(await screen.findByText("Verify your email to change skills.")).toBeInTheDocument();
   });
+
+  it("on any other failure keeps the choice and shows the general text", async () => {
+    const { result, list } = setup({
+      mocks: [userSkillsMock(), removeUserSkillsRefusedMock(["link-1"], "INTERNAL_SERVER_ERROR")],
+    });
+    await chooseJavaScript(result, list);
+
+    await act(async () => {
+      await expect(result().confirm()).resolves.toBe(false);
+    });
+
+    expect(result()).toMatchObject({ selecting: true, confirming: false, selectedIds: ["link-1"] });
+    expect(await screen.findByText("Could not remove the skills")).toBeInTheDocument();
+    expect(screen.getByText("Something went wrong. Please try again.")).toBeInTheDocument();
+  });
+
+  it("sends one request when it is confirmed twice in the same tick", async () => {
+    // One mock for `removeUserSkills`: a second request would fail and show the error toast.
+    const { result, list } = setup({
+      mocks: [
+        userSkillsMock(),
+        removeUserSkillsMock(["link-1"]),
+        userSkillsMock(withoutJavaScript),
+      ],
+    });
+    await chooseJavaScript(result, list);
+
+    await act(async () => {
+      // Both calls come from the same render, before `pending` could change.
+      const { confirm } = result();
+      await expect(Promise.all([confirm(), confirm()])).resolves.toEqual([true, false]);
+    });
+
+    expect(screen.queryByText("Could not remove the skills")).not.toBeInTheDocument();
+    expect(list().skills).toEqual(withoutJavaScript);
+  });
 });
