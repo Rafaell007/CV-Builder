@@ -101,7 +101,7 @@ jobs:
       # The test script runs codegen first, so no separate codegen step.
       # A private-repo runner has 2 vCPUs and Vitest then starts only 1 worker by default, so the
       # unit test files ran one after another. Two workers halve the time of the step.
-      # A shard sees only a third of the code, so test:shard turns the 80 % thresholds off; the merge job checks them.
+      # A shard sees only a quarter of the code, so test:shard turns the 80 % thresholds off; the merge job checks them.
       - name: Test shard ${{ matrix.shard }}/4
         run: pnpm --filter @cv-builder/frontend test:shard --shard=${{ matrix.shard }}/4 --maxWorkers=2
 

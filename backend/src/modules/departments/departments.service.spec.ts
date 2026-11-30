@@ -90,6 +90,14 @@ describe("DepartmentsService", () => {
       expect(prisma.department.count).toHaveBeenCalledWith({ where });
     });
 
+    it("treats % and _ in the search as plain characters", async () => {
+      await createService().list({ search: "a_b%", page: page() });
+
+      const where = { name: { contains: "a\\_b\\%", mode: "insensitive" } };
+      expect(prisma.department.findMany).toHaveBeenCalledWith(expect.objectContaining({ where }));
+      expect(prisma.department.count).toHaveBeenCalledWith({ where });
+    });
+
     it("returns all departments for an empty search and skips the earlier pages", async () => {
       await createService().list({ search: "", page: { number: 3, size: 10 } });
 

@@ -132,6 +132,14 @@ describe("SkillsService", () => {
       expect(prisma.skill.count).toHaveBeenCalledWith({ where });
     });
 
+    it("treats % and _ in the search as plain characters", async () => {
+      await createService().listPage({ search: "a_b%", page: page() });
+
+      const where = { name: { contains: "a\\_b\\%", mode: "insensitive" } };
+      expect(prisma.skill.findMany).toHaveBeenCalledWith(expect.objectContaining({ where }));
+      expect(prisma.skill.count).toHaveBeenCalledWith({ where });
+    });
+
     it("returns all skills for an empty search and skips the earlier pages", async () => {
       await createService().listPage({ search: "", page: { number: 3, size: 10 } });
 
