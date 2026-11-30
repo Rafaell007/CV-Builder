@@ -1,0 +1,4 @@
+/* Figma LANGUAGES, 1440 and 768 (measured on the images, 2026-11-29): 32 between the header and the heading. */
+.page {
+  padding: var(--space-8) 0 var(--space-6);
+}

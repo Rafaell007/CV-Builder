@@ -1,0 +1,7 @@
+# Removes languages of a user. The catalog languages stay. Owner or admin, verified only (D16). All or nothing: one id
+# that is not a link of this user gives NOT_FOUND. `ids` are the ids of the user-language links, not of the catalog
+# languages. Other errors: FORBIDDEN (not the owner or an admin, or reason EMAIL_NOT_VERIFIED), CONFLICT (reason
+# CONCURRENT_CHANGE: try again).
+mutation RemoveUserLanguages($input: RemoveUserLanguagesInput!) {
+  removeUserLanguages(input: $input)
+}

@@ -6,8 +6,8 @@ import { useTranslations } from "next-intl";
 import { useRef } from "react";
 import { useToast } from "@/shared/components";
 import { RemoveUserSkillsDocument, UserSkillsDocument } from "@/shared/graphql";
-import { useSkillSelection } from "../useSkillSelection";
-import { readUserSkillFailure } from "../utils";
+import { useSelectionMode } from "@/shared/hooks";
+import { readUserItemFailure } from "@/shared/userItems";
 
 /** The failures with an own text in the error toast; every other one shows the general `failedText`. */
 const OWN_TEXTS = ["notFound", "forbidden", "notVerified", "concurrentChange"] as const;
@@ -20,7 +20,7 @@ const CV_SKILL_FIELDS = ["cvSkills", "availableCvSkills", "cvPreview"] as const;
 
 /**
  * The Remove skills flow of a user: the selection mode, the chosen skills and the confirmation (docs/pages/16 and 12,
- * Remove Skills). The selection mode is the shared `useSkillSelection`; the confirmation sends `removeUserSkills`.
+ * Remove Skills). The selection mode is the shared `useSelectionMode`; the confirmation sends `removeUserSkills`.
  * Skills leave the list only after the backend answered: the answer leaves them out of the cached list and the list
  * loads again; then the mode ends. On failure the confirmation closes and a toast shows the reason (a toast
  * behind an open modal is out of reach for a keyboard user); the choice stays, so the user can try again. When a skill
@@ -30,7 +30,7 @@ export function useRemoveUserSkills(userId: string) {
   const t = useTranslations("skills.user.remove");
   const toast = useToast();
   const client = useApolloClient();
-  const selection = useSkillSelection();
+  const selection = useSelectionMode();
   const [removeUserSkills, { loading }] = useMutation(RemoveUserSkillsDocument);
 
   // A ref changes at once, `loading` only after the next render: two calls in the same tick cannot both pass.
@@ -65,7 +65,7 @@ export function useRemoveUserSkills(userId: string) {
       return true;
     } catch (failure) {
       selection.closeConfirm();
-      const kind = readUserSkillFailure(failure);
+      const kind = readUserItemFailure(failure);
       if (kind === "notFound") {
         void client.refetchQueries({ include: [UserSkillsDocument] });
         selection.cancel();

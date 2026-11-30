@@ -1,4 +1,5 @@
 // Public entry for components shared across unrelated features.
+export * from "./AddRemoveActions";
 export * from "./Avatar";
 export * from "./Breadcrumbs";
 export * from "./Button";
@@ -12,6 +13,8 @@ export * from "./FormModal";
 export * from "./IconButton";
 export * from "./icons";
 export * from "./illustrations";
+export * from "./LevelGroup";
+export * from "./LevelItem";
 export * from "./ListPage";
 export * from "./Menu";
 export * from "./Modal";

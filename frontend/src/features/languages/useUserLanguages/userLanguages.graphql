@@ -1,0 +1,11 @@
+# The languages of one user for the Languages page and the user Languages tab. Every signed-in user may read them.
+# The list is ordered by language name (docs/pages/18-languages-page.md). An unknown user answers NOT_FOUND.
+query UserLanguages($userId: ID!) {
+  userLanguages(userId: $userId) {
+    id
+    userId
+    languageId
+    name
+    proficiency
+  }
+}

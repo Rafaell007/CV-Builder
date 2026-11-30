@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { describe, expect, it, vi } from "vitest";
-import { renderWithProviders, screen, waitFor } from "@/shared/testing";
+import { fireEvent, renderWithProviders, screen, waitFor } from "@/shared/testing";
 import { Button } from "../Button";
 import { DatePicker } from "../DatePicker";
 import { DATE_PICKER_EXAMPLE_LABELS } from "../DatePicker/datePicker.fixtures";
@@ -152,5 +152,17 @@ describe("Modal", () => {
 
       expect(onOpenChange).toHaveBeenCalledWith(false);
     });
+  });
+
+  it("keeps the focus in a field when the close button is pressed with the mouse", async () => {
+    await renderOpen({ children: <input aria-label="Name" /> });
+    const input = screen.getByRole("textbox", { name: "Name" });
+    input.focus();
+
+    // fireEvent returns false when a handler called preventDefault: the browser then keeps the focus where it is.
+    const notPrevented = fireEvent.mouseDown(screen.getByRole("button", { name: "Close" }));
+
+    expect(notPrevented).toBe(false);
+    expect(input).toHaveFocus();
   });
 });

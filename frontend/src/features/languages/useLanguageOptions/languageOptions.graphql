@@ -1,0 +1,8 @@
+# Every catalog language, by name: the options of the Add language modal. Any signed-in user.
+# The modal hides the languages the user already has; the backend still refuses a duplicate (CONFLICT).
+query LanguageOptions {
+  languageOptions {
+    id
+    name
+  }
+}

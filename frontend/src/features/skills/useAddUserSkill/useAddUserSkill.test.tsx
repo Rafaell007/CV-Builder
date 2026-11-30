@@ -211,6 +211,8 @@ describe("useAddUserSkill", () => {
     await expect.poll(() => result().options?.map((option) => option.name)).toEqual(["Vue"]);
     expect(result()).toMatchObject({
       canSave: false,
+      skillId: docker.id,
+      unavailable: docker,
       skillError: "This skill is already in the list",
     });
     // A second request has no mock and would replace the error.
@@ -238,10 +240,14 @@ describe("useAddUserSkill", () => {
 
     expect(result().skillError).toBe("This skill is not in the catalog any more");
     await expect.poll(() => result().options?.map((option) => option.name)).toEqual(["Vue"]);
-    expect(result().canSave).toBe(false);
+    expect(result()).toMatchObject({ canSave: false, unavailable: docker });
 
     act(() => result().select("skill-8"));
-    expect(result()).toMatchObject({ canSave: true, skillError: undefined });
+    expect(result()).toMatchObject({
+      canSave: true,
+      skillError: undefined,
+      unavailable: undefined,
+    });
   });
 
   it.each([

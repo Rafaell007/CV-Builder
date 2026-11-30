@@ -1,0 +1,1 @@
+export { OwnLanguages } from "./OwnLanguages";

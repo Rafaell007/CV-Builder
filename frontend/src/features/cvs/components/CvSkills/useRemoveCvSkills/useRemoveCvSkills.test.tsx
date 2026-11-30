@@ -5,7 +5,7 @@ import { renderWithProviders, type RenderWithProvidersOptions } from "@/shared/t
 import { CV_ID, cvSkillsMock, removeCvSkillsMock } from "../cvSkills.mocks";
 import { useRemoveCvSkills, type UseRemoveCvSkillsResult } from "./useRemoveCvSkills";
 
-// The selection mode itself (choose, count, Escape, cancel) is tested in `useSkillSelection` (features/skills).
+// The selection mode itself (choose, count, Escape, cancel) is tested in `useSelectionMode` (shared/hooks).
 
 function setup(options: RenderWithProvidersOptions = { mocks: [] }) {
   let current!: UseRemoveCvSkillsResult;

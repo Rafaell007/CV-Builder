@@ -145,6 +145,20 @@ Each bullet is one `test()`. The name of the spec file is in bold.
 - Switching to Polish changes the texts.
 - The chosen language stays after a refresh and on links without a language.
 
+### languages
+
+**languages.spec.ts** (KAN-110; makes its own employee with the last name `E2EOwnLanguages` and removes it after each test, with its languages and CVs)
+- Shows the title, the empty state and REMOVE LANGUAGES disabled.
+- The server HTML already holds the languages, and the browser does not ask again (PLAN D6).
+- ADD waits for both fields, adds languages and keeps them after a reload.
+- Changes the proficiency of a language, and keeps the change after a reload.
+- Removes the chosen languages after a confirmation, and a cancel removes nothing.
+- The selection mode keeps the keyboard focus, also when a removal empties the list.
+- A changed language also changes in a CV preview that was open before.
+- The page in Polish.
+- A user who has not verified the email sees why a language cannot be added (a fresh sign-up, not removed).
+- A signed-out visitor is sent to the sign-in page.
+
 ### projects
 
 **projects.spec.ts**
@@ -273,6 +287,17 @@ Each bullet is one `test()`. The name of the spec file is in bold.
 - A return address to another site is ignored on the CV page.
 - Has no CVs tab, and a direct link is sent back to Employees by the route rules.
 
+### user-languages
+
+**user-languages.spec.ts** (KAN-110; makes its own employees with the last name `E2ETabLanguages` and removes them after each test)
+- The server HTML already holds the languages, and the browser does not ask again (PLAN D6).
+- Marks the Languages tab and shows the employee in the breadcrumbs.
+- An employee opens their own tab and adds a language, which is also on the Languages page.
+- An employee may change their own languages when the id in the address is upper case.
+- An employee sees the languages of another employee read-only, with the levels.
+- An Admin adds, changes and removes the languages of an employee.
+- An unknown employee shows the 404 page.
+
 ### user-profile
 
 **user-profile.spec.ts** (KAN-105; makes its own employees with the last name `E2EProfile` and removes them after each test, so the seeded users stay unchanged)
@@ -337,7 +362,7 @@ CI runs `pnpm test:e2e` in the `e2e` job on a seeded database (1 worker, 2 retri
 
 **Open note (KAN-94):** the `sign-up` spec failed once in a full `pnpm test-all` run under load, and passed 40 of 40 times alone. The cause is not found yet. Check it again before you trust a red `sign-up` run.
 
-`support/userLanguages.ts` gives languages to a user that a spec made (`addUserLanguagesByName`, KAN-109); the "in use" delete test of `catalogs/languages.spec.ts` uses it.
+`support/userLanguages.ts` gives languages to a user that a spec made (`addUserLanguagesByName`, KAN-109); the "in use" delete test of `catalogs/languages.spec.ts` uses it. It also holds the locators of the languages list for the `languages` and `user-languages` specs (KAN-110).
 
 **Open note (KAN-98):** `catalogs/skills.spec.ts` "shows the in-use text inside the modal…" presses Confirm on the seed skill Leadership, after a CV of the test holds it. If the backend ever stops refusing the delete of a skill that is in use, this test deletes the seed skill Leadership, and the later tests that use it fail. Run `pnpm --filter @cv-builder/backend db:reset` after such a failure.
 
