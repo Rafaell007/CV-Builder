@@ -297,6 +297,15 @@ describe("user languages", () => {
       expect(errorOf(body)?.extensions.code).toBe("FORBIDDEN");
       expect(errorOf(body)?.extensions.reason).toBe("EMAIL_NOT_VERIFIED");
     });
+
+    it("needs a session and keeps the proficiency", async () => {
+      const link = await addedLink(ann);
+
+      const { body } = await call(null, UPDATE, { input: { id: link.id, proficiency: "C1" } });
+
+      expect(errorOf(body)?.extensions.code).toBe("UNAUTHENTICATED");
+      expect((await list(ann, ann.id))[0]?.proficiency).toBe("B2");
+    });
   });
 
   describe("removeUserLanguages", () => {
@@ -376,6 +385,15 @@ describe("user languages", () => {
 
       expect(errorOf(body)?.extensions.code).toBe("FORBIDDEN");
       expect(errorOf(body)?.extensions.reason).toBe("EMAIL_NOT_VERIFIED");
+    });
+
+    it("needs a session and removes nothing", async () => {
+      const link = await addedLink(ann);
+
+      const { body } = await call(null, REMOVE, { input: { userId: ann.id, ids: [link.id] } });
+
+      expect(errorOf(body)?.extensions.code).toBe("UNAUTHENTICATED");
+      expect(await list(ann, ann.id)).toHaveLength(1);
     });
   });
 });

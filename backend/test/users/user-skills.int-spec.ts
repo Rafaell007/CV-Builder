@@ -291,6 +291,24 @@ describe("user skills", () => {
       const cvSkill = await prisma.cvSkill.findFirstOrThrow({ where: { cvId: annCv } });
       expect(cvSkill.mastery).toBe("ADVANCED");
     });
+
+    it("needs a session and keeps the mastery", async () => {
+      const link = await addedLink(ann);
+
+      const { body } = await call(null, UPDATE, { input: { id: link.id, mastery: "EXPERT" } });
+
+      expect(errorOf(body)?.extensions.code).toBe("UNAUTHENTICATED");
+      expect((await list(ann, ann.id))[0]?.mastery).toBe("ADVANCED");
+    });
+
+    it("requires a verified email (D16)", async () => {
+      const { body } = await call(unverified, UPDATE, {
+        input: { id: MISSING_ID, mastery: "EXPERT" },
+      });
+
+      expect(errorOf(body)?.extensions.code).toBe("FORBIDDEN");
+      expect(errorOf(body)?.extensions.reason).toBe("EMAIL_NOT_VERIFIED");
+    });
   });
 
   describe("removeUserSkills", () => {
@@ -400,6 +418,15 @@ describe("user skills", () => {
 
       expect(errorOf(body)?.extensions.code).toBe("FORBIDDEN");
       expect(errorOf(body)?.extensions.reason).toBe("EMAIL_NOT_VERIFIED");
+    });
+
+    it("needs a session and removes nothing", async () => {
+      const link = await addedLink(ann);
+
+      const { body } = await call(null, REMOVE, { input: { userId: ann.id, ids: [link.id] } });
+
+      expect(errorOf(body)?.extensions.code).toBe("UNAUTHENTICATED");
+      expect(await list(ann, ann.id)).toHaveLength(1);
     });
   });
 });

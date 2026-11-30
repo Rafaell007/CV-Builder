@@ -177,6 +177,13 @@ describe("PositionsService", () => {
 
       await expect(createService().update({ id: ID, name: "Tester" })).rejects.toBe(error);
     });
+
+    it("passes on an error without a Prisma code", async () => {
+      const error = new Error("Connection lost");
+      prisma.position.update.mockRejectedValue(error);
+
+      await expect(createService().update({ id: ID, name: "Tester" })).rejects.toBe(error);
+    });
   });
 
   describe("delete", () => {
@@ -206,6 +213,13 @@ describe("PositionsService", () => {
 
     it("passes on other database errors", async () => {
       const error = databaseError("P1001");
+      prisma.position.delete.mockRejectedValue(error);
+
+      await expect(createService().delete(ID)).rejects.toBe(error);
+    });
+
+    it("passes on an error without a Prisma code", async () => {
+      const error = new Error("Connection lost");
       prisma.position.delete.mockRejectedValue(error);
 
       await expect(createService().delete(ID)).rejects.toBe(error);
