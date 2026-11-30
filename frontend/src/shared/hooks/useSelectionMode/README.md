@@ -4,4 +4,4 @@ The selection mode of a list (REMOVE) and its confirmation step, without any req
 
 Exports: `useSelectionMode()`. Items are chosen by the id of their link. CANCEL and Escape leave the mode and send nothing; while the confirmation is open, Escape belongs to the modal.
 
-Used by: `features/skills` (`useRemoveUserSkills`), `features/cvs` (`useRemoveCvSkills`).
+Used by: `features/skills` (`useRemoveUserSkills`), `features/languages` (`useRemoveUserLanguages`), `features/cvs` (`useRemoveCvSkills`).

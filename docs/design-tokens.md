@@ -346,6 +346,15 @@ Header and content:
 - Empty (1440 › USER SKILLS empty, `desktop-1440/light/frame-24.png`, read 2026-11-29): "No skills here" in the main text colour, centred.
 - Not drawn: loading and error states; hover, pressed and focus of a skill.
 
+### Languages (1440 and 768 › LANGUAGES, USER LANGUAGES and their modals, light and dark; read or measured on the images 2026-11-29 and 2026-11-30, KAN-110)
+
+- Block, heading ("Current languages"), list and items: values of "Skills" and "CV Skills" above (1440: 852 wide, three columns of 284; 768: 664 wide, two columns of 310, list inset 22, bar 78, bar → name 34).
+- Space above the heading: 32 under the header on the Languages page and 32 under the tab bar on the Languages tab, on both widths (measured on the images). Skills has other values.
+- List → buttons 47 on both widths.
+- Bar: Figma draws two: English 60% green (B2 in its Update modal) and Russian full red.
+- Empty (`desktop-1440/light/frame-25.png`): "No languages here", as the empty Skills.
+- Not drawn: loading and error states; hover, pressed and focus of a language.
+
 ### CV Projects (1440 › CV Projects = `docs/images/figma/desktop-1440/light/frame-46.png`, dark = the same frame in `dark`; measured on the images, 2026-11-23)
 
 - Columns: Name, Domain, Start Date, End Date and the kebab. **No Responsibilities column** (the page doc lists one; see `frontend/src/features/cvs/README.md`).
@@ -502,6 +511,17 @@ Skills (2026-11-27 to 2026-11-29, KAN-108; also CV Skills where both use the par
 - Skill names and bars use the shared CV Skills part on every width: on tablet the bar is 78 and bar → name 34 as on 768, also in CV Skills; radius 40 as on 768, also in CV Skills (seen on hover, focus and the chosen skill).
 - Keyboard focus (not drawn): starting the selection mode focuses CANCEL; leaving it focuses REMOVE SKILLS, or ADD SKILL when the list is empty.
 - Empty text: "No skills here" on both pages (Figma wins over `docs/pages/12` and `16`). CV Skills keeps "No skills added yet": Figma draws no empty CV Skills. Empty, loading and error use the shared `PageState`, with its secondary text colour and its spacing.
+
+Languages of a user (2026-11-29 and 2026-11-30, KAN-110; the Skills decisions above hold too where the part is shared):
+
+- The level is visible text, `English — C1` (`docs/pages/13` and `18` ask for it; a read-only viewer cannot open the modal). Figma draws the bar and the name only. `NATIVE` is "Native" / "Ojczysty".
+- Bar (guess, only B2 and a full red bar are drawn): A1 15% neutral, A2 30% info, B1 45% success, B2 60% success, C1 75% warning, C2 90% warning, NATIVE 100% error.
+- Figma's texts win over `docs/pages/13` and `18`: "No languages here"; "Update language" with UPDATE (the docs: "Edit language", SAVE); "Current languages"; REMOVE in the selection toolbar (skills: DELETE); confirm title "Remove languages" with a bold count.
+- "Language is required" and "Language proficiency is required" show under a field left empty, as for skills.
+- List → buttons is 47 everywhere, also in the selection mode. Figma draws 16 on the tab and 38 in the 1440 selection mode: read as artefacts.
+- Tablet list inset: 22 (x 102), as Skills. Figma draws the heading at 104 and the items at 96 (not aligned).
+- Buttons: the shared `AddRemoveActions` (220 wide; 40 high on 1440, 48 on 768). Figma: 186 and 210 × 48, icon → text box 2, a 900 wide 1440 block (x 369) where REMOVE LANGUAGES ends at 1269 and the selection buttons at 1221. Built: REMOVE LANGUAGES about 52 left of Figma on 1440, its text about 5 left on tablet; the 1440 selection buttons end at the block edge, 25 right of Figma.
+- Artefacts, not copied: the tablet English bar has swapped colours; English 2px higher in 1440 light (not dark); 1px and 2px shifts between the tab frames; a stray layer in the dark tab frame.
 
 Predictions for KAN-106 (2026-11-26): not drawn in Figma, chosen by us. Fix here and in the CSS when a better source appears.
 
