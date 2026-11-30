@@ -1,9 +1,9 @@
 import { useTranslations } from "next-intl";
 import { FormErrorMessage, FormModal, Select } from "@/shared/components";
-import { PROFICIENCY_LEVELS } from "../../../languages.constants";
-import { useProficiencyLabel } from "../../../useProficiencyLabel";
-import type { UseUpdateUserLanguageResult } from "../../../useUpdateUserLanguage";
-import { toProficiency } from "../../../utils";
+import { PROFICIENCY_LEVELS } from "../../languages.constants";
+import { useProficiencyLabel } from "../../useProficiencyLabel";
+import type { UseUpdateUserLanguageResult } from "../../useUpdateUserLanguage";
+import { toProficiency } from "../../utils";
 
 export interface UpdateUserLanguageModalProps {
   /** The state of the update flow: open state, the language, the chosen proficiency, submit and the error. */
