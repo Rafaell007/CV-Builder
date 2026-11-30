@@ -1,0 +1,1 @@
+export { OwnSkills } from "./OwnSkills";

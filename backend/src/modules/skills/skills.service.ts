@@ -45,6 +45,14 @@ export class SkillsService {
     });
   }
 
+  /** Every skill with its category, ordered by name, then id: the options of the Add skill modal of a user. */
+  listOptions(): Promise<Skill[]> {
+    return this.prisma.skill.findMany({
+      select: SKILL_SELECT,
+      orderBy: [{ name: "asc" }, { id: "asc" }],
+    });
+  }
+
   /** One page of the catalog for the admin page: search by name (any letter case), sort by name. */
   async listPage({ search, sort, page }: ListArgs): Promise<SkillPage> {
     const { field, direction } = resolveSort(sort, SORT_FIELDS, {

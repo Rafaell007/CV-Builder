@@ -455,8 +455,8 @@ describe("CvSkills", () => {
     it("starts the selection mode with REMOVE disabled and no count (AC-27, AC-31)", async () => {
       await enterSelectionMode({ mocks: [cvSkillsMock()] });
 
-      expect(screen.getByRole("button", { name: "Remove" })).toBeDisabled();
-      expect(screen.getByRole("button", { name: "Cancel" })).toBeEnabled();
+      expect(screen.getByRole("button", { name: "Delete" })).toBeDisabled();
+      expect(screen.getByRole("button", { name: "Cancel" })).toHaveFocus();
       expect(screen.queryByRole("button", { name: "ADD SKILL" })).not.toBeInTheDocument();
     });
 
@@ -464,10 +464,10 @@ describe("CvSkills", () => {
       const { user } = await enterSelectionMode({ mocks: [cvSkillsMock()] });
 
       await chooseTwo(user);
-      expect(screen.getByRole("button", { name: "Remove 2" })).toBeEnabled();
+      expect(screen.getByRole("button", { name: "Delete 2" })).toBeEnabled();
 
       await user.click(screen.getByRole("button", { name: /React/ }));
-      expect(screen.getByRole("button", { name: "Remove 1" })).toBeEnabled();
+      expect(screen.getByRole("button", { name: "Delete 1" })).toBeEnabled();
     });
 
     it("does not open the update modal in the selection mode", async () => {
@@ -485,7 +485,7 @@ describe("CvSkills", () => {
       await user.click(screen.getByRole("button", { name: "Cancel" }));
       await user.click(screen.getByRole("button", { name: "REMOVE SKILLS" }));
 
-      expect(screen.getByRole("button", { name: "Remove" })).toBeDisabled();
+      expect(screen.getByRole("button", { name: "Delete" })).toBeDisabled();
       expect(screen.getByRole("button", { name: /React/ })).toHaveAttribute(
         "aria-pressed",
         "false",
@@ -498,20 +498,21 @@ describe("CvSkills", () => {
       await user.keyboard("{Escape}");
 
       expect(screen.getByRole("button", { name: "ADD SKILL" })).toBeInTheDocument();
+      expect(screen.getByRole("button", { name: "REMOVE SKILLS" })).toHaveFocus();
     });
 
     it("asks with the number of chosen skills and removes nothing on CANCEL (AC-32)", async () => {
       const { user } = await enterSelectionMode({ mocks: [cvSkillsMock()] });
       await chooseTwo(user);
 
-      await user.click(screen.getByRole("button", { name: "Remove 2" }));
+      await user.click(screen.getByRole("button", { name: "Delete 2" }));
       const dialog = await screen.findByRole("alertdialog", { name: "Remove skills" });
       expect(dialog).toHaveTextContent("Are you sure you want to remove 2 skills?");
       await user.click(within(dialog).getByRole("button", { name: "Cancel" }));
 
       await waitFor(() => expect(screen.queryByRole("alertdialog")).not.toBeInTheDocument());
       // The choice stays, so the user can try again.
-      expect(screen.getByRole("button", { name: "Remove 2" })).toBeInTheDocument();
+      expect(screen.getByRole("button", { name: "Delete 2" })).toBeInTheDocument();
       expect(screen.getByRole("button", { name: /JavaScript/ })).toBeInTheDocument();
     });
 
@@ -521,7 +522,7 @@ describe("CvSkills", () => {
         mocks: [cvSkillsMock(), removeCvSkillsMock(ids), cvSkillsMock(remaining)],
       });
       await chooseTwo(user);
-      await user.click(screen.getByRole("button", { name: "Remove 2" }));
+      await user.click(screen.getByRole("button", { name: "Delete 2" }));
       const dialog = await screen.findByRole("alertdialog");
 
       await user.click(within(dialog).getByRole("button", { name: "Confirm" }));
@@ -541,7 +542,7 @@ describe("CvSkills", () => {
         mocks: [cvSkillsMock(), removeCvSkillsNetworkErrorMock(ids)],
       });
       await chooseTwo(user);
-      await user.click(screen.getByRole("button", { name: "Remove 2" }));
+      await user.click(screen.getByRole("button", { name: "Delete 2" }));
       const dialog = await screen.findByRole("alertdialog");
 
       await user.click(within(dialog).getByRole("button", { name: "Confirm" }));
@@ -549,7 +550,7 @@ describe("CvSkills", () => {
       expect(await screen.findByText("Could not remove the skills")).toBeInTheDocument();
       expect(screen.queryByRole("alertdialog")).not.toBeInTheDocument();
       expect(screen.getByRole("button", { name: /JavaScript/ })).toBeInTheDocument();
-      expect(screen.getByRole("button", { name: "Remove 2" })).toBeInTheDocument();
+      expect(screen.getByRole("button", { name: "Delete 2" })).toBeInTheDocument();
     });
 
     it("loads the list again and leaves the mode when a skill is already gone (NOT_FOUND)", async () => {
@@ -561,7 +562,7 @@ describe("CvSkills", () => {
         ],
       });
       await chooseTwo(user);
-      await user.click(screen.getByRole("button", { name: "Remove 2" }));
+      await user.click(screen.getByRole("button", { name: "Delete 2" }));
       const dialog = await screen.findByRole("alertdialog");
 
       await user.click(within(dialog).getByRole("button", { name: "Confirm" }));

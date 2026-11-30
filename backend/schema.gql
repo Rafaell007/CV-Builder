@@ -325,6 +325,7 @@ type Query {
   projects(page: PageInput! = {number: 1, size: 10}, search: String, sort: SortInput): ProjectPage!
   skillCatalog(page: PageInput! = {number: 1, size: 10}, search: String, sort: SortInput): SkillPage!
   skillCategories: [SkillCategory!]!
+  skillOptions: [Skill!]!
   skills: [EnvironmentSkill!]!
   user(id: ID!): User!
   userSkills(userId: ID!): [UserSkill!]!

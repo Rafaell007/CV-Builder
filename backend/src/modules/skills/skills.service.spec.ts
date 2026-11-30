@@ -66,6 +66,19 @@ describe("SkillsService", () => {
     });
   });
 
+  describe("listOptions", () => {
+    it("lists every skill with its category, by name, then id", async () => {
+      prisma.skill.findMany.mockResolvedValue([SKILL]);
+
+      await expect(createService().listOptions()).resolves.toEqual([SKILL]);
+
+      expect(prisma.skill.findMany).toHaveBeenCalledWith({
+        select: SELECT,
+        orderBy: [{ name: "asc" }, { id: "asc" }],
+      });
+    });
+  });
+
   describe("listPage", () => {
     beforeEach(() => {
       prisma.skill.findMany.mockResolvedValue([SKILL]);

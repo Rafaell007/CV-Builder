@@ -334,7 +334,17 @@ Header and content:
 - Skills: three columns of 284, rows 48, no gaps between them. The skill is padded 16 left; the bar starts there, the name starts 16 after the bar (name in the secondary text colour).
 - Level bar: 80 × **4** (not 3). The fill is 20, 40, 60, 80, 100% of the width: grey, blue, green, yellow, red. Light fill: #717171, #1A93D5, #428946, #FEBE19, #CB4445; track: #B5B5B5, #A7D5EE, #B6D1B8, #FEE6A7. Dark fill: palette grey-500, blue, green, yellow, red; track: grey-600, blue-dark, green-dark, yellow-dark (all drawn at 90% over the page; tokens `--color-mastery-*`). The red bar is always full, so it has no track.
 - ADD SKILL (grey) and REMOVE SKILLS (red): each 220 × 40, icon and text centred with 16 between them, 16 between the buttons, the right button ends 24 before the right edge of the block, the buttons start 52 under the last skill row.
-- Not checked: the selected skill in the selection mode (this frame shows none; the older note under "Selection toolbar" says the bar turns grey at 90%) and the tablet layout.
+- Selected skill and tablet: see "Skills" below and "Decisions where Figma is unclear" › Skills.
+
+### Skills (768px Tablet › SKILLS, USER SKILLS, ADD SKILL, UPDATE SKILL, REMOVE SKILLS › 768w, light and dark; read 2026-11-27, KAN-108)
+
+- Block: 664 wide at x 80 (24 on each side). First category: 24 under the 56 header on the Skills page, 26 under the 56 tab bar on the Skills tab. 1440: values of "CV Skills" above; 32 under the header on the Skills page is an estimate from the screenshot.
+- Category: Body, #2E2E2E / #FFFFFF (built with the main text colour); → skills 16; last row → next category 32.
+- Skills: two columns of 310, rows 48, no gaps; radius 40, no fill; the bar at x 16, 78 × 4 at 90%; name Body, #767676.
+- Buttons: 220 × 48, radius 40, icon 24, icon → text 16, 12 apart, flush right, 24 under the last row, in a 664 × 64 sticky bar; ADD #767676, REMOVE #C63031.
+- Selection: the chosen skill has a solid bar #AEAEAE / #454545 at 90% and the name in #2E2E2E / #F5F5F7, no fill or border. Toolbar and modals: as on 1440.
+- Empty (1440 › USER SKILLS empty, `desktop-1440/light/frame-24.png`, read 2026-11-29): "No skills here" in the main text colour, centred.
+- Not drawn: loading and error states; hover, pressed and focus of a skill.
 
 ### CV Projects (1440 › CV Projects = `docs/images/figma/desktop-1440/light/frame-46.png`, dark = the same frame in `dark`; measured on the images, 2026-11-23)
 
@@ -481,6 +491,17 @@ Avatar upload (2026-11-26, KAN-106; read from 1440 › USER PROFILE, 768 › USE
 - "Adding" (Design system) = a 1px line in the main text colour under the icon and label row; used as the hover state.
 - Remove = Design system "Remove image": red circle 24×24 (#C63031, radius 12) with a #F5F5F7 12×12 cross, flush in the photo's top-right corner (offset 0 / 0, read 2026-11-26; Figma's 1px inside stroke in the same red is not built, it looks the same); only with a photo and when the user may edit. Shown on hover and keyboard focus, always on touch screens.
 - Errors (wrong type, too big, server error) and success ("Avatar updated", "Avatar removed") use the Toast (Design system › Notifications), the only error UI drawn.
+
+Skills (2026-11-27 to 2026-11-29, KAN-108; also CV Skills where both use the part):
+
+- Selection toolbar button: DELETE with the count (Figma), also in CV Skills.
+- Chosen skill: Figma's grey bar and dark name, plus a 1px primary border, because colour alone is not a cue (WCAG 1.4.1). CV Skills had a border and a light red fill.
+- Level names: Beginner, Elementary, Intermediate, Advanced, Expert (the backend's levels). Figma's sample "Proficient" and the 16 names of `docs/pages/16-skills-page.md` are not followed.
+- The admin frame of the Skills tab says "ADD LANGUAGE", and has narrower buttons and #626262: read as artefacts. Both pages use the values of the own page (220 wide, #767676).
+- Tablet button bar: Figma blurs what is behind it; a solid page background keeps the buttons readable.
+- Skill names and bars use the shared CV Skills part on every width: bar 80, not the 78 drawn on 768; radius 40 as on 768, also in CV Skills (seen on hover, focus and the chosen skill).
+- Keyboard focus (not drawn): starting the selection mode focuses CANCEL; leaving it focuses REMOVE SKILLS, or ADD SKILL when the list is empty.
+- Empty text: "No skills here" on both pages (Figma wins over `docs/pages/12` and `16`). CV Skills keeps "No skills added yet": Figma draws no empty CV Skills. Empty, loading and error use the shared `PageState`, with its secondary text colour and its spacing.
 
 Predictions for KAN-106 (2026-11-26): not drawn in Figma, chosen by us. Fix here and in the CSS when a better source appears.
 

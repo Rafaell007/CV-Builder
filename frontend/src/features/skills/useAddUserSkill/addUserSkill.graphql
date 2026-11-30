@@ -1,0 +1,16 @@
+# Adds a catalog skill to a user with a mastery (BEGINNER to EXPERT; NONE is refused). Owner or admin, verified only (D16).
+# Errors: FORBIDDEN (not the owner or an admin, or reason EMAIL_NOT_VERIFIED), NOT_FOUND (user), BAD_USER_INPUT
+# (unknown skill or mastery), CONFLICT (the user already has the skill, or reason CONCURRENT_CHANGE: try again).
+mutation AddUserSkill($input: AddUserSkillInput!) {
+  addUserSkill(input: $input) {
+    id
+    userId
+    skillId
+    name
+    mastery
+    category {
+      id
+      name
+    }
+  }
+}

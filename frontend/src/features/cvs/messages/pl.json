@@ -109,24 +109,11 @@
       "add": "DODAJ UMIEJĘTNOŚĆ",
       "remove": "USUŃ UMIEJĘTNOŚCI"
     },
-    "masteryLevel": "Poziom: {level}",
-    "mastery": {
-      "NONE": "Brak poziomu",
-      "BEGINNER": "Początkujący",
-      "ELEMENTARY": "Podstawowy",
-      "INTERMEDIATE": "Średnio zaawansowany",
-      "ADVANCED": "Zaawansowany",
-      "EXPERT": "Ekspert"
-    },
     "states": {
       "loading": "Ładowanie umiejętności",
       "empty": "Nie dodano jeszcze umiejętności",
       "error": "Nie udało się wczytać umiejętności",
       "retry": "Spróbuj ponownie"
-    },
-    "selection": {
-      "remove": "Usuń",
-      "cancel": "Anuluj"
     },
     "add": {
       "title": "Dodaj umiejętność",
@@ -171,11 +158,6 @@
       }
     },
     "remove": {
-      "title": "Usuń umiejętności",
-      "message": "{count, plural, one {Czy na pewno chcesz usunąć # umiejętność?} few {Czy na pewno chcesz usunąć # umiejętności?} many {Czy na pewno chcesz usunąć # umiejętności?} other {Czy na pewno chcesz usunąć # umiejętności?}}",
-      "close": "Zamknij",
-      "confirm": "Potwierdź",
-      "cancel": "Anuluj",
       "failedTitle": "Nie udało się usunąć umiejętności",
       "failedText": "Coś poszło nie tak. Spróbuj ponownie.",
       "notFound": "Część tych umiejętności nie jest już w CV. Lista została odświeżona.",

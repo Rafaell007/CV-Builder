@@ -1,0 +1,15 @@
+# Changes the mastery of a user skill. The skill itself cannot change. The user's CVs keep their own mastery.
+# Errors: FORBIDDEN (not the owner or an admin, or reason EMAIL_NOT_VERIFIED), NOT_FOUND (the link is gone).
+mutation UpdateUserSkill($input: UpdateUserSkillInput!) {
+  updateUserSkill(input: $input) {
+    id
+    userId
+    skillId
+    name
+    mastery
+    category {
+      id
+      name
+    }
+  }
+}

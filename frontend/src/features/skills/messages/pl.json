@@ -1,0 +1,88 @@
+{
+  "masteryLevel": "Poziom: {level}",
+  "mastery": {
+    "NONE": "Brak poziomu",
+    "BEGINNER": "Początkujący",
+    "ELEMENTARY": "Podstawowy",
+    "INTERMEDIATE": "Średnio zaawansowany",
+    "ADVANCED": "Zaawansowany",
+    "EXPERT": "Ekspert"
+  },
+  "selection": {
+    "delete": "Usuń",
+    "cancel": "Anuluj"
+  },
+  "remove": {
+    "title": "Usuń umiejętności",
+    "message": "{count, plural, one {Czy na pewno chcesz usunąć <strong># umiejętność</strong>?} few {Czy na pewno chcesz usunąć <strong># umiejętności</strong>?} many {Czy na pewno chcesz usunąć <strong># umiejętności</strong>?} other {Czy na pewno chcesz usunąć <strong># umiejętności</strong>?}}",
+    "close": "Zamknij",
+    "confirm": "Potwierdź",
+    "cancel": "Anuluj"
+  },
+  "user": {
+    "actions": {
+      "add": "DODAJ UMIEJĘTNOŚĆ",
+      "remove": "USUŃ UMIEJĘTNOŚCI"
+    },
+    "states": {
+      "loading": "Ładowanie umiejętności",
+      "empty": "Brak umiejętności",
+      "error": "Nie udało się wczytać umiejętności",
+      "retry": "Spróbuj ponownie"
+    },
+    "add": {
+      "title": "Dodaj umiejętność",
+      "close": "Zamknij",
+      "skill": "Umiejętność",
+      "mastery": "Poziom umiejętności",
+      "submit": "Dodaj",
+      "cancel": "Anuluj",
+      "loading": "Ładowanie umiejętności",
+      "loadFailed": "Nie udało się wczytać umiejętności do dodania.",
+      "retry": "Spróbuj ponownie",
+      "none": "Nie ma więcej umiejętności do dodania.",
+      "errors": {
+        "skillRequired": "Umiejętność jest wymagana",
+        "masteryRequired": "Poziom umiejętności jest wymagany",
+        "conflict": "Ta umiejętność jest już na liście",
+        "invalid": "Tej umiejętności nie ma już w katalogu",
+        "notFound": "Ten użytkownik już nie istnieje.",
+        "forbidden": "Nie masz uprawnień do zmiany umiejętności tego użytkownika.",
+        "notVerified": "Potwierdź swój adres e-mail, aby zmieniać umiejętności.",
+        "concurrentChange": "Ktoś zmienił te umiejętności w tym samym czasie. Spróbuj ponownie.",
+        "failed": "Coś poszło nie tak. Spróbuj ponownie później"
+      },
+      "success": {
+        "title": "Dodano umiejętność",
+        "text": "Umiejętność {name} została dodana."
+      }
+    },
+    "update": {
+      "title": "Zmień umiejętność",
+      "close": "Zamknij",
+      "skill": "Umiejętność",
+      "mastery": "Poziom umiejętności",
+      "submit": "Zaktualizuj",
+      "cancel": "Anuluj",
+      "errors": {
+        "notFound": "Tej umiejętności nie ma już na liście. Lista została odświeżona.",
+        "forbidden": "Nie możesz zmienić tej umiejętności. Mogła zostać usunięta z listy.",
+        "notVerified": "Potwierdź swój adres e-mail, aby zmieniać umiejętności.",
+        "concurrentChange": "Ktoś zmienił te umiejętności w tym samym czasie. Spróbuj ponownie.",
+        "failed": "Coś poszło nie tak. Spróbuj ponownie później"
+      },
+      "success": {
+        "title": "Zaktualizowano umiejętność",
+        "text": "Umiejętność {name} została zapisana."
+      }
+    },
+    "remove": {
+      "failedTitle": "Nie udało się usunąć umiejętności",
+      "failedText": "Coś poszło nie tak. Spróbuj ponownie.",
+      "notFound": "Niektórych z tych umiejętności nie ma już na liście. Lista została odświeżona.",
+      "forbidden": "Nie masz uprawnień do zmiany umiejętności tego użytkownika.",
+      "notVerified": "Potwierdź swój adres e-mail, aby zmieniać umiejętności.",
+      "concurrentChange": "Ktoś zmienił te umiejętności w tym samym czasie. Spróbuj ponownie."
+    }
+  }
+}

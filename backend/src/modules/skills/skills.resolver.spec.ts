@@ -8,6 +8,7 @@ const CATEGORY_ID = "0b5e2f1a-3c4d-4e5f-8a9b-1c2d3e4f5a6b";
 function setup() {
   const service = {
     list: jest.fn().mockResolvedValue([{ id: SKILL_ID, name: "React" }]),
+    listOptions: jest.fn().mockResolvedValue([]),
     listPage: jest.fn().mockResolvedValue({ items: [], total: 0 }),
     listCategories: jest.fn().mockResolvedValue([]),
     create: jest.fn().mockResolvedValue({ id: SKILL_ID }),
@@ -18,9 +19,34 @@ function setup() {
 }
 
 describe("SkillsResolver", () => {
-  it("is for admins only", () => {
-    expect(Reflect.getMetadata("auth:roles", SkillsResolver)).toEqual([Role.ADMIN]);
+  it.each([
+    "list",
+    "listPage",
+    "listCategories",
+    "createSkill",
+    "updateSkill",
+    "deleteSkill",
+  ] as const)("%s is for admins only", (method) => {
+    expect(Reflect.getMetadata("auth:roles", SkillsResolver.prototype[method])).toEqual([
+      Role.ADMIN,
+    ]);
+  });
+
+  it("listOptions is for every signed-in user", () => {
+    expect(Reflect.getMetadata("auth:roles", SkillsResolver.prototype.listOptions)).toBeUndefined();
+    expect(Reflect.getMetadata("auth:roles", SkillsResolver)).toBeUndefined();
     expect(Reflect.getMetadata("auth:isPublic", SkillsResolver)).toBeUndefined();
+    expect(
+      Reflect.getMetadata("auth:isPublic", SkillsResolver.prototype.listOptions),
+    ).toBeUndefined();
+  });
+
+  it("listOptions returns the options of the service", async () => {
+    const { resolver, service } = setup();
+
+    await expect(resolver.listOptions()).resolves.toEqual([]);
+
+    expect(service.listOptions).toHaveBeenCalled();
   });
 
   it("list returns the skills of the service", async () => {

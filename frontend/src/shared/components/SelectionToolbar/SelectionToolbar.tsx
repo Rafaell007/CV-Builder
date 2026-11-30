@@ -1,3 +1,4 @@
+import type { Ref } from "react";
 import { Button } from "../Button";
 import styles from "./SelectionToolbar.module.css";
 
@@ -11,6 +12,8 @@ export interface SelectionToolbarProps {
   onRemove: () => void;
   /** Leaves selection mode. */
   onCancel: () => void;
+  /** The CANCEL button, for a page that moves the focus to it when the mode starts. */
+  cancelRef?: Ref<HTMLButtonElement> | undefined;
 }
 
 /** Bar at the bottom of the page in selection mode: CANCEL and REMOVE with the selected count. */
@@ -20,10 +23,11 @@ export function SelectionToolbar({
   cancelLabel,
   onRemove,
   onCancel,
+  cancelRef,
 }: SelectionToolbarProps) {
   return (
     <div className={styles.toolbar}>
-      <Button variant="secondary" onClick={onCancel}>
+      <Button ref={cancelRef} variant="secondary" onClick={onCancel}>
         {cancelLabel}
       </Button>
       {/* The count is part of the button's name ("Remove 3"), read from the visible text. The space keeps

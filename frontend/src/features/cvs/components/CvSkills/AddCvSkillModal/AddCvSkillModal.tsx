@@ -1,8 +1,8 @@
 import { useTranslations } from "next-intl";
+import { MASTERY_LEVELS, useMasteryLabel } from "@/features/skills";
 import { FormModal, Select } from "@/shared/components";
-import { MASTERY_LEVELS, NO_MASTERY } from "../cvSkills.constants";
+import { NO_MASTERY } from "../cvSkills.constants";
 import type { UseAddCvSkillResult } from "../useAddCvSkill";
-import { useMasteryLabel } from "../useMasteryLabel";
 import styles from "./AddCvSkillModal.module.css";
 
 export interface AddCvSkillModalProps {

@@ -1,0 +1,48 @@
+/* Values: Figma CV Skills (1440 frame): bar, 16 gap, name in the secondary text colour; the item is 48 high. */
+.item {
+  display: flex;
+  gap: var(--space-4);
+  align-items: center;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: var(--space-12);
+  /* 15 + the 1px border = 16: the bar starts 16 from the column edge, as in Figma. */
+  padding: 0 calc(var(--space-4) - 1px);
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--color-text-secondary);
+  font: var(--text-body);
+  letter-spacing: var(--text-body-ls);
+  text-align: left;
+}
+
+/* Only an item that can be changed is a button with hover and focus; a read-only item is plain text. */
+.action {
+  cursor: pointer;
+}
+
+.action:hover {
+  background: var(--color-surface);
+}
+
+.action:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 2px;
+}
+
+/* Selection mode, chosen skill. Figma (REMOVE SKILLS › 768w): no fill or border, the bar turns grey (MasteryBar) and
+   the name turns to the main text colour. The 1px primary border is ours: a cue that is not colour alone (WCAG 1.4.1,
+   accessibility wins over Figma; docs/design-tokens.md, decisions). */
+.selected {
+  border-color: var(--color-primary);
+  color: var(--color-text);
+}
+
+.name {
+  overflow-wrap: anywhere;
+}
+
+.hidden {
+  composes: visuallyHidden from "../../../../../shared/styles/visuallyHidden.module.css";
+}

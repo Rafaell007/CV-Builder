@@ -1,0 +1,14 @@
+/* The first category starts 34 under the tabs on desktop (as CV Skills) and 26 on tablet (Figma USER SKILLS › 768w);
+   UserLayout gives 24 of it. */
+.tab {
+  padding-top: 10px;
+}
+
+/* Figma tablet: the block fills the content, so it takes back the 16px side padding of UserLayout. Keep 1023.98px in
+   sync with DESKTOP_MIN_WIDTH. */
+@media (max-width: 1023.98px) {
+  .tab {
+    margin: 0 calc(-1 * var(--space-4));
+    padding-top: 2px;
+  }
+}

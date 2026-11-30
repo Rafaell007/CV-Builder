@@ -1,0 +1,88 @@
+{
+  "masteryLevel": "Mastery: {level}",
+  "mastery": {
+    "NONE": "No mastery",
+    "BEGINNER": "Beginner",
+    "ELEMENTARY": "Elementary",
+    "INTERMEDIATE": "Intermediate",
+    "ADVANCED": "Advanced",
+    "EXPERT": "Expert"
+  },
+  "selection": {
+    "delete": "Delete",
+    "cancel": "Cancel"
+  },
+  "remove": {
+    "title": "Remove skills",
+    "message": "{count, plural, one {Are you sure you want to remove <strong># skill</strong>?} other {Are you sure you want to remove <strong># skills</strong>?}}",
+    "close": "Close",
+    "confirm": "Confirm",
+    "cancel": "Cancel"
+  },
+  "user": {
+    "actions": {
+      "add": "ADD SKILL",
+      "remove": "REMOVE SKILLS"
+    },
+    "states": {
+      "loading": "Loading skills",
+      "empty": "No skills here",
+      "error": "Failed to load skills",
+      "retry": "Retry"
+    },
+    "add": {
+      "title": "Add skill",
+      "close": "Close",
+      "skill": "Skill",
+      "mastery": "Skill mastery",
+      "submit": "Add",
+      "cancel": "Cancel",
+      "loading": "Loading skills",
+      "loadFailed": "Failed to load the skills you can add.",
+      "retry": "Retry",
+      "none": "There are no more skills to add.",
+      "errors": {
+        "skillRequired": "Skill is required",
+        "masteryRequired": "Skill mastery is required",
+        "conflict": "This skill is already in the list",
+        "invalid": "This skill is not in the catalog any more",
+        "notFound": "This user does not exist any more.",
+        "forbidden": "You are not allowed to change the skills of this user.",
+        "notVerified": "Verify your email to change skills.",
+        "concurrentChange": "Someone changed these skills at the same time. Try again.",
+        "failed": "Something went wrong. Please try again later"
+      },
+      "success": {
+        "title": "Skill added",
+        "text": "{name} was added."
+      }
+    },
+    "update": {
+      "title": "Update skill",
+      "close": "Close",
+      "skill": "Skill",
+      "mastery": "Skill mastery",
+      "submit": "Update",
+      "cancel": "Cancel",
+      "errors": {
+        "notFound": "This skill is not in the list any more. The list was updated.",
+        "forbidden": "You cannot change this skill. It may have been removed from the list.",
+        "notVerified": "Verify your email to change skills.",
+        "concurrentChange": "Someone changed these skills at the same time. Try again.",
+        "failed": "Something went wrong. Please try again later"
+      },
+      "success": {
+        "title": "Skill updated",
+        "text": "{name} was saved."
+      }
+    },
+    "remove": {
+      "failedTitle": "Could not remove the skills",
+      "failedText": "Something went wrong. Please try again.",
+      "notFound": "Some of these skills are not in the list any more. The list was updated.",
+      "forbidden": "You are not allowed to change the skills of this user.",
+      "notVerified": "Verify your email to change skills.",
+      "concurrentChange": "Someone changed these skills at the same time. Try again."
+    }
+  }
+}

@@ -1,0 +1,5 @@
+# Removes skills of a user and the same skills from that user's CVs (D13). All or nothing: one id that is not a link
+# of this user gives NOT_FOUND. `ids` are the ids of the user-skill links, not of the catalog skills.
+mutation RemoveUserSkills($input: RemoveUserSkillsInput!) {
+  removeUserSkills(input: $input)
+}

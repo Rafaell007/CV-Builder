@@ -3,6 +3,12 @@
 import { useTranslations } from "next-intl";
 import { useMemo } from "react";
 import {
+  groupSkillsByCategory,
+  RemoveSkillsModal,
+  SkillGroups,
+  useSelectionFocus,
+} from "@/features/skills";
+import {
   AddIcon,
   Button,
   DeleteForeverIcon,
@@ -12,14 +18,11 @@ import {
 } from "@/shared/components";
 import { AddCvSkillModal } from "./AddCvSkillModal";
 import styles from "./CvSkills.module.css";
-import { RemoveCvSkillsModal } from "./RemoveCvSkillsModal";
-import { SkillGroups } from "./SkillGroups";
 import { UpdateCvSkillModal } from "./UpdateCvSkillModal";
 import { useAddCvSkill } from "./useAddCvSkill";
 import { useCvSkills } from "./useCvSkills";
 import { useRemoveCvSkills } from "./useRemoveCvSkills";
 import { useUpdateCvSkill } from "./useUpdateCvSkill";
-import { groupSkillsByCategory } from "./utils";
 
 export interface CvSkillsProps {
   cvId: string;
@@ -32,10 +35,15 @@ export interface CvSkillsProps {
  */
 export function CvSkills({ cvId }: CvSkillsProps) {
   const t = useTranslations("cvs.skills");
+  const tSkills = useTranslations("skills.selection");
   const { skills, loading, failed, retry } = useCvSkills(cvId);
   const adding = useAddCvSkill(cvId);
   const updating = useUpdateCvSkill();
   const removal = useRemoveCvSkills(cvId);
+  const { addRef, removeRef, cancelRef } = useSelectionFocus(
+    removal.selecting,
+    skills?.length === 0,
+  );
   const groups = useMemo(() => groupSkillsByCategory(skills ?? []), [skills]);
 
   const labels: PageStateLabels = {
@@ -74,14 +82,16 @@ export function CvSkills({ cvId }: CvSkillsProps) {
       {removal.selecting ? (
         <SelectionToolbar
           count={removal.count}
-          removeLabel={t("selection.remove")}
-          cancelLabel={t("selection.cancel")}
+          removeLabel={tSkills("delete")}
+          cancelLabel={tSkills("cancel")}
           onRemove={removal.askToRemove}
           onCancel={removal.cancel}
+          cancelRef={cancelRef}
         />
       ) : (
         <div className={styles.actions}>
           <Button
+            ref={addRef}
             variant="ghost"
             className={styles.action}
             onClick={adding.open}
@@ -91,6 +101,7 @@ export function CvSkills({ cvId }: CvSkillsProps) {
             {t("actions.add")}
           </Button>
           <Button
+            ref={removeRef}
             variant="text"
             className={styles.action}
             onClick={removal.start}
@@ -104,12 +115,12 @@ export function CvSkills({ cvId }: CvSkillsProps) {
 
       <AddCvSkillModal adding={adding} />
       <UpdateCvSkillModal updating={updating} />
-      <RemoveCvSkillsModal
+      <RemoveSkillsModal
         open={removal.confirming}
         count={removal.count}
         pending={removal.pending}
         onConfirm={() => void removal.confirm()}
-        onCancel={removal.cancelConfirm}
+        onCancel={removal.closeConfirm}
       />
     </div>
   );
