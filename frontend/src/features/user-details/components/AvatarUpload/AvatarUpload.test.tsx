@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { renderWithProviders, screen } from "@/shared/testing";
+import { fireEvent, renderWithProviders, screen } from "@/shared/testing";
 import { AvatarUpload } from "./AvatarUpload";
 
 const LABEL = "Upload avatar image";
@@ -42,6 +42,15 @@ describe("AvatarUpload", () => {
 
     await user.upload(input, file);
     expect(onFileSelect).toHaveBeenCalledTimes(2);
+  });
+
+  it("does nothing when the picker is closed without a file", () => {
+    const { input, onFileSelect } = setup();
+
+    // user-event cannot choose "no file"; the browser then fires `change` with an empty list.
+    fireEvent.change(input, { target: { files: [] } });
+
+    expect(onFileSelect).not.toHaveBeenCalled();
   });
 
   it("can be reached with the keyboard", async () => {

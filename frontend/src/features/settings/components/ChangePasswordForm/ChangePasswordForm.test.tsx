@@ -1,7 +1,7 @@
 import { GraphQLError } from "graphql";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { ChangePasswordDocument } from "@/shared/graphql";
-import { renderWithProviders, screen, waitFor } from "@/shared/testing";
+import { fireEvent, renderWithProviders, screen, waitFor } from "@/shared/testing";
 import { ChangePasswordForm } from "./index";
 
 const CURRENT = "OldPassword1";
@@ -181,6 +181,25 @@ describe("ChangePasswordForm", () => {
       screen.getByText("New password must be different from the current one"),
     ).toBeInTheDocument();
     expect(submit()).toBeDisabled();
+  });
+
+  it("sends nothing while a field is missing, also when the form is submitted without the button", async () => {
+    const result = vi.fn(() => SUCCESS);
+    const { user } = renderWithProviders(<ChangePasswordForm />, {
+      mocks: [{ request: { query: ChangePasswordDocument, variables: { input: INPUT } }, result }],
+    });
+    await user.type(currentField(), CURRENT);
+    await user.type(newField(), PASSWORD);
+
+    // CHANGE is disabled, so only a direct submit event reaches the hook's own check.
+    fireEvent.submit(screen.getByRole("form", { name: "Change password" }));
+
+    // A request would have emptied the form, and the valid submit below would not be the first one.
+    await user.type(confirmField(), PASSWORD);
+    expect(result).not.toHaveBeenCalled();
+    expect(currentField()).toHaveValue(CURRENT);
+    await user.click(submit());
+    await waitFor(() => expect(result).toHaveBeenCalledTimes(1));
   });
 
   it("shows the server's same-password answer under the new password", async () => {
