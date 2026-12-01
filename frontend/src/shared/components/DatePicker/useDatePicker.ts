@@ -121,6 +121,9 @@ export function useDatePicker({
       if (isCalendarOpen || !OPEN_KEYS.has(key)) return;
       if (!(target instanceof HTMLInputElement) || target.id !== controlId) return;
       event.preventDefault();
+      // react-datepicker's own key handler would see the calendar as open and pick the saved day with this same key
+      // (`allowSameDay`): the user would never see the days
+      event.stopPropagation();
       focusPending.current = true;
       openCalendar();
     },
