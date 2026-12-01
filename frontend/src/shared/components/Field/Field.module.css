@@ -183,8 +183,10 @@
   color: var(--color-input-disabled-text);
 }
 
-/* Browser autofill paints its own background; cover it with the page colour so both themes stay as drawn */
+/* Browser autofill paints its own background and cannot be overridden with `background`. Delaying the background
+   transition keeps the field transparent, so it shows the surface under it (page or modal) like Figma. A cover
+   colour would not match the modal and would leave strips in the control's padding. */
 .input:autofill {
-  box-shadow: inset 0 0 0 100px var(--color-bg);
+  transition: background-color 0s 600000s;
   -webkit-text-fill-color: var(--color-text);
 }
