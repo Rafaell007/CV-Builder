@@ -258,6 +258,8 @@ export const EmptyDark: Story = {
 
 // Dark month list: the open header button is the light error red, the selected month a red rectangle.
 export const MonthListDark: Story = {
+  // Figma's #C63031 on #2E2E2E is 2.5:1, below WCAG 4.5:1; kept by the user's choice (2026-12-01). Warning only.
+  parameters: { a11y: { test: "todo" } },
   globals: { theme: "dark" },
   play: async ({ canvas, userEvent }) => {
     await userEvent.click(canvas.getByRole("textbox", { name: "Start date" }));
@@ -273,6 +275,8 @@ export const MonthListDark: Story = {
 };
 
 export const YearListDark: Story = {
+  // Figma's #C63031 on #2E2E2E is 2.5:1, below WCAG 4.5:1; kept by the user's choice (2026-12-01). Warning only.
+  parameters: { a11y: { test: "todo" } },
   globals: { theme: "dark" },
   play: async ({ canvas, userEvent }) => {
     await userEvent.click(canvas.getByRole("textbox", { name: "Start date" }));
