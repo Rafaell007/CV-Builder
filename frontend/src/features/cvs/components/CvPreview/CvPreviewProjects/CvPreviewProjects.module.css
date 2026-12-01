@@ -24,7 +24,7 @@
   padding: var(--space-4) var(--space-4) 0 0;
   color: var(--color-cv-accent);
   font: var(--text-body);
-  font-weight: 700;
+  font-weight: var(--weight-bold);
   text-transform: uppercase;
   overflow-wrap: anywhere;
 }
@@ -59,7 +59,7 @@
 .label {
   color: var(--color-text);
   font: var(--text-body);
-  font-weight: 700;
+  font-weight: var(--weight-bold);
 }
 
 .value {

@@ -214,7 +214,7 @@
 .calendar :global(.react-datepicker__day)[aria-selected="true"] {
   background: var(--color-primary);
   color: var(--color-text-on-primary);
-  font-weight: 500;
+  font-weight: var(--weight-medium);
 }
 
 .calendar :global(.react-datepicker__day)[aria-disabled="true"] {

@@ -34,7 +34,7 @@
 }
 
 .message strong {
-  font-weight: 700;
+  font-weight: var(--weight-bold);
 }
 
 /* Buttons 44 below the message */
