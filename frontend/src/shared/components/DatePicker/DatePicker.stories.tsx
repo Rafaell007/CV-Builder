@@ -117,16 +117,6 @@ export const MonthList: Story = {
   },
 };
 
-// Figma draws the open list's header button in the same #C63031 in both themes
-export const MonthListDark: Story = {
-  globals: { theme: "dark" },
-  play: async ({ canvas, userEvent }) => {
-    await userEvent.click(canvas.getByRole("textbox", { name: "Start date" }));
-    await userEvent.click(screen.getByRole("button", { name: "November" }));
-    await expect(screen.getByRole("button", { name: "November" })).toHaveStyle({ color: RED });
-  },
-};
-
 export const YearList: Story = {
   play: async ({ canvas, userEvent }) => {
     await userEvent.click(canvas.getByRole("textbox", { name: "Start date" }));
@@ -274,7 +264,7 @@ export const MonthListDark: Story = {
     await userEvent.click(screen.getByRole("button", { name: "November" }));
 
     await expect(screen.getByRole("button", { name: "November" })).toHaveStyle({
-      color: ERROR_TEXT_DARK,
+      color: RED,
     });
     await expect(screen.getByText("January")).toBeInTheDocument();
     const selected = screen.getAllByText("November").at(-1)!.closest("[aria-selected='true']");
@@ -289,7 +279,7 @@ export const YearListDark: Story = {
     await userEvent.click(screen.getByRole("button", { name: "2026" }));
 
     await expect(screen.getByRole("button", { name: "2026" })).toHaveStyle({
-      color: ERROR_TEXT_DARK,
+      color: RED,
     });
     await expect(screen.getByRole("button", { name: "Next year" })).toBeInTheDocument();
     const selected = screen.getAllByText("2026").at(-1)!.closest("[class*='year-text--selected']");
