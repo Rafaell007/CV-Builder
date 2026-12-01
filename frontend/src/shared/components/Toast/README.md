@@ -8,6 +8,7 @@ toast.success({ title: t("skillAdded"), description: t("skillAddedText") });
 ```
 
 - `success`, `error`, `warning`, `info`; `title` is required, `description` optional. Texts are already translated.
+- Position: bottom-right by default. A page whose Figma frame draws the toast elsewhere renders `<ToastPlacement placement="top-right" />` (only the employee Profile tab so far, 20px from the top and right edges); the marker moves the toast area while it is in the page.
 - At most 3 at once: a new toast pushes out the oldest. Newest at the bottom, 8px apart, 24px from the corner.
 - `success`, `warning` and `info` close after 5 s (Radix default), paused on hover, focus and window blur. `error` stays until the user closes it (WCAG 2.2.1: timing adjustable; `DURATION_BY_VARIANT`). × (`closeLabel`), Escape and a swipe right close any toast.
 - Screen readers: error toasts are announced at once (Radix `type="foreground"`), the others when the reader is free (`background`), so a success never cuts off an error.

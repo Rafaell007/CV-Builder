@@ -20,3 +20,11 @@
 .viewport:not(:empty) {
   pointer-events: auto;
 }
+
+/* A page with a <ToastPlacement placement="top-right" /> (the employee Profile tab, Figma USER PROFILE): the toasts
+   show in the top-right corner, 20px from the edges (measured on the frame). Newest still at the bottom of the stack. */
+:global(body:has([data-toast-placement="top-right"])) .viewport {
+  top: 20px;
+  right: 20px;
+  bottom: auto;
+}

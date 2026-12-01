@@ -15,7 +15,8 @@
   --field-border: var(--color-input-border-focus);
 }
 
-.control:where(:has([aria-expanded="true"]), [data-filled], :has([aria-invalid="true"])):where(
+/* An open field without a chip has no fill (Figma, Dark-select.png) */
+.control:where([data-filled], :has([aria-invalid="true"])):where(
     :not(:has([aria-disabled="true"]))
   ) {
   background: var(--color-select-active-bg);
@@ -172,12 +173,16 @@
   user-select: none;
 }
 
-/* Decided by Maciek, PLAN D39 (Figma draws no open list): no grey fill on any row, the checkbox shows whether a row is chosen.
-   The row that has the keyboard focus (and the one under the mouse) gets a 2px outline, inside the row so the
-   list's edge does not clip it. */
+/* Figma (Light-select.png, Dark-select.png): the hovered row has the Select hover fill and a chosen row the selected
+   fill and text. The checkbox takes the row's text colour, so on a chosen row its border and check change with it.
+   The row with the keyboard focus uses the hover colours, as in Select. A chosen row wins over the hover fill. */
 .option[data-highlighted] {
-  outline: 2px solid var(--color-focus-ring);
-  outline-offset: -2px;
+  background: var(--color-option-hover-bg);
+}
+
+.option[aria-selected="true"] {
+  background: var(--color-option-selected-bg);
+  color: var(--color-option-selected-text);
 }
 
 .option[aria-disabled="true"] {
