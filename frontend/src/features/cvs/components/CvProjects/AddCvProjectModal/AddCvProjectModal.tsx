@@ -22,6 +22,9 @@ export function AddCvProjectModal({ adding }: AddCvProjectModalProps) {
       closeLabel={t("close")}
       submitLabel={t("submit")}
       cancelLabel={t("cancel")}
+      // The Project field is disabled while its options load, and the Environment field is disabled always: the focus
+      // stays on the form, so no field looks focused and the first Tab reaches Project.
+      initialFocus="form"
       canSubmit={isValid}
       isSubmitting={isSubmitting}
       onSubmit={(event) => void submit(event)}

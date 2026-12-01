@@ -319,6 +319,15 @@ describe("CvProjects", () => {
       ]);
     });
 
+    it("opens with no field focused, and the first Tab reaches Project", async () => {
+      const { user, dialog, project } = await openAdd(withAdd());
+
+      expect(dialog.querySelector("form")).toHaveFocus();
+      expect(within(dialog).getByRole("combobox", { name: "Environment" })).not.toHaveFocus();
+      await user.tab();
+      expect(project).toHaveFocus();
+    });
+
     it("fills Domain, Description, Environment and the dates when a project is chosen (AC-8, AC-11 to AC-13)", async () => {
       const { user, dialog, project } = await openAdd(withAdd());
 
