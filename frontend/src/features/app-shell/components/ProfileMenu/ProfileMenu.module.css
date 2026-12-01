@@ -39,8 +39,8 @@
   border-radius: var(--radius-round);
   background: var(--color-primary);
   color: var(--color-text-on-primary);
-  font: 500 20px/20px var(--font-family);
-  letter-spacing: 0.4px;
+  font: var(--text-profile-initial);
+  letter-spacing: var(--text-profile-initial-ls);
   text-transform: uppercase;
 }
 
