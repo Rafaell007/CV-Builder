@@ -35,13 +35,13 @@
   padding: 11px;
 }
 
-/* The value colour: dimmer at rest, as the border is; full colour on hover, focus, an open list and an invalid field */
+/* The value colour: dimmer at rest, as the border is. Hover changes only the border; the value gets full colour on
+   focus, an open list and an invalid field */
 .control {
   --field-value-color: var(--color-input-value-resting);
 }
 
 .control:where(
-  :hover,
   :focus-within,
   :has([role="combobox"][aria-expanded="true"], [aria-invalid="true"])
 ) {

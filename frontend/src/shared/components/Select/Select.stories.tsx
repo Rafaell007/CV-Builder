@@ -150,6 +150,20 @@ export const FilledDark: Story = {
   },
 };
 
+// Hover changes only the border (Dark-select.png); the value stays dim
+export const HoverDark: Story = {
+  args: { value: "backend" },
+  globals: { theme: "dark" },
+  // The resting value is #626262 on #2E2E2E, 2.2:1, below WCAG 4.5:1; kept by the user's choice (2026-12-01). Warning only.
+  parameters: { a11y: { test: "todo" } },
+  play: async ({ canvas, userEvent }) => {
+    const select = canvas.getByRole("combobox", { name: "Position" });
+    await userEvent.hover(select);
+    await expect(select.parentElement).toHaveStyle({ borderTopColor: GREY_100 });
+    await expect(select).toHaveStyle({ color: GREY_500 });
+  },
+};
+
 export const WithHelperText: Story = {
   args: { helperText: "Shown on the CV" },
 };
