@@ -71,6 +71,15 @@ Font: **Roboto** everywhere. LH = line height, LS = letter spacing (px). DS = pa
 | Error text | 400 · 12 · 16 · 0.15 | DS › Input › Invalid |
 | Calendar heading (`--text-calendar-heading`) | 500 · 18 · 24 · 0 | Date picker › month and year buttons, weekdays |
 | Calendar day (`--text-calendar-day`) | 400 · 18 · 24 · 0 | Date picker › day numbers, today |
+| App name (`--text-app-name`) | 500 · 16 · 24 · 0.15 | 1440 › Sidebar › logo row |
+| Profile initial (`--text-profile-initial`) | 500 · 20 · 20 · 0.4 | 1440 › Sidebar › profile row avatar |
+| Upload label (`--text-upload-label`) | 500 · 20 · 32 · 0.15 | Design system › Avatar Uploader (raw values, no style in Figma) |
+| Upload hint (`--text-upload-hint`) | 400 · 16 · 28 · 0.15 | Design system › Avatar Uploader (raw values, no style in Figma) |
+| Label, open or filled (`--text-label-floating`) | 400 · 12 · 15 · 0.15 | DS › Input › Active (label above the border, 15 high) |
+| Chip text (`--text-chip`) | 400 · 16 · 22 · 0.15 | DS › Multi-select chip (22 = 24 high chip minus its 1px border) |
+| CV table header (`--text-cv-table-header`) | 500 · 14 · 21 · 0.15 | 1440 › CV Preview › skills table header |
+
+Weights are tokens too: `--weight-regular` 400, `--weight-medium` 500, `--weight-semibold` 600, `--weight-bold` 700. Every `--text-*` token is built from them, and a component that needs one weight on its own (bold count in the confirm modal, bold names in the CV preview, the selected calendar day) uses `font-weight: var(--weight-*)`. No component CSS holds a font weight, line height or letter spacing as a plain number.
 
 ## Spacing
 
