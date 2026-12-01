@@ -61,12 +61,12 @@
   letter-spacing: var(--text-notification-text-ls);
 }
 
-/* Prediction: no motion drawn in Figma. Slides in from the right, fades out. */
+/* Prediction: no motion drawn in Figma. Slides in from the left, fades out. */
 .toast[data-state="closed"] {
   animation: toast-exit 150ms ease-in forwards;
 }
 
-/* Swipe right to dismiss (Radix docs pattern) */
+/* Swipe left to dismiss (Radix docs pattern) */
 .toast[data-swipe="move"] {
   transform: translateX(var(--radix-toast-swipe-move-x));
 }
@@ -83,7 +83,7 @@
 @keyframes toast-enter {
   from {
     opacity: 0;
-    transform: translateX(calc(100% + var(--space-6)));
+    transform: translateX(calc(-100% - var(--space-6)));
   }
 }
 
@@ -99,7 +99,7 @@
   }
 
   to {
-    transform: translateX(calc(100% + var(--space-6)));
+    transform: translateX(calc(-100% - var(--space-6)));
   }
 }
 
