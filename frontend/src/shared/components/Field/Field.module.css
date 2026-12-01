@@ -136,8 +136,15 @@
   color: var(--color-input-disabled-text);
 }
 
-/* Prediction: red inside and above; Figma draws invalid only with a value */
-.control:where(:has([aria-invalid="true"])) .label {
+/* Red only when the label is above the border (Figma "Close": invalid with a value). Resting inside, it is the
+   placeholder and keeps its grey (Figma "Invalid" in Dark-select.png and Light-select.png). */
+.control:where(:has([aria-invalid="true"])):where(
+    :focus-within,
+    [data-filled],
+    :has([role="combobox"][aria-expanded="true"]),
+    :has(:is(input, textarea):not(:placeholder-shown))
+  )
+  .label {
   color: var(--color-error-text);
 }
 

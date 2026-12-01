@@ -15,8 +15,9 @@
   --field-border: var(--color-input-border-focus);
 }
 
-/* Dark fill #454545 when open, filled or invalid (light: none). Not disabled or read-only: Field's grey fill wins. */
-.control:where(:has([aria-expanded="true"]), [data-filled], :has([aria-invalid="true"])):where(
+/* Dark fill #454545 when filled or invalid (light: none). An open field without a value has no fill (Figma, Dark-select.png).
+   Not disabled or read-only: Field's grey fill wins. */
+.control:where([data-filled], :has([aria-invalid="true"])):where(
     :not(:has(:disabled, [aria-readonly="true"]))
   ) {
   background: var(--color-select-active-bg);

@@ -197,8 +197,8 @@ Field as the text input: 48px high, border 1px, radius 0, no fill of its own (pa
 |---|---|---|---|---|---|
 | default | #AEAEAE / #626262 | – / #2E2E2E | #C4C4C6 / #626262 | #626262 / #AEAEAE | inside |
 | hover | #626262 / #F5F5F7 | – / #2E2E2E | as default | #626262 / #E2E2E4 | inside |
-| open | #626262 / #F5F5F7 | – / #454545 | as default | #626262 / #E2E2E4 | #626262 / #F5F5F7 |
-| filled | as open | as open | value #2E2E2E / #F5F5F7 | as open | as open |
+| open (no value) | #626262 / #F5F5F7 | – / #2E2E2E | as default | #626262 / #E2E2E4 | #626262 / #F5F5F7 |
+| filled | #626262 / #F5F5F7 | – / #454545 | value #2E2E2E / #F5F5F7 | as open | as open |
 | invalid | #C63031 both | – / #454545 | as default | #C63031 both | none drawn |
 | disabled | #AEAEAE both | #C4C4C6 / #626262 | value #AEAEAE both (drawn 14/20) | #AEAEAE both | #626262 / #AEAEAE |
 
@@ -420,7 +420,7 @@ Predictions for KAN-78 (2026-11-03): not drawn, or drawn inconsistently, in DS; 
 - Select, multi-select and date picker share the text input's frame, so the KAN-77 decisions apply: label rests inside as the placeholder in the grey text colour (contrast), invalid label red, disabled value 16px (not the drawn 14/20), no label animation.
 - Select error text: the input's Error style (12/16), not the drawn 10/16, so every field's error looks the same.
 - Open list: page background fill (the frame colour shows through), max height 5 options (235px) then scrolls, no shadow or radius; keyboard highlight uses the hover colours.
-- Dark Select fill #454545 when open or invalid, as drawn; hover keeps #2E2E2E.
+- Dark Select fill #454545 when filled or invalid, as drawn; open without a value and hover keep #2E2E2E (Dark-select.png).
 - Multi-select chips wrap onto new lines and the field grows; the row's inset shadow (spread 30px #F5F5F7) is ignored, as in the search field. Unselected checkbox: border in the option text colour (#2E2E2E / #F5F5F7), no check.
 - Multi-select details not drawn: wrapped chip rows 12px apart; checkbox → option text 12px; the × has a 22×22 hit area (circle centred, still 6px from the chip's edge), a 1.5px X stroke and the focus ring when focused; disabled chips have no ×. Chip text line height 22px so the text fits inside the 24px chip with its borders.
 - Date picker dark border on all four sides (drawn without the bottom: read as an artefact).
@@ -450,7 +450,7 @@ Predictions for KAN-81 (2026-11-04): not drawn, or drawn inconsistently; chosen 
 - Dark close cross #F5F5F7 (text main); not read.
 - Confirm modal: the highlighted part of the message (count) is 700 in both themes; the caller passes it.
 - Selection toolbar: the button text comes from the page (Figma says DELETE, the page doc says REMOVE); the count shows in the badge, the badge is hidden at 0 and the button disabled. The bar gets the page background fill (no fill lets scrolled content show through the sticky bar); the 0.5px blur is ignored. Predictions: bar padding 8px top and bottom (64 − 48), none at the sides; badge number LH 16 (the badge height), letter spacing 0; badge 8px after the label (the Button gap).
-- Toast: bottom-right, 24px from the edges, newest at the bottom, 8px apart, max 3. Width 280, height grows with the text (80 is the sample). Title LH 24 (as error; the description at top 40 then sits 8 under it). Dark uses the light colours (as before). Warning and info text are #2E2E2E.
+- Toast: bottom-right, 24px from the edges, newest at the bottom, 8px apart, max 3. Exception: the employee Profile tab (1440 › USER PROFILE) draws it top-right, 20px from the top and right edges (measured on the frame, toast 280 wide); other screens are not checked yet. Width 280, height grows with the text (80 is the sample). Title LH 24 (as error; the description at top 40 then sits 8 under it). Dark uses the light colours (as before). Warning and info text are #2E2E2E.
 - Close cross in a toast: same 24×24 button and focus ring as the modal's.
 - Close button (`CloseButton`): cross in the colour of the text around it; hover a 1px border in that colour; keyboard focus the Button ring. The 12×12 cross is centred (Figma 7,7 in the 24 box is 1px off-centre: read as an artefact).
 

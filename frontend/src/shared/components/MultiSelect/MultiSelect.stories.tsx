@@ -6,7 +6,9 @@ import { MultiSelect, type MultiSelectProps } from "./MultiSelect";
 
 // Colours as Chromium reports them (docs/design-tokens.md › Multi-select, Select)
 const RED = paletteColour("--palette-red");
+const GREY_100 = paletteColour("--palette-grey-100");
 const GREY_400 = paletteColour("--palette-grey-400");
+const GREY_500 = paletteColour("--palette-grey-500");
 const GREY_600 = paletteColour("--palette-grey-600");
 const GREY_700 = paletteColour("--palette-grey-700");
 
@@ -95,9 +97,8 @@ export const Open: Story = {
     await expect(option).toHaveStyle({ height: "47px" });
     await userEvent.click(option);
     await expect(args.onValueChange).toHaveBeenCalledWith(["nest"]);
-    // No grey fill, whatever the row's state (decision of Maciek): the checkbox shows the choice. The row that has
-    // the keyboard focus or the mouse has a 2px outline.
-    await expect(option).toHaveStyle({ backgroundColor: "rgba(0, 0, 0, 0)", outlineWidth: "2px" });
+    // A chosen row has the selected fill and text, also while it is highlighted (Figma, Light-select.png)
+    await expect(option).toHaveStyle({ backgroundColor: GREY_500, color: GREY_100 });
     await expect(combobox).toHaveAttribute("aria-expanded", "true");
   },
 };
@@ -107,9 +108,10 @@ export const OpenDark: Story = {
   globals: { theme: "dark" },
   play: async ({ canvas, userEvent }) => {
     await userEvent.click(canvas.getByRole("combobox", { name: "Skills" }));
-    // A chosen row has no grey fill: its checkbox shows it
+    // A chosen row has the selected fill and text (Figma, Dark-select.png)
     await expect(canvas.getByRole("option", { name: "NestJS" })).toHaveStyle({
-      backgroundColor: "rgba(0, 0, 0, 0)",
+      backgroundColor: GREY_100,
+      color: GREY_700,
     });
   },
 };

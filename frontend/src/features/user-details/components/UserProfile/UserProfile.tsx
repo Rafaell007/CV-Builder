@@ -2,6 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import { useId } from "react";
+import { ToastPlacement } from "@/shared/components/Toast";
 import { AVATAR_MAX_MB } from "../../user-details.constants";
 import { useAvatarActions } from "../../useAvatarActions";
 import { AvatarUpload } from "../AvatarUpload";
@@ -28,6 +29,7 @@ export function UserProfile({ userId }: UserProfileProps) {
 
   return (
     <section className={styles.profile} aria-labelledby={nameId}>
+      <ToastPlacement placement="top-right" />
       <div className={styles.avatarRow}>
         <ProfileAvatar
           name={name}

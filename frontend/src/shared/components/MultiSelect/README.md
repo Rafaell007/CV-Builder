@@ -17,4 +17,4 @@ Several choices from a list, shown as chips inside the shared `Field` frame. The
 - The CSS repeats the Select CSS on purpose (see the comment in `MultiSelect.module.css`). Keep the two in step.
 - Backspace on the closed field removes the last chip. This is not in the design. Confirm it.
 - No search inside the list. The pages in `docs/pages/` do not ask for it.
-- Open list rows (decision of Maciek, 2026-11-16: Figma does not draw the open list): no grey fill, not for a chosen row and not for the highlighted row. The checkbox shows whether a row is chosen, and the highlighted row (arrow keys or the mouse) has a 2px outline inside the row. A disabled row keeps its grey text.
+- Open list rows (Figma, Light-select.png and Dark-select.png): the hovered or keyboard-highlighted row has the Select hover fill, a chosen row has the selected fill and text, and the checkbox takes the row text colour. The open field has no fill until a chip is chosen. A disabled row keeps its grey text. PLAN D39 (no row fill) is out of date: Figma draws these states.
