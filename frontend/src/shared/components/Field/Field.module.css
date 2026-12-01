@@ -119,9 +119,8 @@
   .label {
   top: -1px;
   transform: translateY(-100%);
-  font: var(--text-label);
-  line-height: 15px;
-  letter-spacing: var(--text-label-ls);
+  font: var(--text-label-floating);
+  letter-spacing: var(--text-label-floating-ls);
 }
 
 /* Textarea: 1px gap to the border */

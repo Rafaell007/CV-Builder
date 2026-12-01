@@ -19,9 +19,8 @@
 .headCell {
   padding: var(--space-2) var(--space-4);
   border-bottom: 1px solid var(--color-primary);
-  font: var(--text-table-header);
-  line-height: 21px;
-  letter-spacing: var(--text-table-header-ls);
+  font: var(--text-cv-table-header);
+  letter-spacing: var(--text-cv-table-header-ls);
   text-align: left;
   text-transform: uppercase;
   /* A header that wraps to two lines keeps its first line level with the other headers. */
@@ -62,17 +61,17 @@
   width: 240px;
   vertical-align: top;
   color: var(--color-cv-accent);
-  font-weight: 500;
+  font-weight: var(--weight-medium);
 }
 
 .cell {
-  font-weight: 500;
+  font-weight: var(--weight-medium);
 }
 
 .cellNumber {
   composes: cell;
   text-align: center;
-  font-weight: 400;
+  font-weight: var(--weight-regular);
 }
 
 .row:not(:last-child) .cell {
