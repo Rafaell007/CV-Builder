@@ -1,12 +1,10 @@
 /*
- * Disabled fields keep the transparent fill of the Figma modal (Domain, Description, Environment, the dates): only
- * their text and border are grey. The wrapper adds no box, so the spacing between the fields stays the parent's.
+ * Disabled fields use the shared disabled look (Dark-select.png: grey fill, grey text). The wrapper adds no box, so
+ * the spacing between the fields stays the parent's.
  */
 .fields {
   /* Every field of the form has a 2px focus border (see Field.module.css, --field-focus-extra) */
   --field-focus-extra: 1px;
-
-  --color-input-disabled-bg: transparent;
 
   display: contents;
 }
