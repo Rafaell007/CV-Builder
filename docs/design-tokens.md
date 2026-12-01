@@ -61,7 +61,7 @@ Font: **Roboto** everywhere. LH = line height, LS = letter spacing (px). DS = pa
 | Body | 400 · 16 · 24 · 0.15 | 1440 › SIGN IN subtitle; sidebar nav item |
 | Input value / placeholder | 400 · 16 · 23 · 0.15 | DS › Input |
 | Textarea value | 400 · 14 · 24 · 0.15 | DS › Input & Textarea › Textarea › Active |
-| Notification title | 500 · 16 · 16 · 0.15 | DS › Notifications |
+| Notification title | 500 · 16 · 24 · 0.15 | DS › Notifications (the success toast draws line height 16, the error toast 24; we use 24 for every variant) |
 | Table header | 500 · 14 · 24 · 0.15 | DS › Table |
 | Table cell | 400 · 14 · 20 · 0.15 | DS › Table |
 | Button | 500 · 14 · 24.5 · 0.4 · uppercase | DS › Buttons |
@@ -123,6 +123,10 @@ Off-grid values (exact, per component):
 | Calendar month and year cells (`--radius-small`) | 4px |
 | Avatar | 50% (circle) |
 | Sidebar nav item | 0 200px 200px 0 (right side round) |
+| Input, select, OTP box (`--radius-none`) | 0 |
+| Sidebar collapse button (`--radius-toggle`) | 20px |
+| Selection toolbar count badge (`--radius-badge`) | 20px |
+| Date picker popup (`--radius-dropdown`) | 0 0 8px 8px (attached under the field) |
 
 ## Shadows
 
