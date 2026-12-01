@@ -11,12 +11,9 @@
   --field-height: auto;
 }
 
-.control:where([data-filled]) {
-  --field-border: var(--color-input-border-focus);
-}
-
-/* An open field without a chip has no fill (Figma, Dark-select.png) */
-.control:where([data-filled], :has([aria-invalid="true"])):where(
+/* Fill when open with a chip, or invalid. Closed with chips it looks like Default; open without a chip has no fill
+   (Figma, Dark-select.png) */
+.control:where([data-filled]:has([aria-expanded="true"]), :has([aria-invalid="true"])):where(
     :not(:has([aria-disabled="true"]))
   ) {
   background: var(--color-select-active-bg);
@@ -62,7 +59,7 @@
   color: var(--color-select-chevron);
 }
 
-.control:where(:hover, :focus-within, [data-filled], :has([aria-expanded="true"])) .chevron {
+.control:where(:hover, :focus-within, :has([aria-expanded="true"])) .chevron {
   color: var(--color-select-chevron-active);
 }
 

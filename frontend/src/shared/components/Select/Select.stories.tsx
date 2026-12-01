@@ -118,7 +118,8 @@ export const Filled: Story = {
   play: async ({ canvas, userEvent }) => {
     const select = canvas.getByRole("combobox", { name: "Position" });
     await expect(canvas.getByText("Position")).toHaveStyle({ fontSize: "12px", color: GREY_500 });
-    await expect(select.parentElement).toHaveStyle({ borderTopColor: GREY_500 });
+    // Closed with a value it keeps the Default border (Figma draws the darker border only for hover and open)
+    await expect(select.parentElement).toHaveStyle({ borderTopColor: GREY_400 });
 
     await userEvent.click(select);
     const selected = await screen.findByRole("option", { name: "Backend developer" });
@@ -127,13 +128,25 @@ export const Filled: Story = {
   },
 };
 
+// Dark-select.png: closed with a value = Default (dim border, no fill); open with a value = bright border + #454545
 export const FilledDark: Story = {
   args: { value: "backend" },
   globals: { theme: "dark" },
-  play: async ({ canvas }) => {
+  play: async ({ canvas, userEvent }) => {
     const select = canvas.getByRole("combobox", { name: "Position" });
-    await expect(canvas.getByText("Position")).toHaveStyle({ color: GREY_100 });
-    await expect(select.parentElement).toHaveStyle({ backgroundColor: GREY_600 });
+    await expect(canvas.getByText("Position")).toHaveStyle({ color: GREY_400 });
+    await expect(select.parentElement).toHaveStyle({
+      borderTopColor: GREY_500,
+      backgroundColor: "rgba(0, 0, 0, 0)",
+    });
+
+    await userEvent.click(select);
+    await screen.findByRole("listbox");
+    await expect(select.parentElement).toHaveStyle({
+      borderTopColor: GREY_100,
+      backgroundColor: GREY_600,
+    });
+    await closeList(userEvent);
   },
 };
 
@@ -166,6 +179,19 @@ export const Disabled: Story = {
     const select = canvas.getByRole("combobox", { name: "Position" });
     await expect(select).toBeDisabled();
     await expect(select).toHaveStyle({ color: GREY_400, fontSize: "16px" });
+  },
+};
+
+// Dark-select.png: the disabled border has the fill colour, not the bright border of a text input
+export const DisabledDark: Story = {
+  args: { value: "frontend", disabled: true },
+  globals: { theme: "dark" },
+  play: async ({ canvas }) => {
+    const select = canvas.getByRole("combobox", { name: "Position" });
+    await expect(select.parentElement).toHaveStyle({
+      borderTopColor: GREY_500,
+      backgroundColor: GREY_500,
+    });
   },
 };
 

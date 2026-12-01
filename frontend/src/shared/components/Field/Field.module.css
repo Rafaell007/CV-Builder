@@ -6,7 +6,7 @@
  * portal, so focus is outside the box) and a disabled [role="combobox"] (disabled or aria-disabled).
  * Read-only: [readonly] on input / textarea, aria-readonly on a combobox.
  * State selectors use :where() so they all have the same specificity and the later rule wins.
- * --field-border: the default border colour; a control's controlClassName may change it (Select draws its own).
+ * --field-border: the default border colour (the Select border for every field); a control's controlClassName may change it (Select draws its own).
  */
 
 .field {
@@ -26,13 +26,26 @@
   min-height: var(--space-12);
   /* Text 12px from the outer edge = 11px inside the 1px border */
   padding: 0 11px;
-  border: 1px solid var(--field-border, var(--color-input-border));
+  border: 1px solid var(--field-border, var(--color-select-border));
 }
 
 .multiline {
   align-items: stretch;
   height: auto;
   padding: 11px;
+}
+
+/* The value colour: dimmer at rest, as the border is. Hover changes only the border; the value gets full colour on
+   focus, an open list and an invalid field */
+.control {
+  --field-value-color: var(--color-input-value-resting);
+}
+
+.control:where(
+  :focus-within,
+  :has([role="combobox"][aria-expanded="true"], [aria-invalid="true"])
+) {
+  --field-value-color: var(--color-text);
 }
 
 .strongFocus {
@@ -69,13 +82,13 @@
 .control:where(
   :has(:is(input, textarea, [role="combobox"]):disabled, [role="combobox"][aria-disabled="true"])
 ) {
-  border-color: var(--color-input-border);
+  border-color: var(--color-input-disabled-border);
   background: var(--color-input-disabled-bg);
 }
 
 /* Read-only (Figma frame 20, another employee's profile): drawn as disabled, but focusable, so the focus border stays */
 .control:where(:has(:is(input, textarea)[readonly], [role="combobox"][aria-readonly="true"])) {
-  border-color: var(--color-input-border);
+  border-color: var(--color-input-disabled-border);
   background: var(--color-input-disabled-bg);
 }
 
@@ -122,8 +135,8 @@
   letter-spacing: var(--text-label-floating-ls);
 }
 
-/* The label above the border is the grey text colour. :where keeps this weaker than the label colours of Select
-   and MultiSelect. */
+/* The label above the border has the Select label colour in every field (Dark-select.png). :where keeps this weaker
+   than the label colours of Select and MultiSelect. */
 .control:where(
     :focus-within,
     [data-filled],
@@ -131,7 +144,7 @@
     :has(:is(input, textarea):not(:placeholder-shown))
   )
   :where(.label) {
-  color: var(--color-text-secondary);
+  color: var(--color-select-label);
 }
 
 /* Textarea: 1px gap to the border */
@@ -185,7 +198,7 @@
   border: 0;
   outline: 0;
   background: transparent;
-  color: var(--color-text);
+  color: var(--field-value-color);
   font: var(--text-input);
   letter-spacing: var(--text-input-ls);
 }

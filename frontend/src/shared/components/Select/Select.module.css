@@ -10,14 +10,9 @@
   --field-border: var(--color-select-border);
 }
 
-/* Figma "Filled" = "Open": the darker border stays without focus */
-.control:where([data-filled]) {
-  --field-border: var(--color-input-border-focus);
-}
-
-/* Dark fill #454545 when filled or invalid (light: none). An open field without a value has no fill (Figma, Dark-select.png).
-   Not disabled or read-only: Field's grey fill wins. */
-.control:where([data-filled], :has([aria-invalid="true"])):where(
+/* Dark fill #454545 when open with a value, or invalid (light: none). Closed with a value it looks like Default, and an
+   open field without a value has no fill (Figma, Dark-select.png). Not disabled or read-only: Field's grey fill wins. */
+.control:where([data-filled]:has([aria-expanded="true"]), :has([aria-invalid="true"])):where(
     :not(:has(:disabled, [aria-readonly="true"]))
   ) {
   background: var(--color-select-active-bg);
@@ -46,7 +41,7 @@
   border: 0;
   outline: 0;
   background: transparent;
-  color: var(--color-text);
+  color: var(--field-value-color);
   font: var(--text-input);
   letter-spacing: var(--text-input-ls);
   text-align: left;
@@ -73,7 +68,7 @@
   color: var(--color-select-chevron);
 }
 
-.control:where(:hover, :focus-within, [data-filled], :has([aria-expanded="true"])) .chevron {
+.control:where(:hover, :focus-within, :has([aria-expanded="true"])) .chevron {
   color: var(--color-select-chevron-active);
 }
 
