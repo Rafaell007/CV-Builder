@@ -120,10 +120,10 @@
   background: var(--color-surface);
 }
 
-/* The open list: its button is red text, no fill (docs/images/date-picker-layout.png). In dark the red is the
-   lighter error text colour, as the error texts are: #C63031 on #2E2E2E is 2.5:1 */
+/* The open list: its button is red text, no fill (docs/images/date-picker-layout.png). Figma draws the same #C63031
+   in both themes, as the selected day and month, although on #2E2E2E it is 2.5:1 (decided by Maciek 2026-12-01) */
 .headerButton[aria-pressed="true"] {
-  color: var(--color-error-text);
+  color: var(--color-primary);
 }
 
 .arrows {

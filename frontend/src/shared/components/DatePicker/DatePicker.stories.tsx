@@ -117,6 +117,16 @@ export const MonthList: Story = {
   },
 };
 
+// Figma draws the open list's header button in the same #C63031 in both themes
+export const MonthListDark: Story = {
+  globals: { theme: "dark" },
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole("textbox", { name: "Start date" }));
+    await userEvent.click(screen.getByRole("button", { name: "November" }));
+    await expect(screen.getByRole("button", { name: "November" })).toHaveStyle({ color: RED });
+  },
+};
+
 export const YearList: Story = {
   play: async ({ canvas, userEvent }) => {
     await userEvent.click(canvas.getByRole("textbox", { name: "Start date" }));
