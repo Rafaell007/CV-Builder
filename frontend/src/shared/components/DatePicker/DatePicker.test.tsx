@@ -366,6 +366,29 @@ describe("DatePicker", () => {
     expect(screen.getByText("November", { selector: "[role=option]" })).toHaveFocus();
   });
 
+  it.each([
+    ["the 1st of the month", new Date(2026, 10, 1)],
+    ["a day inside the month", NOV_4],
+  ])(
+    "Enter on the saved day and then on the saved month leads on to the year list, for %s",
+    async (_name, initialValue) => {
+      const { user } = renderWithProviders(<TestDatePicker initialValue={initialValue} />);
+
+      await user.tab();
+      await user.keyboard("{Enter}");
+      // Enter on the day that is already saved: same date, still leads to the month list
+      await user.keyboard("{Enter}");
+      expect(screen.getByText("November", { selector: "[role=option]" })).toHaveFocus();
+
+      // Enter on the month that is already saved: same month, still leads to the year list
+      await user.keyboard("{Enter}");
+      // The focus follows into the year list a frame later, on the saved year
+      await waitFor(() =>
+        expect(document.querySelector(".react-datepicker__year-2026")).toHaveFocus(),
+      );
+    },
+  );
+
   it("opens its calendar with an arrow key too, and Escape gives the focus back to the input", async () => {
     const { user } = renderWithProviders(<TestDatePicker />);
     const input = screen.getByRole("textbox", { name: "Start date" });
