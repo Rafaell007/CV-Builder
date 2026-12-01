@@ -175,9 +175,16 @@
 
 /* Figma (Light-select.png, Dark-select.png): the hovered row has the Select hover fill and a chosen row the selected
    fill and text. The checkbox takes the row's text colour, so on a chosen row its border and check change with it.
-   The row with the keyboard focus uses the hover colours, as in Select. A chosen row wins over the hover fill. */
+   The row with the keyboard focus uses the hover colours, as in Select, and has a 2px ring inside the row, so the
+   list's edge does not clip it (without it the user cannot see which row has the focus). A chosen row wins over the
+   hover fill. */
 .option[data-highlighted] {
   background: var(--color-option-hover-bg);
+}
+
+.option[data-keyboard-focus] {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: -2px;
 }
 
 .option[aria-selected="true"] {

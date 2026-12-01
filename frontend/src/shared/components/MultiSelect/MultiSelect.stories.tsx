@@ -102,6 +102,23 @@ export const Open: Story = {
   },
 };
 
+// The row with the keyboard focus has a 2px ring; a row that only has the mouse over it has none
+export const OpenKeyboard: Story = {
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.tab();
+    // The first arrow opens the list on React, the second moves to Next.js
+    await userEvent.keyboard("{ArrowDown}{ArrowDown}");
+    await expect(canvas.getByRole("option", { name: "Next.js" })).toHaveStyle({
+      outlineStyle: "solid",
+      outlineWidth: "2px",
+    });
+    await userEvent.hover(canvas.getByRole("option", { name: "NestJS" }));
+    await expect(canvas.getByRole("option", { name: "NestJS" })).toHaveStyle({
+      outlineStyle: "none",
+    });
+  },
+};
+
 export const OpenDark: Story = {
   args: { value: ["nest"] },
   globals: { theme: "dark" },
