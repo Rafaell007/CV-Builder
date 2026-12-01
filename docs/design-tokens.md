@@ -393,7 +393,7 @@ Predictions for KAN-77 (2026-11-03): not drawn in Figma, chosen by us; fix here 
 - Invalid label is red inside the empty field too (Figma draws invalid only with a value).
 - The label moves without animation (none drawn).
 
-Accessibility over Figma (2026-11-03): Figma's placeholder colour fails WCAG AA contrast (4.5:1): #C4C4C6 on #F5F5F7 is 1.59:1, #626262 on #2E2E2E about 2.3:1. The field label resting inside an empty field and the search placeholder use the grey text colour instead (#626262 / #AEAEAE, the floated label's colour). `--color-text-placeholder` stays in the tokens with its Figma value.
+Placeholder colour (2026-12-01): Figma's placeholder colour fails WCAG AA contrast (4.5:1): #C4C4C6 on #F5F5F7 is 1.59:1, #626262 on #2E2E2E about 2.3:1. Since 2026-11-03 the label resting inside an empty field and the search placeholder used the grey text colour instead. The team chose Figma over the contrast: both use `--color-text-placeholder` (#C4C4C6 / #626262) again. The label above the border keeps the grey text colour (#626262 / #AEAEAE).
 
 Calendar days outside the month (2026-11-04): Figma #AEAEAE / #626262 is about 2:1 and these days can be picked. They use the grey text colour (#626262 / #AEAEAE, 4.5:1 or more); only the strikethrough sets disabled days apart.
 
@@ -404,7 +404,7 @@ Error text in dark (2026-11-03): #C63031 on #2E2E2E is 2.5:1. In dark, error tex
 
 Predictions for KAN-78 (2026-11-03): not drawn, or drawn inconsistently, in DS; chosen by us. Fix here and in the CSS when a better source appears.
 
-- Select, multi-select and date picker share the text input's frame, so the KAN-77 decisions apply: label rests inside as the placeholder in the grey text colour (contrast), invalid label red, disabled value 16px (not the drawn 14/20), no label animation.
+- Select, multi-select and date picker share the text input's frame, so the KAN-77 decisions apply: label rests inside as the placeholder in the placeholder colour (Figma, see Placeholder colour above), invalid label red, disabled value 16px (not the drawn 14/20), no label animation.
 - Select error text: the input's Error style (12/16), not the drawn 10/16, so every field's error looks the same.
 - Open list: page background fill (the frame colour shows through), max height 5 options (235px) then scrolls, no shadow or radius; keyboard highlight uses the hover colours.
 - Dark Select fill #454545 when filled or invalid, as drawn; open without a value and hover keep #2E2E2E (Dark-select.png).

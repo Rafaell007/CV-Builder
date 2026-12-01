@@ -146,8 +146,8 @@ export const Invalid: Story = {
     const select = canvas.getByRole("combobox", { name: "Position" });
     await expect(select.parentElement).toHaveStyle({ borderTopColor: RED });
     await expect(select.querySelector("svg")).toHaveStyle({ color: RED });
-    // Empty: the label rests inside as the placeholder and stays grey. Red is for the label above a value.
-    await expect(canvas.getByText("Position")).toHaveStyle({ color: GREY_500 });
+    // Empty: the label rests inside as the placeholder, in the placeholder colour. Red is for the label above a value.
+    await expect(canvas.getByText("Position")).toHaveStyle({ color: GREY_300 });
   },
 };
 
