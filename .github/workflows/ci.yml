@@ -113,6 +113,9 @@ jobs:
           path: frontend/.vitest/blob/
           # .vitest is a hidden folder, which upload-artifact skips by default.
           include-hidden-files: true
+          # A rerun of a failed shard replaces its report. Without this, the run keeps two artifacts with this name
+          # and the merge job can take the old one, so a shard that passes on rerun still fails frontend-tests.
+          overwrite: true
           retention-days: 1
 
   # Merges the 4 blob reports and fails below the 80 % thresholds of vitest.config.mts (PLAN §11.5).
