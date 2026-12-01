@@ -404,7 +404,10 @@ describe("DatePicker", () => {
     await user.keyboard("{Escape}");
     await user.click(input);
     await user.tab({ shift: true });
-    expect(screen.queryByRole("gridcell", { name: /\b4 November 2026/ })).not.toHaveFocus();
+    // The focus goes to the previous control (here the calendar's Next month button), never to the day cell. The
+    // calendar may already have closed on a slow CI runner and the cell is gone: queryByRole returns null then and
+    // `.not.toHaveFocus()` throws on null. The focused element always exists.
+    expect(document.activeElement).not.toHaveAccessibleName(/\b4 November 2026/);
   });
 
   it("opens its calendar with an arrow key too, and Escape gives the focus back to the input", async () => {
