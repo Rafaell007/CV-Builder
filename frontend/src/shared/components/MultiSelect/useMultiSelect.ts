@@ -1,5 +1,5 @@
 import { useSelect } from "downshift";
-import { useRef, type KeyboardEvent, type MouseEvent, type Ref } from "react";
+import { useRef, useState, type KeyboardEvent, type MouseEvent, type Ref } from "react";
 import { useElementByIdRef } from "@/shared/hooks";
 import { createFocusLeaveHandler } from "@/shared/utils";
 import type { SelectOption } from "../Select";
@@ -8,6 +8,7 @@ import { getSelectedOptions, toggleValue } from "./utils";
 
 const {
   ItemClick,
+  ItemMouseMove,
   ToggleButtonKeyDownEnter,
   ToggleButtonKeyDownSpaceButton,
   ToggleButtonKeyDownArrowDown,
@@ -51,6 +52,8 @@ export function useMultiSelect({
   const selectedOptions = getSelectedOptions(options, value);
   // True while a key is down on the toggle: Downshift reports Enter and Space on the closed toggle as a click.
   const keyIsDown = useRef(false);
+  // True when the highlighted row was reached with the keyboard: only then the row gets a ring (the mouse has the pointer).
+  const [keyboardFocus, setKeyboardFocus] = useState(false);
 
   // Downshift keeps its own ref on the toggle; the caller gets the same element, found by its id after mount.
   useElementByIdRef(ref, controlId);
@@ -90,6 +93,7 @@ export function useMultiSelect({
       // and the typed-ahead row while closed, as a native <select> does.
       return { ...changes, selectedItem: null };
     },
+    onHighlightedIndexChange: ({ type }) => setKeyboardFocus(type !== ItemMouseMove),
     onSelectedItemChange: ({ selectedItem }) => {
       if (selectedItem) onValueChange(toggleValue(value, selectedItem.value));
     },
@@ -100,6 +104,7 @@ export function useMultiSelect({
   return {
     isOpen: select.isOpen,
     highlightedIndex: select.highlightedIndex,
+    keyboardFocus,
     selectedOptions,
     getToggleButtonProps: select.getToggleButtonProps,
     // Backspace on the closed field removes the last chip (as in tag inputs).

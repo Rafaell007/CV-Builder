@@ -18,7 +18,7 @@ export interface ToastProviderProps {
   children: ReactNode;
 }
 
-/** Holds the toast list and shows it bottom-right; components show toasts with `useToast()`. */
+/** Holds the toast list and shows it top-right; components show toasts with `useToast()`. */
 export function ToastProvider({ closeLabel, label, viewportLabel, children }: ToastProviderProps) {
   const [toasts, setToasts] = useState<ToastEntry[]>([]);
   const nextId = useRef(0);

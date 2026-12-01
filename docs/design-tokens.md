@@ -393,7 +393,7 @@ Predictions for KAN-77 (2026-11-03): not drawn in Figma, chosen by us; fix here 
 - Invalid label is red inside the empty field too (Figma draws invalid only with a value).
 - The label moves without animation (none drawn).
 
-Accessibility over Figma (2026-11-03): Figma's placeholder colour fails WCAG AA contrast (4.5:1): #C4C4C6 on #F5F5F7 is 1.59:1, #626262 on #2E2E2E about 2.3:1. The field label resting inside an empty field and the search placeholder use the grey text colour instead (#626262 / #AEAEAE, the floated label's colour). `--color-text-placeholder` stays in the tokens with its Figma value.
+Placeholder colour (2026-12-01): Figma's placeholder colour fails WCAG AA contrast (4.5:1): #C4C4C6 on #F5F5F7 is 1.59:1, #626262 on #2E2E2E about 2.3:1. Since 2026-11-03 the label resting inside an empty field and the search placeholder used the grey text colour instead. The team chose Figma over the contrast: both use `--color-text-placeholder` (#C4C4C6 / #626262) again. The label above the border keeps the grey text colour (#626262 / #AEAEAE).
 
 Calendar days outside the month (2026-11-04): Figma #AEAEAE / #626262 is about 2:1 and these days can be picked. They use the grey text colour (#626262 / #AEAEAE, 4.5:1 or more); only the strikethrough sets disabled days apart.
 
@@ -404,9 +404,9 @@ Error text in dark (2026-11-03): #C63031 on #2E2E2E is 2.5:1. In dark, error tex
 
 Predictions for KAN-78 (2026-11-03): not drawn, or drawn inconsistently, in DS; chosen by us. Fix here and in the CSS when a better source appears.
 
-- Select, multi-select and date picker share the text input's frame, so the KAN-77 decisions apply: label rests inside as the placeholder in the grey text colour (contrast), invalid label red, disabled value 16px (not the drawn 14/20), no label animation.
+- Select, multi-select and date picker share the text input's frame, so the KAN-77 decisions apply: label rests inside as the placeholder in the placeholder colour (Figma, see Placeholder colour above), invalid label red, disabled value 16px (not the drawn 14/20), no label animation.
 - Select error text: the input's Error style (12/16), not the drawn 10/16, so every field's error looks the same.
-- Open list: page background fill (the frame colour shows through), max height 5 options (235px) then scrolls, no shadow or radius; keyboard highlight uses the hover colours.
+- Open list: page background fill (the frame colour shows through), max height 5 options (235px) then scrolls, no shadow or radius; keyboard highlight uses the hover colours and, in the multi-select, a 2px focus ring inside the row (only when the highlight moved with a key; decided 2026-12-01, so the user sees which row has the focus). A chosen row that is highlighted turns grey like the others, so the ring shows on it.
 - Dark Select fill #454545 when filled or invalid, as drawn; open without a value and hover keep #2E2E2E (Dark-select.png).
 - Multi-select chips wrap onto new lines and the field grows; the row's inset shadow (spread 30px #F5F5F7) is ignored, as in the search field. Unselected checkbox: border in the option text colour (#2E2E2E / #F5F5F7), no check.
 - Multi-select details not drawn: wrapped chip rows 12px apart; checkbox → option text 12px; the × has a 22×22 hit area (circle centred, still 6px from the chip's edge), a 1.5px X stroke and the focus ring when focused; disabled chips have no ×. Chip text line height 22px so the text fits inside the 24px chip with its borders.
@@ -437,7 +437,7 @@ Predictions for KAN-81 (2026-11-04): not drawn, or drawn inconsistently; chosen 
 - Dark close cross #F5F5F7 (text main); not read.
 - Confirm modal: the highlighted part of the message (count) is 700 in both themes; the caller passes it.
 - Selection toolbar: the button text comes from the page (Figma says DELETE, the page doc says REMOVE); the count shows in the badge, the badge is hidden at 0 and the button disabled. The bar gets the page background fill (no fill lets scrolled content show through the sticky bar); the 0.5px blur is ignored. Predictions: bar padding 8px top and bottom (64 − 48), none at the sides; badge number LH 16 (the badge height), letter spacing 0; badge 8px after the label (the Button gap).
-- Toast: bottom-right, 24px from the edges, newest at the bottom, 8px apart, max 3. Exception: the employee Profile tab (1440 › USER PROFILE) draws it top-right, 20px from the top and right edges (measured on the frame, toast 280 wide); other screens are not checked yet. Width 280, height grows with the text (80 is the sample). Title LH 24 (as error; the description at top 40 then sits 8 under it). Dark uses the light colours (as before). Warning and info text are #2E2E2E.
+- Toast: top-right on every page, 24px from the top and right edges (decided by Maciek 2026-12-01: no document asks for a place; Figma USER PROFILE draws it 20px from the edges, but only on that page), newest at the bottom, 8px apart, max 3. It slides in from the right and a swipe right closes it. Width 280, height grows with the text (80 is the sample). Title LH 24 (as error; the description at top 40 then sits 8 under it). Dark uses the light colours (as before). Warning and info text are #2E2E2E.
 - Close cross in a toast: same 24×24 button and focus ring as the modal's.
 - Close button (`CloseButton`): cross in the colour of the text around it; hover a 1px border in that colour; keyboard focus the Button ring. The 12×12 cross is centred (Figma 7,7 in the 24 box is 1px off-centre: read as an artefact).
 

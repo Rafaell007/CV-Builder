@@ -40,16 +40,6 @@ const setup = async (
 };
 
 describe("UserProfile", () => {
-  it("asks for the toasts in the top right corner while the tab is shown", async () => {
-    await setup();
-
-    await screen.findByRole("region", { name: "Emma Employee" });
-    expect(document.querySelector("[data-toast-placement]")).toHaveAttribute(
-      "data-toast-placement",
-      "top-right",
-    );
-  });
-
   it("shows the initials, the name, the email and the day the user joined", async () => {
     await setup();
 

@@ -217,6 +217,33 @@ describe("MultiSelect", () => {
     expect(screen.getByRole("option", { name: "NestJS", selected: false })).toBeInTheDocument();
   });
 
+  it("rings the row that has the keyboard focus and moves the ring with the arrow keys", async () => {
+    const { user } = renderWithProviders(<TestMultiSelect initialValue={["nest"]} />);
+
+    await user.tab();
+    await user.keyboard("{Enter}");
+    expect(screen.getByRole("option", { name: "NestJS" })).toHaveAttribute("data-keyboard-focus");
+
+    await user.keyboard("{ArrowDown}");
+    expect(screen.getByRole("option", { name: "PostgreSQL" })).toHaveAttribute(
+      "data-keyboard-focus",
+    );
+    expect(screen.getByRole("option", { name: "NestJS" })).not.toHaveAttribute(
+      "data-keyboard-focus",
+    );
+  });
+
+  it("does not ring a row that only has the mouse over it", async () => {
+    const { user } = renderWithProviders(<TestMultiSelect />);
+
+    await user.click(screen.getByRole("combobox", { name: "Skills" }));
+    await user.hover(screen.getByRole("option", { name: "React" }));
+
+    const row = screen.getByRole("option", { name: "React" });
+    expect(row).toHaveAttribute("data-highlighted");
+    expect(row).not.toHaveAttribute("data-keyboard-focus");
+  });
+
   it("lets Tab leave the open list for the next control, and keeps its rows in the page while closed", async () => {
     const { user } = renderWithProviders(
       <>
