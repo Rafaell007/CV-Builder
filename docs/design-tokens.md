@@ -184,8 +184,8 @@ Field as the text input: 48px high, border 1px, radius 0, no fill of its own (pa
 |---|---|---|---|---|---|
 | default | #AEAEAE / #626262 | – / #2E2E2E | #C4C4C6 / #626262 | #626262 / #AEAEAE | inside |
 | hover | #626262 / #F5F5F7 | – / #2E2E2E | as default | #626262 / #E2E2E4 | inside |
-| open | #626262 / #F5F5F7 | – / #454545 | as default | #626262 / #E2E2E4 | #626262 / #F5F5F7 |
-| filled | as open | as open | value #2E2E2E / #F5F5F7 | as open | as open |
+| open (no value) | #626262 / #F5F5F7 | – / #2E2E2E | as default | #626262 / #E2E2E4 | #626262 / #F5F5F7 |
+| filled | #626262 / #F5F5F7 | – / #454545 | value #2E2E2E / #F5F5F7 | as open | as open |
 | invalid | #C63031 both | – / #454545 | as default | #C63031 both | none drawn |
 | disabled | #AEAEAE both | #C4C4C6 / #626262 | value #AEAEAE both (drawn 14/20) | #AEAEAE both | #626262 / #AEAEAE |
 
@@ -407,7 +407,7 @@ Predictions for KAN-78 (2026-11-03): not drawn, or drawn inconsistently, in DS; 
 - Select, multi-select and date picker share the text input's frame, so the KAN-77 decisions apply: label rests inside as the placeholder in the grey text colour (contrast), invalid label red, disabled value 16px (not the drawn 14/20), no label animation.
 - Select error text: the input's Error style (12/16), not the drawn 10/16, so every field's error looks the same.
 - Open list: page background fill (the frame colour shows through), max height 5 options (235px) then scrolls, no shadow or radius; keyboard highlight uses the hover colours.
-- Dark Select fill #454545 when open or invalid, as drawn; hover keeps #2E2E2E.
+- Dark Select fill #454545 when filled or invalid, as drawn; open without a value and hover keep #2E2E2E (Dark-select.png).
 - Multi-select chips wrap onto new lines and the field grows; the row's inset shadow (spread 30px #F5F5F7) is ignored, as in the search field. Unselected checkbox: border in the option text colour (#2E2E2E / #F5F5F7), no check.
 - Multi-select details not drawn: wrapped chip rows 12px apart; checkbox → option text 12px; the × has a 22×22 hit area (circle centred, still 6px from the chip's edge), a 1.5px X stroke and the focus ring when focused; disabled chips have no ×. Chip text line height 22px so the text fits inside the 24px chip with its borders.
 - Date picker dark border on all four sides (drawn without the bottom: read as an artefact).

@@ -105,7 +105,8 @@ export const OpenDark: Story = {
     const select = canvas.getByRole("combobox", { name: "Position" });
     await userEvent.click(select);
     await screen.findByRole("listbox");
-    await expect(select.parentElement).toHaveStyle({ backgroundColor: GREY_600 });
+    // Open without a value: no fill (Figma, Dark-select.png). The fill #454545 comes with a value.
+    await expect(select.parentElement).toHaveStyle({ backgroundColor: "rgba(0, 0, 0, 0)" });
     await closeList(userEvent);
   },
 };
