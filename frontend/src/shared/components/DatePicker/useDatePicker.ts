@@ -118,6 +118,17 @@ export function useDatePicker({
         closedByEscape.current = true;
         returnFocusToInput();
       }
+      // The calendar is open and the focus is still in the input (a mouse click opened it): Tab goes into the
+      // calendar, onto the saved day. react-datepicker would close the calendar on Tab and the focus would skip it.
+      if (key === "Tab" && !event.shiftKey && isCalendarOpen && view === "day") {
+        if (!(target instanceof HTMLInputElement) || target.id !== controlId) return;
+        const day = boxRef.current?.querySelector<HTMLElement>(FOCUS_TARGETS.day);
+        if (!day) return;
+        event.preventDefault();
+        event.stopPropagation();
+        day.focus({ preventScroll: true });
+        return;
+      }
       if (isCalendarOpen || !OPEN_KEYS.has(key)) return;
       if (!(target instanceof HTMLInputElement) || target.id !== controlId) return;
       event.preventDefault();

@@ -389,6 +389,24 @@ describe("DatePicker", () => {
     },
   );
 
+  it("moves the focus from the input into a calendar that a click opened when Tab is pressed, and Shift+Tab leaves it", async () => {
+    const { user } = renderWithProviders(<TestDatePicker />);
+    const input = screen.getByRole("textbox", { name: "Start date" });
+
+    await user.click(input);
+    expect(screen.getByRole("dialog", { name: "Choose a date" })).toBeInTheDocument();
+    expect(input).toHaveFocus();
+
+    await user.tab();
+    expect(screen.getByRole("gridcell", { name: /\b4 November 2026/ })).toHaveFocus();
+    expect(screen.getByRole("dialog", { name: "Choose a date" })).toBeInTheDocument();
+
+    await user.keyboard("{Escape}");
+    await user.click(input);
+    await user.tab({ shift: true });
+    expect(screen.queryByRole("gridcell", { name: /\b4 November 2026/ })).not.toHaveFocus();
+  });
+
   it("opens its calendar with an arrow key too, and Escape gives the focus back to the input", async () => {
     const { user } = renderWithProviders(<TestDatePicker />);
     const input = screen.getByRole("textbox", { name: "Start date" });
