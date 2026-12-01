@@ -175,7 +175,10 @@ export const FilledDark: Story = {
   play: async ({ canvas }) => {
     const [first] = chips(canvas);
     await expect(first).toHaveStyle({ borderTopColor: GREY_400 });
-    await expect(first!.closest("[data-filled]")).toHaveStyle({ backgroundColor: GREY_600 });
+    // Closed with chips = Default: no fill, dim border (Dark-select.png)
+    await expect(first!.closest("[data-filled]")).toHaveStyle({
+      backgroundColor: "rgba(0, 0, 0, 0)",
+    });
   },
 };
 
