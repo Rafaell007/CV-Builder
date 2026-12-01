@@ -234,4 +234,20 @@ describe("MultiSelect", () => {
     expect(screen.getByRole("button", { name: "Remove React" })).toHaveFocus();
     expect(screen.queryByRole("option")).not.toBeInTheDocument();
   });
+
+  it("scrolls the open list into view again when a chosen option changes the field's height", async () => {
+    // A chip that wraps to a new row makes the field taller and moves the list down, below a modal's visible part.
+    // Without the scroll the keyboard user cannot reach the rows below the edge.
+    const scrollIntoView = vi.fn();
+    Element.prototype.scrollIntoView = scrollIntoView;
+    const { user } = renderWithProviders(<TestMultiSelect />);
+
+    await user.click(screen.getByRole("combobox", { name: "Skills" }));
+    const onOpen = scrollIntoView.mock.calls.length;
+    expect(onOpen).toBeGreaterThan(0);
+
+    await user.keyboard("{ArrowDown}{Enter}");
+    expect(scrollIntoView.mock.calls.length).toBeGreaterThan(onOpen);
+    expect(scrollIntoView).toHaveBeenLastCalledWith(expect.objectContaining({ block: "nearest" }));
+  });
 });

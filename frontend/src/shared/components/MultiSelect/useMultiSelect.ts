@@ -95,7 +95,7 @@ export function useMultiSelect({
     },
   });
 
-  useScrollListIntoView(select.isOpen, menuId);
+  useScrollListIntoView(select.isOpen, menuId, selectedOptions.length);
 
   return {
     isOpen: select.isOpen,
