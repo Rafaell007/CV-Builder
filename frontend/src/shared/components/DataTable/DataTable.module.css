@@ -142,7 +142,7 @@
   height: var(--space-6);
   padding: 0;
   border: 2px solid var(--color-input-border);
-  border-radius: var(--space-1);
+  border-radius: var(--radius-small);
   background: transparent;
   cursor: pointer;
 }

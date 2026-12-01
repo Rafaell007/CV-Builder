@@ -126,6 +126,13 @@
   --radius-notification: 12px;
   --radius-chip: 12px;
   --radius-round: 50%;
+  /* Input, select and OTP boxes: square (Figma radius 0) */
+  --radius-none: 0;
+  /* Collapse button of the sidebar and count badge of the selection toolbar: Figma radius 20 */
+  --radius-toggle: 20px;
+  --radius-badge: 20px;
+  /* Popup attached under its field (date picker): round at the bottom only */
+  --radius-dropdown: 0 0 var(--radius-menu) var(--radius-menu);
   /* Sidebar links and profile menu items: round on the right only (docs/design-tokens.md › App shell). */
   --radius-nav: 0 200px 200px 0;
 

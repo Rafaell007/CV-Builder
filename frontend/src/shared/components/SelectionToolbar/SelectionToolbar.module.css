@@ -22,7 +22,7 @@
   justify-content: center;
   min-width: var(--space-4);
   height: var(--space-4);
-  border-radius: 20px;
+  border-radius: var(--radius-badge);
   background: var(--color-text-on-primary);
   color: var(--color-primary);
   font: var(--text-badge);
