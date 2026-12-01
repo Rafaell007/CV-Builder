@@ -1,8 +1,11 @@
 import { CombinedGraphQLErrors } from "@apollo/client";
 import { ErrorLink } from "@apollo/client/link/error";
 
-/** Answers that the pages turn into a screen of their own (not found, no access). They are not failures of the app. */
-const EXPECTED_CODES = new Set(["NOT_FOUND", "FORBIDDEN"]);
+/**
+ * Answers that the pages turn into a screen of their own (not found, no access) or handle in another place
+ * (`UNAUTHENTICATED`: wrong credentials on sign-in, an ended session in `sessionLink`). They are not failures of the app.
+ */
+const EXPECTED_CODES = new Set(["NOT_FOUND", "FORBIDDEN", "UNAUTHENTICATED"]);
 
 /**
  * Logs every failed operation. An expected answer is a warning, so the Next.js dev overlay does not show
