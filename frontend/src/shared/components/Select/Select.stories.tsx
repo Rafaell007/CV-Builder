@@ -151,6 +151,14 @@ export const Invalid: Story = {
   },
 };
 
+// With a value the label floats above the border, so it turns red
+export const InvalidWithValue: Story = {
+  args: { error: "Choose a position", value: "frontend" },
+  play: async ({ canvas }) => {
+    await expect(canvas.getByText("Position")).toHaveStyle({ color: RED });
+  },
+};
+
 export const Disabled: Story = {
   args: { value: "frontend", disabled: true },
   play: async ({ canvas }) => {
