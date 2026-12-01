@@ -182,6 +182,19 @@ export const Disabled: Story = {
   },
 };
 
+// Dark-select.png: the disabled border has the fill colour, not the bright border of a text input
+export const DisabledDark: Story = {
+  args: { value: "frontend", disabled: true },
+  globals: { theme: "dark" },
+  play: async ({ canvas }) => {
+    const select = canvas.getByRole("combobox", { name: "Position" });
+    await expect(select.parentElement).toHaveStyle({
+      borderTopColor: GREY_500,
+      backgroundColor: GREY_500,
+    });
+  },
+};
+
 // Another employee's profile (Figma frame 20): drawn as disabled, focusable, the list never opens.
 export const ReadOnly: Story = {
   args: { value: "frontend", readOnly: true },

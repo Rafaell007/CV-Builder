@@ -69,13 +69,13 @@
 .control:where(
   :has(:is(input, textarea, [role="combobox"]):disabled, [role="combobox"][aria-disabled="true"])
 ) {
-  border-color: var(--color-input-border);
+  border-color: var(--color-input-disabled-border);
   background: var(--color-input-disabled-bg);
 }
 
 /* Read-only (Figma frame 20, another employee's profile): drawn as disabled, but focusable, so the focus border stays */
 .control:where(:has(:is(input, textarea)[readonly], [role="combobox"][aria-readonly="true"])) {
-  border-color: var(--color-input-border);
+  border-color: var(--color-input-disabled-border);
   background: var(--color-input-disabled-bg);
 }
 
