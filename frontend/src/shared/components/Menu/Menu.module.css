@@ -1,27 +1,3 @@
-.trigger {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: var(--space-10);
-  height: var(--space-10);
-  border: 0;
-  border-radius: var(--radius-round);
-  background: transparent;
-  color: var(--color-text);
-  font: var(--text-heading);
-  cursor: pointer;
-}
-
-.trigger:hover,
-.trigger[data-state="open"] {
-  background: var(--color-surface);
-}
-
-.trigger:focus-visible {
-  outline: 2px solid var(--color-input-border-focus);
-  outline-offset: 2px;
-}
-
 /* Row menu: surface fill, border and 8px radius (Figma, DS Table Nav). At least 90 wide, no inset above or below
    the items (the open Users row menu, docs/design-tokens.md › Decisions › Users list). */
 .content {

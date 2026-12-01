@@ -1,4 +1,6 @@
 import { DropdownMenu } from "radix-ui";
+import { IconButton } from "../IconButton";
+import { MoreVertIcon } from "../icons";
 import styles from "./Menu.module.css";
 
 export interface MenuItem {
@@ -22,8 +24,10 @@ export interface MenuProps {
 export function Menu({ items, label = "Actions" }: MenuProps) {
   return (
     <DropdownMenu.Root>
-      <DropdownMenu.Trigger className={styles.trigger} aria-label={label}>
-        <span aria-hidden="true">⋮</span>
+      <DropdownMenu.Trigger asChild>
+        <IconButton aria-label={label}>
+          <MoreVertIcon />
+        </IconButton>
       </DropdownMenu.Trigger>
       <DropdownMenu.Portal>
         <DropdownMenu.Content className={styles.content} align="end" sideOffset={4}>
