@@ -148,7 +148,7 @@
   --color-disabled-text: var(--palette-grey-400);
   /* Figma draws the dark disabled border in the fill colour, so it differs from the default border */
   --color-input-disabled-border: var(--palette-grey-500);
-  /* A closed field with a value is dimmer than a hovered or open one (Default look of Dark-select.png) */
+  /* A closed field with a value is dimmer than a focused or open one (Default look of Dark-select.png) */
   --color-input-value-resting: var(--palette-grey-500);
   --color-input-disabled-bg: var(--palette-grey-500);
   --color-focus-ring: var(--palette-grey-100);

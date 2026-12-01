@@ -5,7 +5,7 @@ import { Textarea } from "./Textarea";
 
 // Colours as Chromium reports them (docs/design-tokens.md)
 const RED = paletteColour("--palette-red");
-// A closed field with a value is dimmer than a hovered or open one (Dark-select.png)
+// A closed field with a value is dimmer than a focused or open one (Dark-select.png)
 const DARK_RESTING_VALUE = paletteColour("--palette-grey-500");
 
 const SAMPLE =
