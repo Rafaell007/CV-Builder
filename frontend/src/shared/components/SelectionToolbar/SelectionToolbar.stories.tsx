@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { expect, fn } from "storybook/test";
+import { paletteColour } from "../../testing";
 import { SelectionToolbar } from "./SelectionToolbar";
 
 // The selection mode bar of docs/pages/12-user-skills-page.md with placeholder texts.
@@ -20,7 +21,10 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 // Badge: --color-text-on-primary #f5f5f7 fill, --color-primary #c63031 number (same in both themes)
-const badgeColours = { backgroundColor: "rgb(245, 245, 247)", color: "rgb(198, 48, 49)" };
+const badgeColours = {
+  backgroundColor: paletteColour("--palette-grey-100"),
+  color: paletteColour("--palette-red"),
+};
 
 export const Default: Story = {
   play: async ({ canvas }) => {

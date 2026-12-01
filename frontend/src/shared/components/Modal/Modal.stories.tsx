@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { useState } from "react";
 import { expect, userEvent, within } from "storybook/test";
+import { paletteColour } from "../../testing";
 import { Button } from "../Button";
 import { Modal, type ModalProps } from "./Modal";
 
@@ -50,7 +51,10 @@ export const Default: Story = {
   play: async ({ canvas }) => {
     const dialog = await openModal(canvas);
     // --color-modal-bg in light = #f5f5f7
-    await expect(dialog).toHaveStyle({ backgroundColor: "rgb(245, 245, 247)", width: "620px" });
+    await expect(dialog).toHaveStyle({
+      backgroundColor: paletteColour("--palette-grey-100"),
+      width: "620px",
+    });
     // Spacing from docs/design-tokens.md: 26 under the title, 26 above the buttons.
     const header = within(dialog).getByRole("heading", { name: "Add skill" }).parentElement;
     const footer = within(dialog).getByRole("button", { name: "Cancel" }).parentElement;
@@ -64,7 +68,7 @@ export const Dark: Story = {
   play: async ({ canvas }) => {
     const dialog = await openModal(canvas);
     // --color-modal-bg in dark = #454545
-    await expect(dialog).toHaveStyle({ backgroundColor: "rgb(69, 69, 69)" });
+    await expect(dialog).toHaveStyle({ backgroundColor: paletteColour("--palette-grey-600") });
   },
 };
 

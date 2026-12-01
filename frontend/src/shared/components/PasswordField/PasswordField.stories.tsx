@@ -1,10 +1,11 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { expect } from "storybook/test";
+import { paletteColour } from "../../testing";
 import { PasswordField } from "./PasswordField";
 
 // Colours as Chromium reports them (docs/design-tokens.md)
-const RED = "rgb(198, 48, 49)";
-const DARK_ICON = "rgb(245, 245, 247)";
+const RED = paletteColour("--palette-red");
+const DARK_ICON = paletteColour("--palette-grey-100");
 
 const meta = {
   title: "Form controls/PasswordField",

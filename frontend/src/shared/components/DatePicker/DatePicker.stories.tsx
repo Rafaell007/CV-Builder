@@ -1,14 +1,15 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { useState } from "react";
 import { expect, fn, screen } from "storybook/test";
+import { paletteColour } from "../../testing";
 import { DatePicker, type DatePickerProps } from "./DatePicker";
 import { DATE_PICKER_EXAMPLE_LABELS as LABELS } from "./datePicker.fixtures";
 
 // Colours as Chromium reports them (docs/design-tokens.md › Date picker)
-const RED = "rgb(198, 48, 49)";
-const GREY_100 = "rgb(245, 245, 247)";
-const GREY_400 = "rgb(174, 174, 174)";
-const GREY_500 = "rgb(98, 98, 98)";
+const RED = paletteColour("--palette-red");
+const GREY_100 = paletteColour("--palette-grey-100");
+const GREY_400 = paletteColour("--palette-grey-400");
+const GREY_500 = paletteColour("--palette-grey-500");
 
 // DatePicker is controlled: the story holds the value, as a form does.
 function StatefulDatePicker(args: DatePickerProps) {
@@ -208,7 +209,7 @@ export const Invalid: Story = {
 };
 
 // Dark theme: the error text and the open-list header use the lighter error red (#E9B0B0, 7:1), not #C63031 (2.5:1)
-const ERROR_TEXT_DARK = "rgb(233, 176, 176)";
+const ERROR_TEXT_DARK = paletteColour("--palette-red-light");
 
 // The error state with the calendar open: the field stays invalid and the icon stays red.
 export const InvalidOpen: Story = {

@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { expect, userEvent, waitFor, within } from "storybook/test";
+import { paletteColour } from "../../testing";
 import { Button } from "../Button";
 import type { ToastVariant } from "./Toast.types";
 import { useToast } from "./useToast";
@@ -55,17 +56,37 @@ async function expectColours(variant: ToastVariant, background: string, color: s
 
 export const Variants: Story = {
   play: async () => {
-    await expectColours("success", "rgb(102, 187, 106)", "rgb(46, 46, 46)");
-    await expectColours("error", "rgb(198, 48, 49)", "rgb(245, 245, 247)");
-    await expectColours("warning", "rgb(255, 184, 0)", "rgb(46, 46, 46)");
+    await expectColours(
+      "success",
+      paletteColour("--palette-green"),
+      paletteColour("--palette-grey-700"),
+    );
+    await expectColours(
+      "error",
+      paletteColour("--palette-red"),
+      paletteColour("--palette-grey-100"),
+    );
+    await expectColours(
+      "warning",
+      paletteColour("--palette-yellow"),
+      paletteColour("--palette-grey-700"),
+    );
   },
 };
 
 export const Dark: Story = {
   globals: { theme: "dark" },
   play: async () => {
-    await expectColours("info", "rgb(41, 182, 246)", "rgb(46, 46, 46)");
-    await expectColours("error", "rgb(198, 48, 49)", "rgb(245, 245, 247)");
+    await expectColours(
+      "info",
+      paletteColour("--palette-blue"),
+      paletteColour("--palette-grey-700"),
+    );
+    await expectColours(
+      "error",
+      paletteColour("--palette-red"),
+      paletteColour("--palette-grey-100"),
+    );
   },
 };
 
