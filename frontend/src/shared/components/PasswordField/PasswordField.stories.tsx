@@ -45,6 +45,8 @@ export const Default: Story = {
 export const Filled: Story = { args: { defaultValue: "secret1" } };
 
 export const Dark: Story = {
+  // The resting value is #626262 on #2E2E2E, 2.2:1, below WCAG 4.5:1; kept by the user's choice (2026-12-01). Warning only.
+  parameters: { a11y: { test: "todo" } },
   args: { defaultValue: "secret1" },
   globals: { theme: "dark" },
   play: async ({ canvas }) => {

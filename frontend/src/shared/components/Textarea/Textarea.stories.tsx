@@ -6,7 +6,7 @@ import { Textarea } from "./Textarea";
 // Colours as Chromium reports them (docs/design-tokens.md)
 const RED = paletteColour("--palette-red");
 // A closed field with a value is dimmer than a hovered or open one (Dark-select.png)
-const DARK_RESTING_VALUE = paletteColour("--palette-grey-400");
+const DARK_RESTING_VALUE = paletteColour("--palette-grey-500");
 
 const SAMPLE =
   "Built the CV export service: PDF generation from the same data as the preview, with Cyrillic fonts.";
@@ -52,6 +52,8 @@ export const Filled: Story = {
 };
 
 export const FilledDark: Story = {
+  // The resting value is #626262 on #2E2E2E, 2.2:1, below WCAG 4.5:1; kept by the user's choice (2026-12-01). Warning only.
+  parameters: { a11y: { test: "todo" } },
   args: { defaultValue: SAMPLE },
   globals: { theme: "dark" },
   play: async ({ canvas }) => {

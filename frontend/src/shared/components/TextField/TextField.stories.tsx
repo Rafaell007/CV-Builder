@@ -7,7 +7,7 @@ import { TextField } from "./TextField";
 const RED = paletteColour("--palette-red");
 const LIGHT_TEXT = paletteColour("--palette-grey-700");
 // A closed field with a value is dimmer than a hovered or open one (Dark-select.png)
-const DARK_RESTING_VALUE = paletteColour("--palette-grey-400");
+const DARK_RESTING_VALUE = paletteColour("--palette-grey-500");
 const GREY_300 = paletteColour("--palette-grey-300");
 const GREY_400 = paletteColour("--palette-grey-400");
 const GREY_500 = paletteColour("--palette-grey-500");
@@ -52,6 +52,8 @@ export const Filled: Story = {
 };
 
 export const FilledDark: Story = {
+  // The resting value is #626262 on #2E2E2E, 2.2:1, below WCAG 4.5:1; kept by the user's choice (2026-12-01). Warning only.
+  parameters: { a11y: { test: "todo" } },
   args: { defaultValue: "ann@example.com" },
   globals: { theme: "dark" },
   play: async ({ canvas }) => {
