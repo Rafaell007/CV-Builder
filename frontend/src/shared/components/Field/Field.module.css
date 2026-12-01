@@ -86,8 +86,7 @@
 }
 
 /*
- * Empty and not focused: the label shows inside, where the value will be (Figma "Default").
- * Grey text, not Figma's placeholder colour: that has 1.59:1 contrast, WCAG AA needs 4.5:1 (docs/design-tokens.md).
+ * Empty and not focused: the label shows inside, where the value will be, in the placeholder colour (Figma "Default").
  */
 .label {
   position: absolute;
@@ -96,7 +95,7 @@
   max-width: calc(100% - 22px);
   overflow: hidden;
   transform: translateY(-50%);
-  color: var(--color-text-secondary);
+  color: var(--color-text-placeholder);
   font: var(--text-input);
   letter-spacing: var(--text-input-ls);
   white-space: nowrap;
@@ -123,6 +122,18 @@
   letter-spacing: var(--text-label-floating-ls);
 }
 
+/* The label above the border is the grey text colour. :where keeps this weaker than the label colours of Select
+   and MultiSelect. */
+.control:where(
+    :focus-within,
+    [data-filled],
+    :has([role="combobox"][aria-expanded="true"]),
+    :has(:is(input, textarea):not(:placeholder-shown))
+  )
+  :where(.label) {
+  color: var(--color-text-secondary);
+}
+
 /* Textarea: 1px gap to the border */
 .multiline:where(:focus-within, :has(textarea:not(:placeholder-shown))) .label {
   top: -2px;
@@ -137,7 +148,7 @@
 }
 
 /* Red only when the label is above the border (Figma "Close": invalid with a value). Resting inside, it is the
-   placeholder and keeps its grey (Figma "Invalid" in Dark-select.png and Light-select.png). */
+   placeholder and keeps the placeholder colour (Figma "Invalid" in Dark-select.png and Light-select.png). */
 .control:where(:has([aria-invalid="true"])):where(
     :focus-within,
     [data-filled],

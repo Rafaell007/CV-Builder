@@ -3,7 +3,6 @@ import { expect, userEvent, waitFor, within } from "storybook/test";
 import { paletteColour } from "../../testing";
 import { Button } from "../Button";
 import type { ToastVariant } from "./Toast.types";
-import { ToastPlacement } from "./ToastPlacement";
 import { useToast } from "./useToast";
 
 const VARIANTS: readonly ToastVariant[] = ["success", "error", "warning", "info"];
@@ -60,29 +59,13 @@ async function expectColours(variant: ToastVariant, background: string, color: s
   await expect(toast).toHaveStyle({ backgroundColor: background, color });
 }
 
-// Default: bottom-right, 24px from the edges
-export const BottomRight: Story = {
+// Top-right on every page, 24px from the edges
+export const TopRight: Story = {
   play: async () => {
     await show("success");
     const area = toastList().getBoundingClientRect();
     await expect(Math.round(document.documentElement.clientWidth - area.right)).toBe(24);
-    await expect(Math.round(document.documentElement.clientHeight - area.bottom)).toBe(24);
-  },
-};
-
-// A page with ToastPlacement (the employee Profile tab, Figma USER PROFILE): top-right, 20px from the edges
-export const TopRight: Story = {
-  render: () => (
-    <>
-      <ToastPlacement placement="top-right" />
-      <ToastDemo />
-    </>
-  ),
-  play: async () => {
-    await show("success");
-    const area = toastList().getBoundingClientRect();
-    await expect(Math.round(document.documentElement.clientWidth - area.right)).toBe(20);
-    await expect(Math.round(area.top)).toBe(20);
+    await expect(Math.round(area.top)).toBe(24);
   },
 };
 

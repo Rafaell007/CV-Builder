@@ -52,6 +52,7 @@ export function MultiSelect({
   const {
     isOpen,
     highlightedIndex,
+    keyboardFocus,
     selectedOptions,
     getToggleButtonProps,
     onToggleKeyDown,
@@ -135,6 +136,7 @@ export function MultiSelect({
                 key={option.value}
                 {...getItemProps({ item: option, index, "aria-selected": selected })}
                 data-highlighted={highlightedIndex === index || undefined}
+                data-keyboard-focus={(keyboardFocus && highlightedIndex === index) || undefined}
                 className={styles.option}
               >
                 <CheckboxMark checked={selected} />

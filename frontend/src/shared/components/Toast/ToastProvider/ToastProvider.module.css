@@ -1,11 +1,11 @@
 /* Values: docs/design-tokens.md › "Decisions where Figma is unclear" › Toast
-   (bottom-right, 24 from the edges, newest at the bottom, 8 apart) */
+   (top-right, 24 from the edges, newest at the bottom, 8 apart) */
 
 /* Above modals (z-index 20) */
 .viewport {
   position: fixed;
+  top: var(--space-6);
   right: var(--space-6);
-  bottom: var(--space-6);
   z-index: 30;
   display: flex;
   flex-direction: column;
@@ -19,12 +19,4 @@
    Only while toasts are shown, so the empty list never catches clicks meant for the page. */
 .viewport:not(:empty) {
   pointer-events: auto;
-}
-
-/* A page with a <ToastPlacement placement="top-right" /> (the employee Profile tab, Figma USER PROFILE): the toasts
-   show in the top-right corner, 20px from the edges (measured on the frame). Newest still at the bottom of the stack. */
-:global(body:has([data-toast-placement="top-right"])) .viewport {
-  top: 20px;
-  right: 20px;
-  bottom: auto;
 }

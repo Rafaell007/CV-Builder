@@ -97,9 +97,29 @@ export const Open: Story = {
     await expect(option).toHaveStyle({ height: "47px" });
     await userEvent.click(option);
     await expect(args.onValueChange).toHaveBeenCalledWith(["nest"]);
-    // A chosen row has the selected fill and text, also while it is highlighted (Figma, Light-select.png)
+    // A chosen row that is highlighted (the mouse is over it) is grey like the other rows
+    await expect(option).toHaveStyle({ backgroundColor: GREY_400, color: GREY_700 });
+    // Not highlighted any more: the selected fill and text (Figma, Light-select.png)
+    await userEvent.hover(canvas.getByRole("option", { name: "React" }));
     await expect(option).toHaveStyle({ backgroundColor: GREY_500, color: GREY_100 });
     await expect(combobox).toHaveAttribute("aria-expanded", "true");
+  },
+};
+
+// The row with the keyboard focus has a 2px ring; a row that only has the mouse over it has none
+export const OpenKeyboard: Story = {
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.tab();
+    // The first arrow opens the list on React, the second moves to Next.js
+    await userEvent.keyboard("{ArrowDown}{ArrowDown}");
+    await expect(canvas.getByRole("option", { name: "Next.js" })).toHaveStyle({
+      outlineStyle: "solid",
+      outlineWidth: "2px",
+    });
+    await userEvent.hover(canvas.getByRole("option", { name: "NestJS" }));
+    await expect(canvas.getByRole("option", { name: "NestJS" })).toHaveStyle({
+      outlineStyle: "none",
+    });
   },
 };
 
@@ -112,6 +132,23 @@ export const OpenDark: Story = {
     await expect(canvas.getByRole("option", { name: "NestJS" })).toHaveStyle({
       backgroundColor: GREY_100,
       color: GREY_700,
+    });
+  },
+};
+
+// Opened with the keyboard the list starts on the chosen row: it is grey, not the light selected fill, so the ring shows
+export const OpenDarkChosenFocus: Story = {
+  args: { value: ["nest"] },
+  globals: { theme: "dark" },
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.tab();
+    await userEvent.keyboard("{Enter}");
+    await expect(canvas.getByRole("option", { name: "NestJS" })).toHaveStyle({
+      backgroundColor: GREY_500,
+      color: GREY_100,
+      outlineStyle: "solid",
+      outlineWidth: "2px",
+      outlineColor: GREY_100,
     });
   },
 };
