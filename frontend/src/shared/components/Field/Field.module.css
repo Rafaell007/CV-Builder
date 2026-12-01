@@ -118,9 +118,8 @@
   .label {
   top: -1px;
   transform: translateY(-100%);
-  font: var(--text-label);
-  line-height: 15px;
-  letter-spacing: var(--text-label-ls);
+  font: var(--text-label-floating);
+  letter-spacing: var(--text-label-floating-ls);
 }
 
 /* The label above the border is the grey text colour. :where keeps this weaker than the label colours of Select

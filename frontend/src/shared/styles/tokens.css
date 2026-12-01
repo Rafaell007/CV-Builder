@@ -32,55 +32,81 @@
   /* Typography: font shorthand (weight size/line-height family) + letter spacing */
   --font-family: var(--font-roboto, "Roboto"), sans-serif;
 
-  --text-title: 400 34px/42px var(--font-family);
+  /* Font weights (Figma: Roboto Regular, Medium, SemiBold, Bold) */
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  --text-title: var(--weight-regular) 34px/42px var(--font-family);
   --text-title-ls: 0.25px;
-  --text-heading: 400 24px/32px var(--font-family);
+  --text-heading: var(--weight-regular) 24px/32px var(--font-family);
   --text-heading-ls: 0;
-  --text-body: 400 16px/24px var(--font-family);
+  --text-body: var(--weight-regular) 16px/24px var(--font-family);
   --text-body-ls: 0.15px;
-  --text-input: 400 16px/23px var(--font-family);
+  --text-input: var(--weight-regular) 16px/23px var(--font-family);
   --text-input-ls: 0.15px;
-  --text-textarea: 400 14px/24px var(--font-family);
+  --text-textarea: var(--weight-regular) 14px/24px var(--font-family);
   --text-textarea-ls: 0.15px;
-  --text-modal-title: 500 20px/24px var(--font-family);
+  --text-modal-title: var(--weight-medium) 20px/24px var(--font-family);
   --text-modal-title-ls: 0.15px;
   /* LH 24 as in the error toast (Figma success draws 16; docs/design-tokens.md) */
-  --text-notification-title: 500 16px/24px var(--font-family);
+  --text-notification-title: var(--weight-medium) 16px/24px var(--font-family);
   --text-notification-title-ls: 0.15px;
-  --text-notification-text: 400 12px/20px var(--font-family);
+  --text-notification-text: var(--weight-regular) 12px/20px var(--font-family);
   --text-notification-text-ls: 0.15px;
-  --text-table-header: 500 14px/24px var(--font-family);
+  --text-table-header: var(--weight-medium) 14px/24px var(--font-family);
   --text-table-header-ls: 0.15px;
-  --text-table-cell: 400 14px/20px var(--font-family);
+  --text-table-cell: var(--weight-regular) 14px/20px var(--font-family);
   --text-table-cell-ls: 0.15px;
-  --text-button: 500 14px/24.5px var(--font-family);
+  --text-button: var(--weight-medium) 14px/24.5px var(--font-family);
   --text-button-ls: 0.4px;
-  --text-tab: 500 14px/17.5px var(--font-family);
-  --text-tab-active: 600 14px/17.5px var(--font-family);
+  --text-tab: var(--weight-medium) 14px/17.5px var(--font-family);
+  --text-tab-active: var(--weight-semibold) 14px/17.5px var(--font-family);
   --text-tab-ls: 0.4px;
-  --text-label: 400 12px/23px var(--font-family);
+  --text-label: var(--weight-regular) 12px/23px var(--font-family);
   --text-label-ls: 0.15px;
-  --text-caption: 400 12px/20px var(--font-family);
+  --text-caption: var(--weight-regular) 12px/20px var(--font-family);
   --text-caption-ls: 0.15px;
   /* Filled tag under a CV project row: 13px as measured on Figma frame-46 (chip 196 wide for 28 characters) */
-  --text-tag: 400 13px/20px var(--font-family);
+  --text-tag: var(--weight-regular) 13px/20px var(--font-family);
   --text-tag-ls: 0.15px;
   /* Count badge in the selection toolbar; LH 16 = badge height and letter spacing 0 are predictions */
-  --text-badge: 500 12px/16px var(--font-family);
+  --text-badge: var(--weight-medium) 12px/16px var(--font-family);
   --text-badge-ls: 0;
   /* Initials of the 40px Avatar (Users list, Figma); letter spacing 0 is a prediction */
-  --text-avatar: 400 20px/20px var(--font-family);
+  --text-avatar: var(--weight-regular) 20px/20px var(--font-family);
   --text-avatar-ls: 0;
   /* Initials of the 120px Avatar (User Details › Profile, Figma) */
-  --text-avatar-large: 400 40px/40px var(--font-family);
+  --text-avatar-large: var(--weight-regular) 40px/40px var(--font-family);
   --text-avatar-large-ls: 0.15px;
   /* Row menu items (Users list, Figma) */
-  --text-menu: 400 14px/24px var(--font-family);
+  --text-menu: var(--weight-regular) 14px/24px var(--font-family);
   --text-menu-ls: 0.15px;
-  --text-error: 400 12px/16px var(--font-family);
+  --text-error: var(--weight-regular) 12px/16px var(--font-family);
   --text-error-ls: 0.15px;
-  --text-calendar-heading: 500 18px/24px var(--font-family);
-  --text-calendar-day: 400 18px/24px var(--font-family);
+  /* Logo row "CV Builder" in the sidebar (Figma, docs/design-tokens.md › Sidebar) */
+  --text-app-name: var(--weight-medium) 16px/24px var(--font-family);
+  --text-app-name-ls: 0.15px;
+  /* Initial in the profile row avatar of the sidebar (Figma) */
+  --text-profile-initial: var(--weight-medium) 20px/20px var(--font-family);
+  --text-profile-initial-ls: 0.4px;
+  /* Avatar upload label and hint (Figma, no styles drawn, raw values) */
+  --text-upload-label: var(--weight-medium) 20px/32px var(--font-family);
+  --text-upload-label-ls: 0.15px;
+  --text-upload-hint: var(--weight-regular) 16px/28px var(--font-family);
+  --text-upload-hint-ls: 0.15px;
+  /* Label of a Field that is open or filled: Figma "Active" draws it 15px high */
+  --text-label-floating: var(--weight-regular) 12px/15px var(--font-family);
+  --text-label-floating-ls: 0.15px;
+  /* Text of a multi-select chip: a 22px line fits inside the 24px chip and its 1px border */
+  --text-chip: var(--weight-regular) 16px/22px var(--font-family);
+  --text-chip-ls: 0.15px;
+  /* Header of the CV preview skills table (Figma frame 41: 21px line pitch) */
+  --text-cv-table-header: var(--weight-medium) 14px/21px var(--font-family);
+  --text-cv-table-header-ls: 0.15px;
+  --text-calendar-heading: var(--weight-medium) 18px/24px var(--font-family);
+  --text-calendar-day: var(--weight-regular) 18px/24px var(--font-family);
 
   /* Spacing: 4px grid. Off-grid Figma values stay exact in component CSS. */
   --space-1: 4px;
@@ -100,6 +126,13 @@
   --radius-notification: 12px;
   --radius-chip: 12px;
   --radius-round: 50%;
+  /* Input, select and OTP boxes: square (Figma radius 0) */
+  --radius-none: 0;
+  /* Collapse button of the sidebar and count badge of the selection toolbar: Figma radius 20 */
+  --radius-toggle: 20px;
+  --radius-badge: 20px;
+  /* Popup attached under its field (date picker): round at the bottom only */
+  --radius-dropdown: 0 0 var(--radius-menu) var(--radius-menu);
   /* Sidebar links and profile menu items: round on the right only (docs/design-tokens.md › App shell). */
   --radius-nav: 0 200px 200px 0;
 

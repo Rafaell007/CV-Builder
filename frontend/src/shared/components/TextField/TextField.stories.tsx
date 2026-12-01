@@ -1,14 +1,15 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { expect } from "storybook/test";
+import { paletteColour } from "../../testing";
 import { TextField } from "./TextField";
 
 // Colours as Chromium reports them (docs/design-tokens.md)
-const RED = "rgb(198, 48, 49)";
-const LIGHT_TEXT = "rgb(46, 46, 46)";
-const DARK_TEXT = "rgb(245, 245, 247)";
-const GREY_300 = "rgb(196, 196, 198)";
-const GREY_400 = "rgb(174, 174, 174)";
-const GREY_500 = "rgb(98, 98, 98)";
+const RED = paletteColour("--palette-red");
+const LIGHT_TEXT = paletteColour("--palette-grey-700");
+const DARK_TEXT = paletteColour("--palette-grey-100");
+const GREY_300 = paletteColour("--palette-grey-300");
+const GREY_400 = paletteColour("--palette-grey-400");
+const GREY_500 = paletteColour("--palette-grey-500");
 
 const meta = {
   title: "Form controls/TextField",

@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { expect, fn } from "storybook/test";
+import { paletteColour } from "../../testing";
 import { Button, type ButtonVariant } from "./Button";
 
 const VARIANTS: ButtonVariant[] = ["primary", "text", "secondary", "ghost"];
@@ -20,7 +21,9 @@ type Story = StoryObj<typeof meta>;
 export const Primary: Story = {
   play: async ({ canvas }) => {
     // --color-primary = #c63031 (docs/design-tokens.md)
-    await expect(canvas.getByRole("button")).toHaveStyle({ backgroundColor: "rgb(198, 48, 49)" });
+    await expect(canvas.getByRole("button")).toHaveStyle({
+      backgroundColor: paletteColour("--palette-red"),
+    });
   },
 };
 
@@ -33,7 +36,9 @@ export const SecondaryDark: Story = {
   globals: { theme: "dark" },
   play: async ({ canvas }) => {
     // Dark secondary fill = #454545
-    await expect(canvas.getByRole("button")).toHaveStyle({ backgroundColor: "rgb(69, 69, 69)" });
+    await expect(canvas.getByRole("button")).toHaveStyle({
+      backgroundColor: paletteColour("--palette-grey-600"),
+    });
   },
 };
 

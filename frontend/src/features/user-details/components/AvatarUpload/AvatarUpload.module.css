@@ -29,8 +29,8 @@
 /* 500 20/32, letter spacing 0.15 (no style in Figma; Roboto Medium as drawn). */
 .label {
   margin-top: 6px;
-  font: 500 20px/32px var(--font-family);
-  letter-spacing: 0.15px;
+  font: var(--text-upload-label);
+  letter-spacing: var(--text-upload-label-ls);
 }
 
 /* Figma "Adding": a 1px line under the icon and label row. A shadow, so the row does not move. */
@@ -58,8 +58,8 @@
 .hint {
   margin: 0 0 0 5px;
   color: var(--color-avatar-hint);
-  font: 400 16px/28px var(--font-family);
-  letter-spacing: 0.15px;
+  font: var(--text-upload-hint);
+  letter-spacing: var(--text-upload-hint-ls);
 }
 
 /* 768: the hint starts 7px left of the icon instead. */

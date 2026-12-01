@@ -1,15 +1,16 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { useState } from "react";
 import { expect, fn, within } from "storybook/test";
+import { paletteColour } from "../../testing";
 import { MultiSelect, type MultiSelectProps } from "./MultiSelect";
 
 // Colours as Chromium reports them (docs/design-tokens.md › Multi-select, Select)
-const RED = "rgb(198, 48, 49)";
-const GREY_100 = "rgb(245, 245, 247)";
-const GREY_400 = "rgb(174, 174, 174)";
-const GREY_500 = "rgb(98, 98, 98)";
-const GREY_600 = "rgb(69, 69, 69)";
-const GREY_700 = "rgb(46, 46, 46)";
+const RED = paletteColour("--palette-red");
+const GREY_100 = paletteColour("--palette-grey-100");
+const GREY_400 = paletteColour("--palette-grey-400");
+const GREY_500 = paletteColour("--palette-grey-500");
+const GREY_600 = paletteColour("--palette-grey-600");
+const GREY_700 = paletteColour("--palette-grey-700");
 
 const SKILLS = [
   { value: "react", label: "React" },
