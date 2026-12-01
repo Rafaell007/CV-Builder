@@ -134,7 +134,7 @@ export const FilledDark: Story = {
   globals: { theme: "dark" },
   play: async ({ canvas, userEvent }) => {
     const select = canvas.getByRole("combobox", { name: "Position" });
-    await expect(canvas.getByText("Position")).toHaveStyle({ color: GREY_100 });
+    await expect(canvas.getByText("Position")).toHaveStyle({ color: GREY_400 });
     await expect(select.parentElement).toHaveStyle({
       borderTopColor: GREY_500,
       backgroundColor: "rgba(0, 0, 0, 0)",
