@@ -23,6 +23,7 @@
   padding: var(--space-4) var(--space-6);
   background: var(--color-modal-bg);
   color: var(--color-text);
+  --color-select-label: var(--color-modal-field-label);
 }
 
 /* Figma Create user (desktop): 860 wide; the tablet frame keeps 620 */
