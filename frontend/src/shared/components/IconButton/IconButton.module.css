@@ -25,7 +25,9 @@
   border-color: var(--color-icon-button-hover-border);
 }
 
-.iconButton:active {
+.iconButton:active,
+/* An open menu (Radix trigger) keeps the pressed look. */
+.iconButton[data-state="open"] {
   background: var(--color-icon-button-active-bg);
   border-color: var(--color-icon-button-active-border);
   color: var(--color-icon-button-active-icon);
