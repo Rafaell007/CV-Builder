@@ -41,7 +41,7 @@
   border: 0;
   outline: 0;
   background: transparent;
-  color: var(--color-text);
+  color: var(--field-value-color);
   font: var(--text-input);
   letter-spacing: var(--text-input-ls);
   text-align: left;

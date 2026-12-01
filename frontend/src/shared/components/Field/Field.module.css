@@ -35,6 +35,19 @@
   padding: 11px;
 }
 
+/* The value colour: dimmer at rest, as the border is; full colour on hover, focus, an open list and an invalid field */
+.control {
+  --field-value-color: var(--color-input-value-resting);
+}
+
+.control:where(
+  :hover,
+  :focus-within,
+  :has([role="combobox"][aria-expanded="true"], [aria-invalid="true"])
+) {
+  --field-value-color: var(--color-text);
+}
+
 .strongFocus {
   --field-focus-border: var(--color-input-border-focus-strong);
 }
@@ -185,7 +198,7 @@
   border: 0;
   outline: 0;
   background: transparent;
-  color: var(--color-text);
+  color: var(--field-value-color);
   font: var(--text-input);
   letter-spacing: var(--text-input-ls);
 }

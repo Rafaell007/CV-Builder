@@ -5,7 +5,8 @@ import { Textarea } from "./Textarea";
 
 // Colours as Chromium reports them (docs/design-tokens.md)
 const RED = paletteColour("--palette-red");
-const DARK_TEXT = paletteColour("--palette-grey-100");
+// A closed field with a value is dimmer than a hovered or open one (Dark-select.png)
+const DARK_RESTING_VALUE = paletteColour("--palette-grey-400");
 
 const SAMPLE =
   "Built the CV export service: PDF generation from the same data as the preview, with Cyrillic fonts.";
@@ -55,7 +56,7 @@ export const FilledDark: Story = {
   globals: { theme: "dark" },
   play: async ({ canvas }) => {
     await expect(canvas.getByRole("textbox", { name: "Description" })).toHaveStyle({
-      color: DARK_TEXT,
+      color: DARK_RESTING_VALUE,
     });
   },
 };
