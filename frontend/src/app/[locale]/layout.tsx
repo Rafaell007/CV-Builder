@@ -20,7 +20,19 @@ export function generateStaticParams() {
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("common");
-  return { title: t("appName"), description: t("appDescription") };
+  return {
+    title: t("appName"),
+    description: t("appDescription"),
+    // Same colours as the logo in the sidebar. These two follow the OS; applyTheme overrides them for a theme chosen in the app.
+    icons: [
+      {
+        url: "/icons/icon-light.svg",
+        type: "image/svg+xml",
+        media: "(prefers-color-scheme: light)",
+      },
+      { url: "/icons/icon-dark.svg", type: "image/svg+xml", media: "(prefers-color-scheme: dark)" },
+    ],
+  };
 }
 
 // The root layout: every route lives under /[locale] (PLAN D27).
