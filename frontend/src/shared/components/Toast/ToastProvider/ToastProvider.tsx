@@ -18,7 +18,7 @@ export interface ToastProviderProps {
   children: ReactNode;
 }
 
-/** Holds the toast list and shows it top-left; components show toasts with `useToast()`. */
+/** Holds the toast list and shows it top-right; components show toasts with `useToast()`. */
 export function ToastProvider({ closeLabel, label, viewportLabel, children }: ToastProviderProps) {
   const [toasts, setToasts] = useState<ToastEntry[]>([]);
   const nextId = useRef(0);
@@ -53,7 +53,7 @@ export function ToastProvider({ closeLabel, label, viewportLabel, children }: To
           It is a sibling of the children, not their parent: the viewport updates the Radix provider
           after hydration, and a provider around the children makes React render the whole page twice
           while the server HTML is still streaming in (two copies of the page in the DOM for ~300 ms). */}
-      <Toast.Provider label={label} swipeDirection="left">
+      <Toast.Provider label={label}>
         {toasts.map(({ id, ...toast }) => (
           <ToastItem
             key={id}

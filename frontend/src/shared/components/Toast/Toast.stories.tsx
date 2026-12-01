@@ -58,12 +58,12 @@ async function expectColours(variant: ToastVariant, background: string, color: s
   await expect(toast).toHaveStyle({ backgroundColor: background, color });
 }
 
-// Top-left on every page, 24px from the edges
-export const TopLeft: Story = {
+// Top-right on every page, 24px from the edges
+export const TopRight: Story = {
   play: async () => {
     await show("success");
     const area = toastList().getBoundingClientRect();
-    await expect(Math.round(area.left)).toBe(24);
+    await expect(Math.round(document.documentElement.clientWidth - area.right)).toBe(24);
     await expect(Math.round(area.top)).toBe(24);
   },
 };
