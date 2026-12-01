@@ -20,26 +20,29 @@ describe("errorLink", () => {
   it("logs each GraphQL error with its code", async () => {
     const log = vi.spyOn(console, "error").mockImplementation(() => {});
     const backend = new ApolloLink(() =>
-      of({ errors: [{ message: "Not signed in", extensions: { code: "UNAUTHENTICATED" } }] }),
+      of({ errors: [{ message: "Boom", extensions: { code: "INTERNAL_SERVER_ERROR" } }] }),
     );
 
     await queryHealth(backend);
 
-    expect(log).toHaveBeenCalledWith("[GraphQL] Health: Not signed in", "UNAUTHENTICATED");
+    expect(log).toHaveBeenCalledWith("[GraphQL] Health: Boom", "INTERNAL_SERVER_ERROR");
   });
 
-  it.each(["NOT_FOUND", "FORBIDDEN"])("logs %s as a warning, not as an error", async (code) => {
-    const error = vi.spyOn(console, "error").mockImplementation(() => {});
-    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
-    const backend = new ApolloLink(() =>
-      of({ errors: [{ message: "CV not found", extensions: { code } }] }),
-    );
+  it.each(["NOT_FOUND", "FORBIDDEN", "UNAUTHENTICATED"])(
+    "logs %s as a warning, not as an error",
+    async (code) => {
+      const error = vi.spyOn(console, "error").mockImplementation(() => {});
+      const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+      const backend = new ApolloLink(() =>
+        of({ errors: [{ message: "CV not found", extensions: { code } }] }),
+      );
 
-    await queryHealth(backend);
+      await queryHealth(backend);
 
-    expect(warn).toHaveBeenCalledWith("[GraphQL] Health: CV not found", code);
-    expect(error).not.toHaveBeenCalled();
-  });
+      expect(warn).toHaveBeenCalledWith("[GraphQL] Health: CV not found", code);
+      expect(error).not.toHaveBeenCalled();
+    },
+  );
 
   it("logs network errors", async () => {
     const log = vi.spyOn(console, "error").mockImplementation(() => {});

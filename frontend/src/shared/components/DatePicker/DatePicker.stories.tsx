@@ -145,8 +145,19 @@ export const WithMinDate: Story = {
 };
 
 // Two linked fields, as the project forms use them: the end date's minDate is the start date.
+const NOW = new Date();
+const RANGE_YEAR = NOW.getFullYear();
+const RANGE_MONTH = NOW.getMonth();
+const RANGE_MONTH_NAME = NOW.toLocaleString("en", { month: "long" });
+
+function dayRegExp(day: number, unavailable = false) {
+  return new RegExp(
+    `${unavailable ? "Not available .*" : ""}\\b${day} ${RANGE_MONTH_NAME} ${RANGE_YEAR}`,
+  );
+}
+
 function DateRangeDemo() {
-  const [start, setStart] = useState<Date | null>(new Date(2026, 10, 10));
+  const [start, setStart] = useState<Date | null>(new Date(RANGE_YEAR, RANGE_MONTH, 10));
   const [end, setEnd] = useState<Date | null>(null);
   return (
     <div style={{ display: "grid", gap: "var(--space-8)" }}>
@@ -170,21 +181,21 @@ function DateRangeDemo() {
   );
 }
 
-// Start 10 November 2026: the end date's calendar crosses out the days before it.
+// Start on the 10th of the current month: the end date's calendar crosses out the days before it.
 export const StartAndEndDate: Story = {
   render: () => <DateRangeDemo />,
   play: async ({ canvas, userEvent }) => {
     await userEvent.click(canvas.getByRole("textbox", { name: "End date" }));
-    await expect(
-      screen.getByRole("gridcell", { name: /Not available .*\b9 November 2026/ }),
-    ).toHaveStyle({ textDecorationLine: "line-through" });
-    await userEvent.click(screen.getByRole("gridcell", { name: /\b20 November 2026/ }));
+    await expect(screen.getByRole("gridcell", { name: dayRegExp(9, true) })).toHaveStyle({
+      textDecorationLine: "line-through",
+    });
+    await userEvent.click(screen.getByRole("gridcell", { name: dayRegExp(20) }));
 
     // With an end date, the start date's calendar crosses out the days after it.
     await userEvent.click(canvas.getByRole("textbox", { name: "Start date" }));
-    await expect(
-      screen.getByRole("gridcell", { name: /Not available .*\b21 November 2026/ }),
-    ).toHaveStyle({ textDecorationLine: "line-through" });
+    await expect(screen.getByRole("gridcell", { name: dayRegExp(21, true) })).toHaveStyle({
+      textDecorationLine: "line-through",
+    });
   },
 };
 

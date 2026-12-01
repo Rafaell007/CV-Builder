@@ -1,5 +1,5 @@
 import { createRef, useState } from "react";
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { renderWithProviders, screen, waitFor, within } from "@/shared/testing";
 import { DatePicker, type DatePickerProps } from "./DatePicker";
 import { DATE_PICKER_EXAMPLE_LABELS as LABELS } from "./datePicker.fixtures";
@@ -434,6 +434,16 @@ describe("DatePicker", () => {
   });
 
   describe("as a start and end date pair", () => {
+    // An empty end date opens on the current month: pin it to the start date month.
+    beforeEach(() => {
+      vi.useFakeTimers({ toFake: ["Date"] });
+      vi.setSystemTime(new Date(2026, 10, 15, 12));
+    });
+
+    afterEach(() => {
+      vi.useRealTimers();
+    });
+
     it("does not let the end date be before the start date", async () => {
       const { user } = renderWithProviders(<TestDateRange />);
 
