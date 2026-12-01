@@ -135,6 +135,9 @@ export function DatePicker({
             onInputClick={onInputClick}
             // Closed by the year pick (useDatePicker), not by a day pick
             shouldCloseOnSelect={false}
+            // Every pick saves the date and leads to the next step: a pick of the saved date must not be dropped,
+            // or Enter on the saved day or month does nothing and the keyboard user is stuck in that step
+            allowSameDay
             showMonthYearPicker={view === "month"}
             showYearPicker={view === "year"}
             yearItemNumber={YEARS_PER_PAGE}
