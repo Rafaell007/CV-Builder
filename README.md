@@ -172,19 +172,37 @@ Integration tests need the database running (`docker compose up -d`). They use a
 
 ```
 frontend/                 Next.js app
-  src/app/                routes only, thin
-  src/features/<name>/    one folder per feature, same shape at every level
-  src/shared/             code used by unrelated features (UI kit, styles, utils)
+  src/app/[locale]/       routes only, thin; every route lives under its language: /en/users, /pl/users
+    (auth)/               sign-in, sign-up, verify-email, forgot-password, reset-password
+    (app)/                users, cvs, skills, languages, settings, admin/*
+  src/proxy.ts            language prefix, route protection, session refresh before render
+  src/i18n/               next-intl wiring; every feature keeps its texts in messages/en.json and pl.json
+  src/features/<name>/    one folder per feature (page, hook, utils, GraphQL operations, messages, tests, stories)
+  src/shared/             code used by unrelated features
+    components/           UI kit on Radix: fields, buttons, DataTable, Pagination, modals, toasts, tabs, menus
+    apollo/ forms/ hooks/ utils/ styles/   Apollo setup, shared form code, tokens and themes
+    graphql/generated/    typed documents from codegen (git-ignored)
   src/env.ts              the only place that reads frontend environment variables
+  .storybook/             Storybook configuration
 backend/                  NestJS app
-  src/                    main.ts, app.module.ts; config/ (env validation), modules/, prisma/
-docs/                     per-page requirements and designs
+  schema.gql              the GraphQL contract, generated and committed
+  prisma/                 schema.prisma, migrations/, seed.ts and seed/
+  src/main.ts             starts the app; app.module.ts wires the modules
+  src/config/             environment validation
+  src/common/             guards, decorators, error filter, pagination, throttling, validation, Clock
+  src/modules/<name>/     auth, cvs, departments, health, languages, mail, positions, projects, skills, users
+  test/                   integration tests, one folder per module; support/ prepares the test database
+e2e/                      Playwright workspace package: one folder of specs per area
+scripts/                  start-all.mjs and test-all.mjs, behind pnpm start-all and pnpm test-all
+.github/workflows/        ci.yml (checks on pull requests) and plan-read-only.yml
+docs/                     per-page requirements (pages/) and designs (images/)
+docker-compose.yml        PostgreSQL 17 and Mailpit
 tsconfig.base.json        shared compiler options
-eslint.config.ts          one ESLint config for both apps
+eslint.config.ts          one ESLint config for the whole repository
 prettier.config.ts        one Prettier config
 ```
 
-The backend also has `common/` (shared providers such as `Clock`) and `test/` (integration tests). Details: [PLAN.md §4](PLAN.md) and [frontend/src/features/README.md](frontend/src/features/README.md).
+A backend module has a resolver (maps input and calls the service), a service (business rules, ownership checks, Prisma), `dto/` input classes with class-validator rules, `models/` GraphQL object types, and unit tests next to the code. A module with several topics keeps one sub-folder per topic, for example `cvs/cv-projects`. Every feature and module folder except `backend/src/modules/health` has a README with its purpose and known gotchas. Details: [PLAN.md §4](PLAN.md) and [frontend/src/features/README.md](frontend/src/features/README.md).
 
 ## Team and task distribution
 
