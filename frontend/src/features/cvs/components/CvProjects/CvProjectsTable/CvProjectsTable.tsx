@@ -13,7 +13,7 @@ import { CV_PROJECT_SORT_FIELDS } from "../cvProjects.constants";
 import type { CvProjectItem } from "../cvProjects.types";
 import { toResponsibilityTags } from "../utils";
 import styles from "./CvProjectsTable.module.css";
-import { ResponsibilityTags } from "./ResponsibilityTags";
+import { ResponsibilityTags } from "../ResponsibilityTags";
 
 export interface CvProjectsTableProps {
   projects: readonly CvProjectItem[];
