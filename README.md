@@ -146,7 +146,7 @@ Run from the repository root; each runs in every workspace that defines it.
 | Backend integration | Jest + Supertest, GraphQL over HTTP against a test database | `pnpm --filter @cv-builder/backend test:int` | 738 tests in 28 files |
 | Frontend unit and component | Vitest + React Testing Library + user-event | `pnpm --filter @cv-builder/frontend test` | 2671 tests in 355 files, with the stories below |
 | Frontend stories | Storybook 10 + Vitest browser mode (Chromium), with accessibility checks | `pnpm --filter @cv-builder/frontend test` | included in the line above |
-| E2E | Playwright, seeded test database | `pnpm test:e2e` | 298 tests: 297 passed, 1 failed (see [E2E tests](#e2e-tests)) |
+| E2E | Playwright, seeded test database | `pnpm test:e2e` | 298 tests, all passed in CI (see [E2E tests](#e2e-tests)) |
 
 Run everything in one command with `pnpm test-all` (needs Docker).
 
@@ -311,7 +311,7 @@ Playwright drives a real browser through the whole app against a freshly seeded 
 
 Total: 298 tests. Count them with `pnpm --filter @cv-builder/e2e exec playwright test --list | tail -1`. Some `test()` calls run more than once: the theme tests run once per theme, the session-end tests once per tab and delay, and the catalog list tests once per catalog.
 
-Result on 2026-12-03 (`pnpm test:e2e`, 1.1 minutes): 297 passed and 1 failed. The failing test is `projects/projects.a11y.spec.ts`, "only one row menu is open at a time": the test opens the menu of one row, clicks the menu button of another row, and expects no open menu, but one is open. PLAN.md S8.1 already lists this file as a known failure. Each case is listed in [e2e/README.md](e2e/README.md#test-cases-per-area), with how to read the report and the open notes.
+Result on 2026-12-03 (`pnpm test:e2e`, 1.1 minutes): 297 passed and 1 failed. The failing test was `projects/projects.a11y.spec.ts`, "only one row menu is open at a time": the test clicked outside the open row menu before Radix had added its click-outside listener (about 25 ms after the menu shows), so the menu stayed open. The test now repeats the click until the menu closes (PR #167), and the E2E job in CI passed after that change. Each case is listed in [e2e/README.md](e2e/README.md#test-cases-per-area), with how to read the report and the open notes.
 
 ## Workflow
 
