@@ -68,10 +68,11 @@ cp frontend/.env.example frontend/.env.local        # then adjust the values
 cp backend/.env.example backend/.env
 pnpm --filter @cv-builder/backend db:generate       # Prisma client; needs backend/.env
 pnpm --filter @cv-builder/backend db:migrate
+pnpm --filter @cv-builder/backend db:seed          # demo users and data, see Seed data below
 pnpm dev
 ```
 
-The backend needs the database running and `backend/.env` in place, or it will not start. Run `db:generate` once after cloning and again after every change to `backend/prisma/schema.prisma`; typecheck, build and tests need the generated client.
+The backend needs the database running and `backend/.env` in place, or it will not start. Without `db:seed` the database has no users, so you cannot sign in; sign up creates a new unverified user instead. Run `db:generate` once after cloning and again after every change to `backend/prisma/schema.prisma`; typecheck, build and tests need the generated client.
 
 - Frontend: http://localhost:3000
 - Backend: http://localhost:4000 (GraphQL endpoint: http://localhost:4000/graphql)
