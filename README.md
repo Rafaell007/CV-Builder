@@ -37,21 +37,25 @@ The access rules per route are in [PLAN.md §6](PLAN.md). The page requirements 
 
 ## Technologies and dependencies
 
-| Area | Choice | Status |
+| Area | Choice | Version |
 |---|---|---|
-| Monorepo | pnpm workspaces, Node 24 | installed |
-| Frontend | Next.js 16 (App Router), React 19, TypeScript strict | installed |
-| Backend | NestJS 11, TypeScript strict | installed |
-| UI | Radix UI + CSS Modules | planned |
-| API | GraphQL, code-first (Apollo Server 5), Apollo Client 4 | planned |
-| Database | PostgreSQL 17 + Prisma 7 | schema, migrations and seed in place |
-| Auth | JWT access and refresh tokens in httpOnly cookies | planned |
-| Tests | Vitest + React Testing Library, Jest + Supertest, Playwright (E2E) | set up |
-| UI development | Storybook 10 (light/dark/system switcher, stories run as tests with accessibility checks) | set up |
-| Quality | ESLint, Prettier, Husky, lint-staged, commitlint | installed |
-| Hosting | Vercel, Render, Neon (optional) | planned |
+| Monorepo | pnpm workspaces (`frontend`, `backend`, `e2e`) | pnpm 12, Node 24 |
+| Frontend | Next.js App Router, React, TypeScript strict | Next.js 16, React 19 |
+| UI | Radix UI primitives, CSS Modules, design tokens from Figma, light and dark themes | `radix-ui` 1 |
+| Forms | React Hook Form + Zod, server field errors mapped onto the fields | Zod 4 |
+| Language | next-intl, English and Polish, the language is in the URL | next-intl 4 |
+| API client | Apollo Client with the Next.js integration, typed documents from GraphQL Code Generator | Apollo Client 4 |
+| Backend | NestJS, TypeScript strict | NestJS 11 |
+| API | GraphQL, code-first, Apollo Server; the generated `backend/schema.gql` is the contract | Apollo Server 5 |
+| Database | PostgreSQL in Docker, Prisma with the `pg` driver adapter | PostgreSQL 17, Prisma 7 |
+| Auth | argon2 password hashes, JWT access token and rotating refresh token in httpOnly cookies, `@nestjs/throttler` | |
+| Mail | Nodemailer, Mailpit as the local inbox | |
+| PDF | pdfmake, built on the backend from the same data as the preview | pdfmake 0.3 |
+| Tests | Vitest + React Testing Library, Jest + Supertest, Playwright, Storybook stories run as tests | Vitest 5, Jest 30, Playwright 1.64, Storybook 10 |
+| Quality | ESLint, Prettier, Husky, lint-staged, commitlint, GitHub Actions | |
+| Hosting | Local with Docker for the demo. Vercel, Render and Neon are planned and optional (S8.4) | |
 
-Full list with reasons: [PLAN.md §3](PLAN.md).
+Reasons for each choice: [PLAN.md §2](PLAN.md). The exact versions are in the `package.json` of each workspace.
 
 ## Getting started
 
