@@ -107,7 +107,7 @@ The schema has 19 models (field lists and delete rules: [PLAN.md §7](PLAN.md)).
 
 ### Seed data and test users
 
-`db:seed` (code in `backend/prisma/seed/`) creates 4 users, 6 departments, 8 positions, 7 skill categories with 41 skills, 12 languages, 8 project roles, 6 projects and 5 sample CVs with skills and projects. All users are verified. Use these accounts for local development and E2E tests; they are for local databases only.
+`db:seed` (code in `backend/prisma/seed/`) creates 4 users, 6 departments, 8 positions, 7 skill categories with 41 skills, 12 languages, 8 project roles, 9 projects and 5 sample CVs with skills and projects. All users are verified. Use these accounts for local development and E2E tests; they are for local databases only.
 
 | Email | Password | Role | Name |
 |---|---|---|---|
@@ -116,7 +116,7 @@ The schema has 19 models (field lists and delete rules: [PLAN.md §7](PLAN.md)).
 | `user2@example.com` | `Password123!` | User | Anna Nowak (backend) |
 | `user3@example.com` | `Password123!` | User | Piotr Wiśniewski (QA) |
 
-The accounts and their password are defined in `backend/prisma/seed/credentials.ts`. Signing in works once auth exists (S3.1).
+The accounts and their password are defined in `backend/prisma/seed/credentials.ts`.
 
 ### Scripts
 
@@ -125,13 +125,16 @@ Run from the repository root; each runs in every workspace that defines it.
 | Command | What it does |
 |---|---|
 | `pnpm dev` | Start frontend and backend in watch mode |
+| `pnpm start-all` | Start Docker, then the backend, the frontend and Storybook together, with the output of each prefixed by its name. Ctrl+C stops the three apps; Docker keeps running |
 | `pnpm build` | Production build of both apps |
 | `pnpm lint` | ESLint |
 | `pnpm typecheck` | TypeScript, no emit (the frontend also generates Next.js route types) |
 | `pnpm test` | Unit tests and the frontend's Storybook tests (backend integration tests: `pnpm --filter @cv-builder/backend test:int`) |
+| `pnpm test-all` | Start Docker, then run the unit tests (with stories), the backend integration tests and the E2E tests one after the other. It stops at the first failure and ends with a table of the time per step |
 | `pnpm test:e2e` | Playwright E2E tests against a freshly seeded database (see [E2E tests](#e2e-tests)) |
 | `pnpm storybook` | Storybook at http://localhost:6006 (see [frontend/.storybook/README.md](frontend/.storybook/README.md)) |
 | `pnpm format` · `pnpm format:check` | Format with Prettier, or only check |
+| `pnpm --filter @cv-builder/backend schema:generate` | Regenerate `backend/schema.gql` from the code. Needs the database and `DATABASE_URL`. Run it after every change to a GraphQL type, then commit the file: CI fails when the committed file differs |
 | `pnpm --filter @cv-builder/frontend codegen` | Generate typed GraphQL documents from `backend/schema.gql` into `frontend/src/shared/graphql/generated/` (git-ignored; `dev`, `build`, `typecheck` and `test` run it first) |
 
 ## Tests and coverage
