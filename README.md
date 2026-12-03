@@ -2,7 +2,7 @@
 
 Employees maintain their profile, skills and languages and build CVs from projects; admins manage users and the global skill and language catalogs. A Next.js frontend talks to a NestJS backend over GraphQL; data lives in PostgreSQL.
 
-> **Status:** work in progress, Phase 0 (monorepo and infrastructure). Progress, stack, decisions and coding rules: [PLAN.md](PLAN.md). Per-page requirements: [docs/](docs/README.md). This README is a skeleton; each section is filled in as its feature lands.
+> **Status on 2026-12-03:** all 27 pages and the API behind them are merged into `development`. Open: the optional deploy (S8.4) and the demo preparation (S8.5). Progress, stack, decisions and coding rules: [PLAN.md](PLAN.md). Per-page requirements: [docs/](docs/README.md).
 
 ## Contents
 
@@ -20,19 +20,20 @@ Employees maintain their profile, skills and languages and build CVs from projec
 
 ## Implemented functionality
 
-Nothing user-facing yet. The repository is a pnpm monorepo with a placeholder home page in the frontend and an empty NestJS app in the backend.
+Employees keep their profile, skills and languages, and build CVs from the projects of a global catalog. Admins manage the users and the catalogs. All 27 pages of the requirements ([docs/](docs/README.md)) exist, in English and Polish, in a light and a dark theme.
 
-Planned scope (27 pages, see [docs/](docs/README.md)):
+Roles: a **User** works with their own data and sees other employees read-only. An **Admin** can also edit any employee, any CV, and the catalogs. The backend enforces this on every operation, so hiding a button is never the only protection.
 
-| Area | Pages |
-|---|---|
-| Authentication | Sign in, sign up, forgot and reset password, email verification |
-| Users | Users list, profile, skills, languages, CVs, settings |
-| Catalogs | Skills and languages (with admin variants), departments, positions, projects |
-| CVs | CVs list, details, skills, projects, preview and PDF export |
-| System pages | No internet, not found, device error (< 768 px) |
+| Area | What works | Pages |
+|---|---|---|
+| Authentication | Sign in, sign up with a mailed six-digit code, email verification, forgot and reset password (mailed link, single use), refresh of the session without a new sign-in, rate limit on the public operations | `/sign-in`, `/sign-up`, `/verify-email`, `/forgot-password`, `/reset-password` |
+| Employees | List with search, sort and pages; profile with an avatar upload (PNG, JPG, JPEG or GIF, 5 MB at most); own and other employees' skills (grouped by category, with a mastery level) and languages (with a proficiency level); an admin creates, updates and deletes employees | `/users`, `/users/[userId]/profile`, `/skills`, `/languages`, `/users/[userId]/skills`, `/users/[userId]/languages` |
+| Catalogs (admin) | Skills with categories, languages, departments, positions, projects with technologies and dates. An item that is in use cannot be deleted | `/admin/skills`, `/admin/languages`, `/admin/departments`, `/admin/positions`, `/admin/projects` |
+| CVs | List with search, sort and pages; create, update and delete; details form; skills with a mastery level per CV; projects with dates and roles; preview with computed experience; PDF export in the language of the page; an admin sees the CVs of an employee in a tab | `/cvs`, `/cvs/[cvId]/details`, `/skills`, `/projects`, `/preview`, `/users/[userId]/cvs` |
+| Settings | Theme (light, dark, device settings), language (English, Polish), change of password that ends the other sessions | `/settings` |
+| System pages | Not found, no internet (RETRY), device error below 768 px | shown over any page |
 
-A feature is added to this table as "done" when its PLAN.md step is merged.
+The access rules per route are in [PLAN.md §6](PLAN.md). The page requirements are in [docs/pages/](docs/pages/). Behaviour the requirements leave open is decided in the [decision log](PLAN.md) (D1 to D40).
 
 ## Technologies and dependencies
 
