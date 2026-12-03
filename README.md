@@ -139,22 +139,26 @@ Run from the repository root; each runs in every workspace that defines it.
 
 ## Tests and coverage
 
-| Kind | Tools | Run | Status |
+| Kind | Tools | Run | Result on 2026-12-03 |
 |---|---|---|---|
-| Backend unit | Jest + `@nestjs/testing` | `pnpm --filter @cv-builder/backend test` | set up |
-| Backend integration | Jest + Supertest, test database | `pnpm --filter @cv-builder/backend test:int` | set up (health query) |
-| Frontend unit and component | Vitest + React Testing Library + user-event | `pnpm --filter @cv-builder/frontend test` | set up |
-| Frontend stories | Storybook 10 + Vitest browser mode (Chromium) | `pnpm --filter @cv-builder/frontend test` | set up (theme sample) |
-| E2E | Playwright, seeded test database | `pnpm test:e2e` | set up (smoke test) |
+| Backend unit | Jest + `@nestjs/testing`, mocked `PrismaService` | `pnpm --filter @cv-builder/backend test` | 1006 tests in 91 files |
+| Backend integration | Jest + Supertest, GraphQL over HTTP against a test database | `pnpm --filter @cv-builder/backend test:int` | 738 tests in 28 files |
+| Frontend unit and component | Vitest + React Testing Library + user-event | `pnpm --filter @cv-builder/frontend test` | 2671 tests in 355 files, with the stories below |
+| Frontend stories | Storybook 10 + Vitest browser mode (Chromium), with accessibility checks | `pnpm --filter @cv-builder/frontend test` | included in the line above |
+| E2E | Playwright, seeded test database | `pnpm test:e2e` | 265 test cases, listed in [E2E tests](#e2e-tests). Count: `grep -rhE '^\s*test\(' e2e --include='*.spec.ts' --exclude-dir=node_modules \| wc -l` |
+
+Run everything in one command with `pnpm test-all` (needs Docker).
 
 Coverage target: over 80 %. `test:cov` prints the report and fails below 80 % in each app: `pnpm --filter @cv-builder/backend test:cov` (threshold in the Jest config in `backend/package.json`) and `pnpm --filter @cv-builder/frontend test:cov` (threshold in `frontend/vitest.config.mts`; HTML report in `frontend/coverage/`). CI runs the backend `test:cov` and the same frontend tests split over 4 shards (`frontend-test-shards`: `test:shard` writes a Vitest blob report, no threshold). The `frontend-tests` job merges the reports (`test:merge`) and checks the 80 % threshold on the whole frontend, so a pull request that drops an app below 80 % fails the build.
 
-Coverage on 2026-11-30 (unit tests; for the backend the integration tests are not counted):
+Coverage on 2026-12-03 (unit tests; for the backend the integration tests are not counted):
 
 | App | Statements | Branches | Functions | Lines |
 |---|---|---|---|---|
 | Backend | 99.5 % | 97.3 % | 97.4 % | 99.6 % |
-| Frontend | 97.9 % | 93.3 % | 95.9 % | 99.6 % |
+| Frontend | 97.9 % | 93.1 % | 96.0 % | 99.5 % |
+
+Test and story files, generated code and `main.ts` are not counted. The frontend also leaves out `src/app/` (route files), `index.ts` re-exports and `src/shared/testing/`; the backend also leaves out `generate-schema.ts`.
 
 The backend `@Field(() => Type)` arrows in DTOs, models and resolvers only run when the GraphQL schema is built. `backend/src/app.schema.spec.ts` builds it in memory, so these functions count as covered.
 
