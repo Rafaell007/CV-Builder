@@ -130,12 +130,16 @@ test.describe("projects page, keyboard and focus", () => {
     await expect(page.getByRole("menu")).toHaveCount(1);
 
     // While a menu is open the rest of the page is inert (Radix), so the next row button is found by its label
-    // attribute, not by its role. A click on it first closes the open menu.
+    // attribute, not by its role. A click on it first closes the open menu. Radix adds its click-outside listener
+    // a few milliseconds after the menu shows, and a click before that is lost, so the click is repeated until the
+    // menu closes.
     const next = await rowMenuTrigger(page, "Travel Booking App").boundingBox();
     expect(next).not.toBeNull();
     if (!next) return;
-    await page.mouse.click(next.x + next.width / 2, next.y + next.height / 2);
-    await expect(page.getByRole("menu")).toHaveCount(0);
+    await expect(async () => {
+      await page.mouse.click(next.x + next.width / 2, next.y + next.height / 2);
+      await expect(page.getByRole("menu")).toHaveCount(0, { timeout: 500 });
+    }).toPass();
 
     await actionsButton(page, "Travel Booking App").click();
     await expect(page.getByRole("menu")).toHaveCount(1);
