@@ -225,13 +225,19 @@ Every pull request goes into `development` and needs a review from the other dev
 
 ## Architectural decisions
 
-The full log is in [PLAN.md §2.3](PLAN.md). The ones that shape the code most:
+The full log of 40 decisions is in [PLAN.md §2.3](PLAN.md). These shape the code most:
 
-- **Contract first (D3, D4):** GraphQL is code-first; the generated `backend/schema.gql` is committed and the frontend generates its types from it.
-- **Rendering (D6):** protected pages are server-rendered per request; auth, not-found and device-error pages are static.
-- **Same-origin API (D8):** the browser calls the backend through a Next.js rewrite, so auth cookies stay first-party.
-- **Authorization on the backend (D10):** global guards and ownership checks in services; the UI never is the only protection.
+- **Contract first (D3, D4):** GraphQL is code-first. The generated `backend/schema.gql` is committed, the frontend generates its types from it, and CI fails when the file is out of date.
+- **Rendering (D6):** protected pages are server-rendered per request with the cookies of the user. Auth, not-found and device-error pages are static.
+- **Same-origin API (D8):** the browser calls the backend through a Next.js rewrite, so the auth cookies stay first-party and no CORS setup is needed.
+- **Sessions (D9, D21):** a 15-minute access JWT and a 7-day refresh token, both in httpOnly cookies. The refresh token is stored hashed and rotates. A used token works once more for 30 seconds, so parallel requests do not sign the user out. A reuse after that revokes the whole token family.
+- **Authorization on the backend (D10):** a global `JwtAuthGuard`, `@Roles()`, `@Verified()` and ownership checks in the services. The UI is never the only protection.
+- **Errors (D7):** one exception filter gives every GraphQL error an `extensions.code`. Validation errors carry the errors of each field, and the forms show them under the field.
+- **Delete rules (D13, D18):** deleting a user deletes everything the user owns. A catalog item that is in use cannot be deleted.
+- **Avatars (D11):** an upload to `POST /api/users/:id/avatar`, at most 5 MB, checked by the file content and stored in PostgreSQL. No extra storage service.
 - **PDF on the backend (D12):** a CV is exported from the same persisted data as its preview.
+- **Language in the URL (D27, D32):** every route is under `/en` or `/pl`, and both languages are fully translated.
+- **Tests with each step (D14, D15):** unit, integration and E2E tests ship with the feature, and the other developer reviews every pull request.
 
 ## Environment variables
 
@@ -254,7 +260,34 @@ Examples live in each app's `.env.example`; the table is mirrored in [PLAN.md §
 
 ## API documentation
 
-The GraphQL contract is [backend/schema.gql](backend/schema.gql), generated from the code-first types (for now only the `health` query). Planned: a short guide to authentication, errors and pagination. _Not available yet._
+The contract is [backend/schema.gql](backend/schema.gql), generated from the code-first types and committed. The endpoint is `http://localhost:4000/graphql` locally, and `/graphql` on the frontend origin through the rewrite. The pages in [docs/pages/](docs/pages/) say what each screen needs from the API.
+
+### Authentication
+
+`signIn` and `signUp` set two httpOnly cookies, `access_token` (15 minutes) and `refresh_token` (7 days). Send the cookies back with each request. `refresh` swaps the refresh token for a new pair, and `signOut` clears both cookies. An operation without a valid session fails with `UNAUTHENTICATED`, except the public ones in the table below.
+
+### Pagination, sorting and errors
+
+- A list query takes `page: { number, size }` (default `1` and `10`), `search` and `sort: { field, direction }`, and returns `{ items, total }`.
+- An error has `extensions.code`: `UNAUTHENTICATED`, `FORBIDDEN`, `BAD_USER_INPUT`, `NOT_FOUND`, `CONFLICT`, `TOO_MANY_REQUESTS` or `INTERNAL_SERVER_ERROR`. `BAD_USER_INPUT` adds `fieldErrors`. Some errors add a `reason`, for example `EMAIL_TAKEN`.
+
+### Main operations
+
+| Module | Queries | Mutations | Access |
+|---|---|---|---|
+| Auth | `me`, `health` | `signIn`, `signUp`, `signOut`, `refresh`, `forgotPassword`, `resetPassword` | public |
+| Auth | | `verifyEmail`, `resendVerificationCode`, `changePassword` | signed in |
+| Users | `users`, `user` | `createUser`, `updateUser`, `deleteUser` | read: signed in. Write: Admin |
+| Users | | `updateProfile` | the owner or an Admin |
+| User skills and languages | `userSkills`, `userLanguages` | `addUserSkill`, `updateUserSkill`, `removeUserSkills`, `addUserLanguage`, `updateUserLanguage`, `removeUserLanguages` | read: signed in. Write: the owner or an Admin, verified email |
+| Catalogs | `skillCatalog`, `skills`, `skillCategories`, `languages`, `departments`, `positions`, `projects` | `create`, `update` and `delete` for `Skill`, `Language`, `Department`, `Position` and `Project` | Admin |
+| Option lists | `skillOptions`, `languageOptions`, `departmentOptions`, `positionOptions`, `projectRoles` | | signed in |
+| CVs | `cvs`, `cv`, `cvPreview`, `exportCvPdf` | `createCv`, `updateCv`, `deleteCv` | the owner or an Admin, verified email for writes |
+| CV skills and projects | `cvSkills`, `availableCvSkills`, `cvProjects`, `availableCvProjects` | `addCvSkill`, `updateCvSkill`, `removeCvSkills`, `addCvProject`, `updateCvProject`, `removeCvProjects` | the owner of the CV or an Admin, verified email for writes |
+
+The avatar uses REST, not GraphQL: `GET`, `POST` and `DELETE` on `/api/users/:id/avatar`.
+
+Every operation with its arguments and types: [backend/schema.gql](backend/schema.gql). Per-module notes: the `README.md` in each folder of `backend/src/modules/`.
 
 ## E2E tests
 
