@@ -146,7 +146,7 @@ Run from the repository root; each runs in every workspace that defines it.
 | Backend integration | Jest + Supertest, GraphQL over HTTP against a test database | `pnpm --filter @cv-builder/backend test:int` | 738 tests in 28 files |
 | Frontend unit and component | Vitest + React Testing Library + user-event | `pnpm --filter @cv-builder/frontend test` | 2671 tests in 355 files, with the stories below |
 | Frontend stories | Storybook 10 + Vitest browser mode (Chromium), with accessibility checks | `pnpm --filter @cv-builder/frontend test` | included in the line above |
-| E2E | Playwright, seeded test database | `pnpm test:e2e` | 265 test cases, listed in [E2E tests](#e2e-tests). Count: `grep -rhE '^\s*test\(' e2e --include='*.spec.ts' --exclude-dir=node_modules \| wc -l` |
+| E2E | Playwright, seeded test database | `pnpm test:e2e` | 298 tests: 297 passed, 1 failed (see [E2E tests](#e2e-tests)) |
 
 Run everything in one command with `pnpm test-all` (needs Docker).
 
@@ -304,12 +304,14 @@ Playwright drives a real browser through the whole app against a freshly seeded 
 | `i18n`, `settings`, `app-shell`, `error-pages` | 23 | Language in the URL, theme and language settings, password change, sidebar by role, device error below 768 px, not found, no internet |
 | `users`, `user-profile` | 31 | Search, sort and pages, admin create, update and delete, own and read-only profiles |
 | `skills`, `languages`, `user-skills`, `user-languages` | 34 | Add, change and remove with a reload check, the tabs of an employee, a removed skill leaves the CVs |
-| `catalogs` | 27 | Departments, positions, skills and languages: create, update, delete, and the in-use block |
-| `projects` | 38 | The admin page: search, sort, pages, create, update, delete, keyboard use, themes, tablet width |
+| `catalogs` | 55 | Departments, positions, skills and languages: the same list tests for each catalog, create, update, delete, and the in-use block |
+| `projects` | 40 | The admin page: search, sort, pages, create, update, delete, keyboard use, themes, tablet width |
 | `cvs`, `user-cvs` | 23 | CVs list and CRUD, ownership, the CVs of an employee in an admin tab |
-| CV details, skills, projects, preview | 28 | Details form with a dirty check, mastery per CV, project dates and roles, PDF download, a dead session redirects to sign-in |
+| CV details, skills, projects, preview | 31 | Details form with a dirty check, mastery per CV, project dates and roles, PDF download, a dead session redirects to sign-in |
 
-Total: 265 cases. Every case is one `test()`; the 2 theme tests run once per theme. Each case is listed in [e2e/README.md](e2e/README.md#test-cases-per-area), with how to read the report and the open notes.
+Total: 298 tests. Count them with `pnpm --filter @cv-builder/e2e exec playwright test --list | tail -1`. Some `test()` calls run more than once: the theme tests run once per theme, the session-end tests once per tab and delay, and the catalog list tests once per catalog.
+
+Result on 2026-12-03 (`pnpm test:e2e`, 1.1 minutes): 297 passed and 1 failed. The failing test is `projects/projects.a11y.spec.ts`, "only one row menu is open at a time": the test opens the menu of one row, clicks the menu button of another row, and expects no open menu, but one is open. PLAN.md S8.1 already lists this file as a known failure. Each case is listed in [e2e/README.md](e2e/README.md#test-cases-per-area), with how to read the report and the open notes.
 
 ## Workflow
 
