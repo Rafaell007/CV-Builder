@@ -18,4 +18,5 @@ export {
   type CvProjectFormMessages,
   type DateLimits,
 } from "./cvProjectForm.utils";
+export { parseResponsibilities } from "./cvProjectResponsibilities.utils";
 export { toCvProjectsVariables, toResponsibilityTags } from "./cvProjects.utils";

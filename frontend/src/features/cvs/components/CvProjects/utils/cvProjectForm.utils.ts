@@ -14,6 +14,8 @@ import {
   toCvProjectDateText,
   type CvProjectDateTexts,
 } from "./cvProjectDates.utils";
+import { parseResponsibilities } from "./cvProjectResponsibilities.utils";
+import { toResponsibilityTags } from "./cvProjects.utils";
 
 /** The translated texts of the validation messages (page 23, Add Project Validation). */
 export interface CvProjectFormMessages {
@@ -103,7 +105,9 @@ export function cvProjectFormSchema(
       responsibilities: z
         .string()
         .trim()
-        .max(MAX_RESPONSIBILITIES_LENGTH, messages.responsibilitiesTooLong),
+        .max(MAX_RESPONSIBILITIES_LENGTH, messages.responsibilitiesTooLong)
+        // One pill per line: the table, the preview and the PDF show the stored text line by line.
+        .transform((text) => parseResponsibilities(text).join("\n")),
     })
     .superRefine(({ projectId, startDate, endDate }, context) => {
       const reasons = toCvProjectDateReasons({ startDate, endDate }, rangeOf(projectId));
@@ -114,14 +118,17 @@ export function cvProjectFormSchema(
     });
 }
 
-/** The values the Update project form starts with: the current data of the CV project (page 23, Update Project). */
+/**
+ * The values the Update project form starts with: the current data of the CV project (page 23, Update Project).
+ * The stored items (one per line) show as one line in the text field, separated by commas.
+ */
 export function toCvProjectFormValues(cvProject: CvProjectItem): CvProjectFormValues {
   return {
     projectId: cvProject.project.id,
     startDate: fromUtcDateIso(cvProject.startDate),
     endDate: cvProject.endDate === null ? null : fromUtcDateIso(cvProject.endDate),
     roleIds: cvProject.roles.map((role) => role.id),
-    responsibilities: cvProject.responsibilities ?? "",
+    responsibilities: toResponsibilityTags(cvProject.responsibilities).join(", "),
   };
 }
 

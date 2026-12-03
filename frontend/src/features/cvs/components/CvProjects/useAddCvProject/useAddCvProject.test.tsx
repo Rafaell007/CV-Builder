@@ -127,7 +127,7 @@ describe("useAddCvProject", () => {
     const input = {
       ...bankInput,
       endDate: "2025-01-31T00:00:00.000Z",
-      responsibilities: "Built the pages.",
+      responsibilities: "Built the pages",
     };
     const { result } = setup({
       mocks: [
@@ -138,7 +138,7 @@ describe("useAddCvProject", () => {
     await openAndChooseBank(result);
     act(() => {
       result().form.setValue("endDate", new Date(2025, 0, 31), { shouldValidate: true });
-      result().form.setValue("responsibilities", "  Built the pages.  ");
+      result().form.setValue("responsibilities", "  Built the pages  ");
     });
 
     await act(() => result().submit(submitEvent));

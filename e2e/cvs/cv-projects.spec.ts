@@ -153,15 +153,15 @@ test.describe("CV Projects page, as a user", () => {
 
     await dialog
       .getByRole("textbox", { name: "Responsibilities" })
-      .fill("Led the transfer screens.");
+      .fill("Led the transfer screens");
     await expect(update).toBeEnabled();
     await update.click();
 
     await expect(page.getByText("Project updated", { exact: true })).toBeVisible();
     await expect(dialog).toBeHidden();
-    await expect(detail(page, "Banking Portal")).toContainText("Led the transfer screens.");
+    await expect(detail(page, "Banking Portal")).toContainText("Led the transfer screens");
     await page.reload();
-    await expect(detail(page, "Banking Portal")).toContainText("Led the transfer screens.");
+    await expect(detail(page, "Banking Portal")).toContainText("Led the transfer screens");
   });
 
   test("ignores a typed end date earlier than the start date", async ({ page }) => {
@@ -256,7 +256,7 @@ test.describe("CV Projects page, as an employee (KAN-156)", () => {
       // The next field takes the focus, so the open Roles list closes and the click on Add reaches the button.
       await dialog
         .getByRole("textbox", { name: "Responsibilities" })
-        .fill("Built the booking screens.");
+        .fill("Built the booking screens");
       await dialog.getByRole("button", { name: "Add", exact: true }).click();
 
       await expect(page.getByText("Project added", { exact: true })).toBeVisible();
@@ -312,7 +312,7 @@ test.describe("CV Projects page, as an admin", () => {
       await page.getByRole("option", { name: "Developer", exact: true }).click();
       await dialog
         .getByRole("textbox", { name: "Responsibilities" })
-        .fill("Built the booking screens.");
+        .fill("Built the booking screens");
       await expect(dialog.getByRole("button", { name: "Add", exact: true })).toBeEnabled();
       await dialog.getByRole("button", { name: "Add", exact: true }).click();
 
@@ -320,7 +320,7 @@ test.describe("CV Projects page, as an admin", () => {
       await expect(dialog).toBeHidden();
       await expect(row(page, "Hospital Appointment System")).toContainText("Healthcare");
       await expect(detail(page, "Hospital Appointment System")).toContainText(
-        "Built the booking screens.",
+        "Built the booking screens",
       );
 
       await page.reload();

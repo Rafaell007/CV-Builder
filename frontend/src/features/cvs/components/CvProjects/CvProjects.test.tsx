@@ -237,7 +237,7 @@ describe("CvProjects", () => {
         id: "link-1",
         startDate: "2025-02-01T00:00:00.000Z",
         endDate: "2025-11-30T00:00:00.000Z",
-        responsibilities: "Built the pages and fixed bugs.",
+        responsibilities: "Built the pages and fixed bugs",
         roleIds: ["role-1"],
       };
       const updated = cvProject({ ...blogEntry, responsibilities: input.responsibilities });
@@ -252,11 +252,11 @@ describe("CvProjects", () => {
 
       const field = within(dialog).getByRole("textbox", { name: "Responsibilities" });
       await user.clear(field);
-      await user.type(field, "Built the pages and fixed bugs.");
+      await user.type(field, "Built the pages and fixed bugs");
       await user.click(within(dialog).getByRole("button", { name: "Update" }));
 
       await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
-      expect(await screen.findByText("Built the pages and fixed bugs.")).toBeInTheDocument();
+      expect(await screen.findByText("Built the pages and fixed bugs")).toBeInTheDocument();
       expect(screen.getByText("Project updated")).toBeInTheDocument();
     });
 

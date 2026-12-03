@@ -36,7 +36,7 @@ const valid: CvProjectFormValues = {
   startDate: new Date(2025, 1, 1),
   endDate: new Date(2025, 10, 30),
   roleIds: ["role-1"],
-  responsibilities: "  Built the pages.  ",
+  responsibilities: "  Built the pages  ",
 };
 
 /** The messages of the failed fields, by field name. */
@@ -49,12 +49,12 @@ function issues(values: CvProjectFormValues): Record<string, string> {
 }
 
 describe("cvProjectFormSchema", () => {
-  it("accepts valid values and trims the responsibilities", () => {
+  it("accepts valid values and turns the responsibilities into one clean line per item", () => {
     const result = schema.safeParse(valid);
 
     expect(result.success && result.data).toMatchObject({
       projectId: "project-1",
-      responsibilities: "Built the pages.",
+      responsibilities: "Built the pages",
     });
   });
 
@@ -68,6 +68,17 @@ describe("cvProjectFormSchema", () => {
 
   it("accepts no end date: the person still works on the project", () => {
     expect(issues({ ...valid, endDate: null })).toEqual({});
+  });
+
+  it("stores the items of the text one per line, each with a capital first letter", () => {
+    const result = schema.safeParse({
+      ...valid,
+      responsibilities: "assuring quality, MaKiNg UP for a deV, b, :, team leader",
+    });
+
+    expect(result.success && result.data.responsibilities).toBe(
+      "Assuring quality\nMaking up for a dev\nTeam leader",
+    );
   });
 
   it("accepts no responsibilities (AC-17)", () => {
@@ -163,6 +174,12 @@ describe("toCvProjectFormValues", () => {
     });
   });
 
+  it("shows the stored items, one per line, as one line separated by commas", () => {
+    expect(
+      toCvProjectFormValues(cvProject({ responsibilities: "Code reviews\n\nMentoring\r\nHiring" })),
+    ).toMatchObject({ responsibilities: "Code reviews, Mentoring, Hiring" });
+  });
+
   it("gives an empty end date and empty responsibilities for a project that has none", () => {
     expect(
       toCvProjectFormValues(cvProject({ endDate: null, responsibilities: null })),
@@ -181,14 +198,14 @@ describe("toAddCvProjectInput", () => {
         startDate: new Date(2025, 1, 1),
         endDate: new Date(2025, 10, 30),
         roleIds: [developer.id],
-        responsibilities: "Built the pages.",
+        responsibilities: "Built the pages",
       }),
     ).toEqual({
       cvId: "cv-1",
       projectId: "project-1",
       startDate: "2025-02-01T00:00:00.000Z",
       endDate: "2025-11-30T00:00:00.000Z",
-      responsibilities: "Built the pages.",
+      responsibilities: "Built the pages",
       roleIds: ["role-1"],
     });
   });
