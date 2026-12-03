@@ -235,20 +235,22 @@ The full log is in [PLAN.md §2.3](PLAN.md). The ones that shape the code most:
 
 ## Environment variables
 
-| Variable | App | Description | Status |
+| Variable | App | Description | Default |
 |---|---|---|---|
-| `NEXT_PUBLIC_APP_URL` | frontend | Public URL of the app | in use |
-| `BACKEND_URL` | frontend | Backend origin for rewrites and server-side requests | in use |
-| `DATABASE_URL` | backend | PostgreSQL connection string | in use |
-| `JWT_ACCESS_SECRET`, `JWT_REFRESH_SECRET` | backend | Token signing | planned |
-| `FRONTEND_URL` | backend | Absolute links in emails (default `http://localhost:3000`) | in use |
-| `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `MAIL_FROM` | backend | Mail (defaults reach Mailpit) | in use |
-| `PORT` | backend | HTTP port (default 4000) | in use |
-| `THROTTLE_LIMIT`, `THROTTLE_TTL_SECONDS` | backend | Rate limit per client IP and operation (defaults: 10 calls in 60 s) | in use |
-| `TRUST_PROXY_HOPS` | backend | Number of proxies in front of the backend (default 0); set it in production so the rate limit sees the client IP | in use |
-| `TEST_DATABASE_URL` | backend | Integration test database, name must end in `_test` (optional, has a default) | in use |
+| `NEXT_PUBLIC_APP_URL` | frontend | Public URL of the app | none, required |
+| `BACKEND_URL` | frontend | Backend origin for the rewrites and the server-side requests | none, required |
+| `DATABASE_URL` | backend | PostgreSQL connection string | none, required |
+| `JWT_ACCESS_SECRET`, `JWT_REFRESH_SECRET` | backend | Signing of the access token and keyed hashing of the refresh tokens. 32 characters or more. The `.env.example` values are for local use only; make new ones for a deployed server (`openssl rand -hex 32`) | none, required |
+| `NODE_ENV` | backend | `development`, `test` or `production`. In production the auth cookies are `Secure`, and `FRONTEND_URL`, `SMTP_HOST`, `SMTP_PORT` and `MAIL_FROM` must be set | `development` |
+| `PORT` | backend | HTTP port | `4000` |
+| `FRONTEND_URL` | backend | Absolute links in emails | `http://localhost:3000`, required in production |
+| `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `MAIL_FROM` | backend | Mail. The defaults reach Mailpit. `SMTP_USER` and `SMTP_PASS` are optional, but set both or neither | `localhost`, `1025`, no login |
+| `THROTTLE_LIMIT`, `THROTTLE_TTL_SECONDS` | backend | Rate limit per client IP and operation: at most `THROTTLE_LIMIT` calls in `THROTTLE_TTL_SECONDS` seconds | `10` and `60` |
+| `TRUST_PROXY_HOPS` | backend | Number of proxies in front of the backend. Set it in production, or every user shares the IP of the proxy for the rate limit | `0` |
+| `TEST_DATABASE_URL` | backend | Integration test database. The name must end in `_test` | `cv_builder_test` on localhost |
+| `SEED_ALLOW_REMOTE` | backend | Only `prisma/seed.ts` reads it. `1` lets `db:seed` run on a database that is not local. `NODE_ENV=production` is refused even with it | unset |
 
-Examples live in each app's `.env.example`; the table is mirrored in [PLAN.md §10](PLAN.md). Both apps fail fast on a missing value.
+Examples live in each app's `.env.example`; the table is mirrored in [PLAN.md §10](PLAN.md). Both apps fail fast on a missing required value. Do not commit `.env` or `.env.local`: both are git-ignored.
 
 ## API documentation
 
