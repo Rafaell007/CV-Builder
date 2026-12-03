@@ -36,7 +36,7 @@ const rolesInput = {
   id: "link-1",
   startDate: "2025-02-01T00:00:00.000Z",
   endDate: "2025-11-30T00:00:00.000Z",
-  responsibilities: "Built the pages.",
+  responsibilities: "Built the pages",
   roleIds: ["role-1", "role-2"],
 };
 

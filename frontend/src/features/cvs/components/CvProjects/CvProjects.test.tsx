@@ -237,7 +237,7 @@ describe("CvProjects", () => {
         id: "link-1",
         startDate: "2025-02-01T00:00:00.000Z",
         endDate: "2025-11-30T00:00:00.000Z",
-        responsibilities: "Built the pages and fixed bugs.",
+        responsibilities: "Built the pages and fixed bugs",
         roleIds: ["role-1"],
       };
       const updated = cvProject({ ...blogEntry, responsibilities: input.responsibilities });
@@ -252,12 +252,34 @@ describe("CvProjects", () => {
 
       const field = within(dialog).getByRole("textbox", { name: "Responsibilities" });
       await user.clear(field);
-      await user.type(field, "Built the pages and fixed bugs.");
+      await user.type(field, "Built the pages and fixed bugs");
       await user.click(within(dialog).getByRole("button", { name: "Update" }));
 
       await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
-      expect(await screen.findByText("Built the pages and fixed bugs.")).toBeInTheDocument();
+      expect(await screen.findByText("Built the pages and fixed bugs")).toBeInTheDocument();
       expect(screen.getByText("Project updated")).toBeInTheDocument();
+    });
+
+    it("shows one pill for each responsibility in the text, and keeps the pills the same as the text while the user types", async () => {
+      const { user, dialog } = await openUpdate({ mocks: [cvProjectsMock(), projectRolesMock()] });
+
+      const field = within(dialog).getByRole("textbox", { name: "Responsibilities" });
+      await user.clear(field);
+      await user.type(field, "assuring quality, MaKiNg UP for a deV, b, :, team leader");
+      const pills = () =>
+        within(within(dialog).getByRole("list", { name: "Responsibilities preview" }))
+          .getAllByRole("listitem")
+          .map((item) => item.textContent);
+      expect(pills()).toEqual(["Assuring quality", "Making up for a dev", "Team leader"]);
+
+      await user.clear(field);
+      await user.type(field, "mentoring");
+      expect(pills()).toEqual(["Mentoring"]);
+
+      await user.clear(field);
+      expect(
+        within(dialog).queryByRole("list", { name: "Responsibilities preview" }),
+      ).not.toBeInTheDocument();
     });
 
     it("marks the days before the start date as not available in the End Date calendar, and the days after the end date in the Start Date calendar (AC-24)", async () => {

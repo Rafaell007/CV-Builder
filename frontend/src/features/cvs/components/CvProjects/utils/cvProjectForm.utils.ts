@@ -14,6 +14,7 @@ import {
   toCvProjectDateText,
   type CvProjectDateTexts,
 } from "./cvProjectDates.utils";
+import { parseResponsibilities } from "./cvProjectResponsibilities.utils";
 
 /** The translated texts of the validation messages (page 23, Add Project Validation). */
 export interface CvProjectFormMessages {
@@ -103,7 +104,9 @@ export function cvProjectFormSchema(
       responsibilities: z
         .string()
         .trim()
-        .max(MAX_RESPONSIBILITIES_LENGTH, messages.responsibilitiesTooLong),
+        .max(MAX_RESPONSIBILITIES_LENGTH, messages.responsibilitiesTooLong)
+        // One pill per line: the table, the preview and the PDF show the stored text line by line.
+        .transform((text) => parseResponsibilities(text).join("\n")),
     })
     .superRefine(({ projectId, startDate, endDate }, context) => {
       const reasons = toCvProjectDateReasons({ startDate, endDate }, rangeOf(projectId));

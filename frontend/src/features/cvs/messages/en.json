@@ -194,6 +194,8 @@
       "retry": "Retry"
     },
     "form": {
+      "responsibilitiesHint": "Separate responsibilities with commas or dots",
+      "responsibilitiesPills": "Responsibilities preview",
       "fields": {
         "project": "Name",
         "domain": "Domain",

@@ -11,7 +11,8 @@ import {
 } from "@/shared/components";
 import type { CatalogProject, ProjectRoleItem } from "../cvProjects.types";
 import type { UseCvProjectFormResult } from "../useCvProjectForm";
-import { toDateLimits, toProjectRange } from "../utils";
+import { ResponsibilityTags } from "../ResponsibilityTags";
+import { parseResponsibilities, toDateLimits, toProjectRange } from "../utils";
 import styles from "./CvProjectFormFields.module.css";
 
 /** Where the options of a field come from, and whether they loaded. */
@@ -61,6 +62,8 @@ export function CvProjectFormFields({
   // Each date picker also stops at the other date, so its calendar offers only days the form accepts.
   const [startDate = null, endDate = null] = useWatch({ control, name: ["startDate", "endDate"] });
   const limits = toDateLimits(range, startDate, endDate);
+  // The pills under the Responsibilities field follow the text while the user types.
+  const responsibilities = useWatch({ control, name: "responsibilities" });
 
   const dateLabels: DatePickerLabels = {
     calendar: t("datePicker.calendar"),
@@ -224,11 +227,18 @@ export function CvProjectFormFields({
           </div>
         )}
       />
-      <Textarea
-        {...register("responsibilities")}
-        label={t("fields.responsibilities")}
-        error={errors.responsibilities?.message}
-      />
+      <div className={styles.responsibilities}>
+        <Textarea
+          {...register("responsibilities")}
+          label={t("fields.responsibilities")}
+          helperText={t("responsibilitiesHint")}
+          error={errors.responsibilities?.message}
+        />
+        <ResponsibilityTags
+          items={parseResponsibilities(responsibilities)}
+          label={t("responsibilitiesPills")}
+        />
+      </div>
       {error && (
         <p role="alert" className={styles.error}>
           {error}
