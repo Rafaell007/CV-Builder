@@ -260,28 +260,6 @@ describe("CvProjects", () => {
       expect(screen.getByText("Project updated")).toBeInTheDocument();
     });
 
-    it("shows one pill for each responsibility in the text, and keeps the pills the same as the text while the user types", async () => {
-      const { user, dialog } = await openUpdate({ mocks: [cvProjectsMock(), projectRolesMock()] });
-
-      const field = within(dialog).getByRole("textbox", { name: "Responsibilities" });
-      await user.clear(field);
-      await user.type(field, "assuring quality, MaKiNg UP for a deV, b, :, team leader");
-      const pills = () =>
-        within(within(dialog).getByRole("list", { name: "Responsibilities preview" }))
-          .getAllByRole("listitem")
-          .map((item) => item.textContent);
-      expect(pills()).toEqual(["Assuring quality", "Making up for a dev", "Team leader"]);
-
-      await user.clear(field);
-      await user.type(field, "mentoring");
-      expect(pills()).toEqual(["Mentoring"]);
-
-      await user.clear(field);
-      expect(
-        within(dialog).queryByRole("list", { name: "Responsibilities preview" }),
-      ).not.toBeInTheDocument();
-    });
-
     it("marks the days before the start date as not available in the End Date calendar, and the days after the end date in the Start Date calendar (AC-24)", async () => {
       const { user, dialog } = await openUpdate({ mocks: [cvProjectsMock(), projectRolesMock()] });
 

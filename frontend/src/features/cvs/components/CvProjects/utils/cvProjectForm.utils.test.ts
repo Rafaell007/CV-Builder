@@ -70,6 +70,17 @@ describe("cvProjectFormSchema", () => {
     expect(issues({ ...valid, endDate: null })).toEqual({});
   });
 
+  it("stores the items of the text one per line, each with a capital first letter", () => {
+    const result = schema.safeParse({
+      ...valid,
+      responsibilities: "assuring quality, MaKiNg UP for a deV, b, :, team leader",
+    });
+
+    expect(result.success && result.data.responsibilities).toBe(
+      "Assuring quality\nMaking up for a dev\nTeam leader",
+    );
+  });
+
   it("accepts no responsibilities (AC-17)", () => {
     expect(issues({ ...valid, responsibilities: "" })).toEqual({});
   });
@@ -161,6 +172,12 @@ describe("toCvProjectFormValues", () => {
       roleIds: ["role-1"],
       responsibilities: "Built the pages.",
     });
+  });
+
+  it("shows the stored items, one per line, as one line separated by commas", () => {
+    expect(
+      toCvProjectFormValues(cvProject({ responsibilities: "Code reviews\n\nMentoring\r\nHiring" })),
+    ).toMatchObject({ responsibilities: "Code reviews, Mentoring, Hiring" });
   });
 
   it("gives an empty end date and empty responsibilities for a project that has none", () => {

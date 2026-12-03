@@ -194,8 +194,6 @@
       "retry": "Spróbuj ponownie"
     },
     "form": {
-      "responsibilitiesHint": "Oddziel obowiązki przecinkami lub kropkami",
-      "responsibilitiesPills": "Podgląd obowiązków",
       "fields": {
         "project": "Nazwa",
         "domain": "Domena",

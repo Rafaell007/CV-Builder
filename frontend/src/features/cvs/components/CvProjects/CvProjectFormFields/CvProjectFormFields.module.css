@@ -60,10 +60,3 @@
 .roles > :first-child {
   align-self: stretch;
 }
-
-/* The text field and, under it, the pills that its text makes. */
-.responsibilities {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-}
