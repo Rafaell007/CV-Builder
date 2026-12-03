@@ -293,11 +293,22 @@ Every operation with its arguments and types: [backend/schema.gql](backend/schem
 
 Playwright drives a real browser through the whole app against a freshly seeded database. Run `pnpm test:e2e` with Docker running; install the browser once per machine with `pnpm --filter @cv-builder/e2e exec playwright install chromium`. Details: [e2e/README.md](e2e/README.md).
 
-| Area | Test case | Spec |
+| Area | Cases | What the cases check |
 |---|---|---|
-| Smoke | `/` redirects to the employees page, and the seeded admin shows in the list (browser → Next.js → NestJS → PostgreSQL) | `e2e/smoke/home.spec.ts` |
+| `smoke` | 3 | The employees page opens with a healthy backend. An admin signs in, creates a CV, adds a skill and a project, and sees both in the preview |
+| `session` | 9 | Route protection, refresh of an expired access token before render, a dead refresh token ends the session |
+| `auth`, `sign-up`, `verify-email` | 22 | Sign in with a wrong password keeps the values. Sign up mails the code, and the code verifies the account once |
+| `forgot-password`, `reset-password` | 14 | The same answer for a known and an unknown email. The mailed link sets a new password once |
+| `error-reasons` | 13 | The frontend reads each `extensions.reason`, and the spec checks the code and the reason on the wire |
+| `i18n`, `settings`, `app-shell`, `error-pages` | 23 | Language in the URL, theme and language settings, password change, sidebar by role, device error below 768 px, not found, no internet |
+| `users`, `user-profile` | 31 | Search, sort and pages, admin create, update and delete, own and read-only profiles |
+| `skills`, `languages`, `user-skills`, `user-languages` | 34 | Add, change and remove with a reload check, the tabs of an employee, a removed skill leaves the CVs |
+| `catalogs` | 27 | Departments, positions, skills and languages: create, update, delete, and the in-use block |
+| `projects` | 38 | The admin page: search, sort, pages, create, update, delete, keyboard use, themes, tablet width |
+| `cvs`, `user-cvs` | 23 | CVs list and CRUD, ownership, the CVs of an employee in an admin tab |
+| CV details, skills, projects, preview | 28 | Details form with a dirty check, mastery per CV, project dates and roles, PDF download, a dead session redirects to sign-in |
 
-One spec per user flow is added with each step.
+Total: 265 cases. Every case is one `test()`; the 2 theme tests run once per theme. Each case is listed in [e2e/README.md](e2e/README.md#test-cases-per-area), with how to read the report and the open notes.
 
 ## Workflow
 
