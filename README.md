@@ -206,12 +206,22 @@ A backend module has a resolver (maps input and calls the service), a service (b
 
 ## Team and task distribution
 
+Maciej Ukalski (GitHub `kangurzyca`) and Rafal Kazberuk (GitHub `Rafaell007`) worked as a pair. The table is built from the merged pull requests (159 on 2026-12-03; count with `gh pr list --state merged --limit 300 --json author`). Maciej opened 125 of them and Rafal opened 34. The step numbers are those of [PLAN.md §9](PLAN.md).
+
 | Developer | Area | Steps |
 |---|---|---|
-| Maciej | _to be filled_ | _to be filled_ |
-| Rafal | _to be filled_ | _to be filled_ |
+| Maciej | Infrastructure and contract | S0.1 monorepo, S0.2 Docker and Prisma, S0.3 CI with the contract check, S0.5b backend test setup, S2.1 schema and seed, S2.2 API conventions, `pnpm start-all` and `pnpm test-all` |
+| Maciej | Authentication | S3.1 auth core, S3.2 session in the frontend, S3.3 mail, S3.4 to S3.8 sign in, sign up, email verification, forgot and reset password (backend and pages) |
+| Maciej | CVs | S7.1 to S7.7: CVs list, details, skills, projects, preview, PDF export, User CVs tab (backend and pages) |
+| Maciej | Projects catalog and UI kit | S5.5 projects (backend and admin page), S1.2 DataTable, Pagination, Menu, Tabs, Breadcrumbs, Avatar, PageState |
+| Maciej | Quality | S8.1 E2E smoke flow and stable suite, S8.2a coverage of auth, projects and CVs, mutation checks of auth and CVs, Figma matching fixes |
+| Rafal | Frontend foundation | S0.4 design tokens, themes, Apollo Client, S0.5a frontend test setup and Playwright, Storybook, S0.6 i18n, S1.1 form controls, S1.3 modals and toasts, S1.4 app layout and sidebar |
+| Rafal | System pages and settings | S4.1 to S4.3 not found, no internet, device error; S4.4 settings and `changePassword` |
+| Rafal | Catalogs | S5.1 departments, S5.2 positions, S5.3 skills, S5.4 languages (backend and admin pages) |
+| Rafal | Employees | S6.1 users list, S6.3 profile and avatar upload, S6.4 skills, S6.5 languages (own pages and tabs) |
+| Rafal | Quality and plan | S8.2b coverage of UI kit, catalogs, users and settings, the folder structure of the backend, `PLAN.md` and `docs/` |
 
-The split follows the backend (BE) and frontend (FE) steps in [PLAN.md §9](PLAN.md); every PR is reviewed by the other developer.
+Every pull request goes into `development` and needs a review from the other developer (D15). The review history is in the [pull requests](https://github.com/Rafaell007/CV-Builder/pulls?q=is%3Apr+is%3Amerged).
 
 ## Architectural decisions
 
