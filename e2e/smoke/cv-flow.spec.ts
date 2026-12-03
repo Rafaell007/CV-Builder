@@ -72,7 +72,7 @@ test.describe("smoke flow: sign in, create a CV, add a skill and a project, prev
     // The list of roles stays open after a choice; a click in the next field closes it.
     await projectDialog
       .getByRole("textbox", { name: "Responsibilities" })
-      .fill("Built the booking screens.");
+      .fill("Built the booking screens");
     await projectDialog.getByRole("button", { name: "Add", exact: true }).click();
     await expect(page.getByText("Project added", { exact: true })).toBeVisible();
 
