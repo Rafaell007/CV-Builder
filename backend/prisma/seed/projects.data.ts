@@ -1,4 +1,4 @@
-interface ProjectSeed {
+export interface ProjectSeed {
   name: string;
   domain: string;
   startDate: string;

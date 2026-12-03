@@ -9,7 +9,7 @@ interface CvProjectSeed {
   roles: string[];
 }
 
-interface CvSeed {
+export interface CvSeed {
   ownerEmail: string;
   name: string;
   education: string;

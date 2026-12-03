@@ -1,12 +1,16 @@
 import type { Catalogs } from "./catalogs";
 import { idOf, type Db, type IdsByName } from "./ids";
-import { PROJECTS } from "./projects.data";
+import { PROJECTS, type ProjectSeed } from "./projects.data";
 
 // Project names are not unique in the schema, so the seed looks a project up by name before creating it.
-export async function seedProjects(db: Db, catalogs: Catalogs): Promise<IdsByName> {
+export async function seedProjects(
+  db: Db,
+  catalogs: Catalogs,
+  projects: readonly ProjectSeed[] = PROJECTS,
+): Promise<IdsByName> {
   const projectIds = new Map<string, string>();
 
-  for (const project of PROJECTS) {
+  for (const project of projects) {
     const existing = await db.project.findFirst({ where: { name: project.name } });
     const { id: projectId } =
       existing ??
