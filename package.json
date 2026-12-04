@@ -15,6 +15,7 @@
     "test": "pnpm -r --if-present test",
     "test:e2e": "pnpm --filter @cv-builder/e2e test:e2e",
     "test-all": "node scripts/test-all.mjs",
+    "db-update": "node scripts/db-update.mjs",
     "storybook": "pnpm --filter @cv-builder/frontend storybook",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
