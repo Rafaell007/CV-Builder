@@ -22,6 +22,11 @@ export default defineConfig(({ mode }) => {
     test: {
       // Stops with a clear message when the generated GraphQL file is older than its sources (KAN-167).
       globalSetup: ["./vitest.global-setup.ts"],
+      // The API server is shared by all projects, so its port is set here and not in a project. Vitest 5 uses
+      // `test.api` for the browser server too. The default port 63315 falls in a range that Windows can reserve
+      // (Hyper-V, WSL), which fails with EACCES. A port below the dynamic range 49152+ avoids that.
+      // Vitest tries the next port if it is busy.
+      api: { port: 41315 },
       // Two projects, both run by `pnpm test`. `extends: true` shares the plugins and resolve options above.
       projects: [
         {
