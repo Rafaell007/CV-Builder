@@ -16,6 +16,7 @@ export * from "./illustrations";
 export * from "./LevelGroup";
 export * from "./LevelItem";
 export * from "./ListPage";
+export * from "./Loader";
 export * from "./Menu";
 export * from "./Modal";
 export * from "./MultiSelect";
