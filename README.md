@@ -127,6 +127,7 @@ Run from the repository root; each runs in every workspace that defines it.
 |---|---|
 | `pnpm dev` | Start frontend and backend in watch mode |
 | `pnpm start-all` | Start Docker, then the backend, the frontend and Storybook together, with the output of each prefixed by its name. Ctrl+C stops the three apps; Docker keeps running |
+| `pnpm db-update` | After `git pull`: install dependencies, start Docker, apply new migrations, regenerate the Prisma client, `backend/schema.gql` and the frontend GraphQL types. Needs `backend/.env`. Stops at the first failing step |
 | `pnpm build` | Production build of both apps |
 | `pnpm lint` | ESLint |
 | `pnpm typecheck` | TypeScript, no emit (the frontend also generates Next.js route types) |
@@ -194,7 +195,7 @@ backend/                  NestJS app
   src/modules/<name>/     auth, cvs, departments, health, languages, mail, positions, projects, skills, users
   test/                   integration tests, one folder per module; support/ prepares the test database
 e2e/                      Playwright workspace package: one folder of specs per area
-scripts/                  start-all.mjs and test-all.mjs, behind pnpm start-all and pnpm test-all
+scripts/                  start-all.mjs, test-all.mjs and db-update.mjs, behind pnpm start-all, pnpm test-all and pnpm db-update
 .github/workflows/        ci.yml (checks on pull requests) and plan-read-only.yml
 docs/                     per-page requirements (pages/) and designs (images/)
 docker-compose.yml        PostgreSQL 17 and Mailpit
