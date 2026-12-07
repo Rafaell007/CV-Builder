@@ -1,7 +1,8 @@
 /*
  * Values: docs/design-tokens.md › Components › Text input, password, textarea.
  * The border is drawn on .control (Figma's "Fieldset"), so the password toggle sits inside it.
- * States come from the control itself (CSS only): :focus-within, :placeholder-shown (filled), aria-invalid, :disabled.
+ * States come from the control itself (CSS only): :focus-within, :placeholder-shown (filled), :autofill (filled: the
+ * browser keeps :placeholder-shown true on an autofilled field until the user interacts), aria-invalid, :disabled.
  * Controls without an <input> add: data-filled (Field's `filled` prop), aria-expanded (open list, which lives in a
  * portal, so focus is outside the box) and a disabled [role="combobox"] (disabled or aria-disabled).
  * Read-only: [readonly] on input / textarea, aria-readonly on a combobox.
@@ -121,12 +122,15 @@
   transform: none;
 }
 
-/* Focused or filled: the label moves above the border, 15px high, 0px gap (Figma "Active") */
+/* Focused or filled: the label moves above the border, 15px high, 0px gap (Figma "Active"). An autofilled field counts
+   as filled: the browser shows its value but keeps :placeholder-shown true until the user clicks the page, so without
+   :autofill the label stayed inside and overlapped the value (after Logout). */
 .control:where(
     :focus-within,
     [data-filled],
     :has([role="combobox"][aria-expanded="true"]),
-    :has(:is(input, textarea):not(:placeholder-shown))
+    :has(:is(input, textarea):not(:placeholder-shown)),
+    :has(:is(input, textarea):autofill)
   )
   .label {
   top: -1px;
@@ -141,7 +145,8 @@
     :focus-within,
     [data-filled],
     :has([role="combobox"][aria-expanded="true"]),
-    :has(:is(input, textarea):not(:placeholder-shown))
+    :has(:is(input, textarea):not(:placeholder-shown)),
+    :has(:is(input, textarea):autofill)
   )
   :where(.label) {
   color: var(--color-select-label);
@@ -166,7 +171,8 @@
     :focus-within,
     [data-filled],
     :has([role="combobox"][aria-expanded="true"]),
-    :has(:is(input, textarea):not(:placeholder-shown))
+    :has(:is(input, textarea):not(:placeholder-shown)),
+    :has(:is(input, textarea):autofill)
   )
   .label {
   color: var(--color-error-text);
