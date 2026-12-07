@@ -225,7 +225,7 @@ describe("projects", () => {
       });
     });
 
-    it("rejects a technology that does not exist (AC-46)", async () => {
+    it("rejects an environment that does not exist (AC-46)", async () => {
       const { body } = await graphqlRequest(app, CREATE, {
         cookies: admin,
         variables: { input: input({ environmentIds: [MISSING_ID] }) },
@@ -238,7 +238,7 @@ describe("projects", () => {
       await expect(prisma.project.count()).resolves.toBe(0);
     });
 
-    it("rejects the same technology twice", async () => {
+    it("rejects the same environment twice", async () => {
       const { body } = await graphqlRequest(app, CREATE, {
         cookies: admin,
         variables: { input: input({ environmentIds: [typescript, typescript] }) },
@@ -251,7 +251,7 @@ describe("projects", () => {
       await expect(prisma.project.count()).resolves.toBe(0);
     });
 
-    it("rejects a technology id that is not a UUID", async () => {
+    it("rejects an environment id that is not a UUID", async () => {
       const { body } = await graphqlRequest(app, CREATE, {
         cookies: admin,
         variables: { input: input({ environmentIds: ["not-an-id"] }) },
@@ -528,10 +528,10 @@ describe("projects", () => {
     });
   });
 
-  // The API refuses a repeated technology before it writes (see createProject). These tests skip the API and write
+  // The API refuses a repeated environment before it writes (see createProject). These tests skip the API and write
   // to the database, to prove that the table itself holds the rule.
-  describe("project technology links in the database", () => {
-    it("refuses the same technology twice for one project", async () => {
+  describe("project environment links in the database", () => {
+    it("refuses the same environment twice for one project", async () => {
       const projectId = await createProject({ environmentIds: [typescript] });
 
       await expect(
@@ -540,7 +540,7 @@ describe("projects", () => {
       await expect(prisma.projectSkill.count()).resolves.toBe(1);
     });
 
-    it("allows the same technology in two different projects", async () => {
+    it("allows the same environment in two different projects", async () => {
       await createProject({ name: "Intranet", environmentIds: [typescript] });
       await createProject({ name: "Portal", environmentIds: [typescript] });
 
@@ -553,7 +553,7 @@ describe("projects", () => {
       ).rejects.toMatchObject({ code: "P2003" });
     });
 
-    it("refuses a link to a technology that does not exist", async () => {
+    it("refuses a link to an environment that does not exist", async () => {
       const projectId = await createProject({ environmentIds: [] });
 
       await expect(
