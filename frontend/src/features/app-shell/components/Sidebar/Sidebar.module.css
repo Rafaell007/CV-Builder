@@ -127,6 +127,20 @@
   height: var(--space-14);
   border-radius: var(--radius-nav);
   background: var(--color-surface);
+  /* The same pulse as the skeleton rows of the list pages (PageState). */
+  animation: pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.5;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeletonBar {
+    animation: none;
+  }
 }
 
 .divider {
