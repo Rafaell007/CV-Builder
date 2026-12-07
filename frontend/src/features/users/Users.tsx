@@ -11,6 +11,7 @@ import {
 import { useCurrentUser } from "@/shared/currentUser";
 import { useRouter } from "@/shared/i18n";
 import { toListVariables, useListState } from "@/shared/lists";
+import { useTrackedNavigation } from "@/shared/navigationStatus";
 import { CreateUserModal } from "./components/CreateUserModal";
 import { DeleteUserModal } from "./components/DeleteUserModal";
 import { UpdateUserModal } from "./components/UpdateUserModal";
@@ -33,6 +34,7 @@ import styles from "./Users.module.css";
 export function Users() {
   const t = useTranslations("users");
   const router = useRouter();
+  const navigate = useTrackedNavigation();
   const list = useListState(DEFAULT_USERS_SORT);
   const variables = toListVariables(list);
   const { users, total, loading, failed, retry } = useUsers(variables);
@@ -49,7 +51,8 @@ export function Users() {
     list.setPage(list.page - 1);
   }
 
-  const openProfile = (user: UserListItem) => router.push(toUserProfilePath(user.id));
+  const openProfile = (user: UserListItem) =>
+    navigate(() => router.push(toUserProfilePath(user.id)));
 
   const stateLabels: PageStateLabels = {
     loading: t("states.loading"),

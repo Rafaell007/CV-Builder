@@ -11,6 +11,7 @@ import {
 import { useCurrentUser } from "@/shared/currentUser";
 import { useRouter } from "@/shared/i18n";
 import { useListState } from "@/shared/lists";
+import { useTrackedNavigation } from "@/shared/navigationStatus";
 import { CreateCvModal } from "./components/CreateCvModal";
 import { CvsTable } from "./components/CvsTable";
 import { DeleteCvModal } from "./components/DeleteCvModal";
@@ -39,6 +40,7 @@ export interface CvsProps {
 export function Cvs({ userId, onView }: CvsProps) {
   const t = useTranslations("cvs");
   const router = useRouter();
+  const navigate = useTrackedNavigation();
   const list = useListState(DEFAULT_CVS_SORT);
   const variables = toCvsVariables(list, userId);
   const { cvs, total, loading, failed, forbidden, retry } = useCvs(variables);
@@ -112,7 +114,7 @@ export function Cvs({ userId, onView }: CvsProps) {
           cvs={cvs}
           sort={list.sort}
           onSortChange={list.setSort}
-          onView={onView ?? ((cv) => router.push(toCvOpenPath(cv.id, userId)))}
+          onView={onView ?? ((cv) => navigate(() => router.push(toCvOpenPath(cv.id, userId))))}
           onEdit={editing.open}
           onDelete={deletion.askToDelete}
           loading={loading}
