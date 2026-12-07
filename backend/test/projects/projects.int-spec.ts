@@ -195,7 +195,6 @@ describe("projects", () => {
       ["domain", { domain: "a".repeat(101) }],
       ["description", { description: "" }],
       ["description", { description: "a".repeat(2001) }],
-      ["environmentIds", { environmentIds: [MISSING_ID, MISSING_ID] }],
     ])(
       "rejects an invalid %s with a field error (AC-15 to AC-18, AC-23)",
       async (field, overrides) => {
@@ -226,10 +225,36 @@ describe("projects", () => {
       });
     });
 
-    it("rejects a skill that does not exist (AC-46)", async () => {
+    it("rejects an environment that does not exist (AC-46)", async () => {
       const { body } = await graphqlRequest(app, CREATE, {
         cookies: admin,
         variables: { input: input({ environmentIds: [MISSING_ID] }) },
+      });
+
+      expect(body.errors?.[0]?.extensions).toMatchObject({
+        code: "BAD_USER_INPUT",
+        fieldErrors: [expect.objectContaining({ field: "environmentIds" })],
+      });
+      await expect(prisma.project.count()).resolves.toBe(0);
+    });
+
+    it("rejects the same environment twice", async () => {
+      const { body } = await graphqlRequest(app, CREATE, {
+        cookies: admin,
+        variables: { input: input({ environmentIds: [typescript, typescript] }) },
+      });
+
+      expect(body.errors?.[0]?.extensions).toMatchObject({
+        code: "BAD_USER_INPUT",
+        fieldErrors: [expect.objectContaining({ field: "environmentIds" })],
+      });
+      await expect(prisma.project.count()).resolves.toBe(0);
+    });
+
+    it("rejects an environment id that is not a UUID", async () => {
+      const { body } = await graphqlRequest(app, CREATE, {
+        cookies: admin,
+        variables: { input: input({ environmentIds: ["not-an-id"] }) },
       });
 
       expect(body.errors?.[0]?.extensions).toMatchObject({
@@ -500,6 +525,41 @@ describe("projects", () => {
       });
 
       expect(body.errors?.[0]?.extensions.code).toBe("BAD_USER_INPUT");
+    });
+  });
+
+  // The API refuses a repeated environment before it writes (see createProject). These tests skip the API and write
+  // to the database, to prove that the table itself holds the rule.
+  describe("project environment links in the database", () => {
+    it("refuses the same environment twice for one project", async () => {
+      const projectId = await createProject({ environmentIds: [typescript] });
+
+      await expect(
+        prisma.projectSkill.create({ data: { projectId, skillId: typescript } }),
+      ).rejects.toMatchObject({ code: "P2002" });
+      await expect(prisma.projectSkill.count()).resolves.toBe(1);
+    });
+
+    it("allows the same environment in two different projects", async () => {
+      await createProject({ name: "Intranet", environmentIds: [typescript] });
+      await createProject({ name: "Portal", environmentIds: [typescript] });
+
+      await expect(prisma.projectSkill.count({ where: { skillId: typescript } })).resolves.toBe(2);
+    });
+
+    it("refuses a link to a project that does not exist", async () => {
+      await expect(
+        prisma.projectSkill.create({ data: { projectId: MISSING_ID, skillId: typescript } }),
+      ).rejects.toMatchObject({ code: "P2003" });
+    });
+
+    it("refuses a link to an environment that does not exist", async () => {
+      const projectId = await createProject({ environmentIds: [] });
+
+      await expect(
+        prisma.projectSkill.create({ data: { projectId, skillId: MISSING_ID } }),
+      ).rejects.toMatchObject({ code: "P2003" });
+      await expect(prisma.projectSkill.count()).resolves.toBe(0);
     });
   });
 });
