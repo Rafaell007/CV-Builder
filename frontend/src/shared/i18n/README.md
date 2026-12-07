@@ -5,7 +5,7 @@ Languages with [next-intl](https://next-intl.dev): `en` and `pl`, both fully tra
 ## Exports
 
 - `routing`: languages, default `en`, `localePrefix: "always"`, the `locale` cookie.
-- `Link`, `redirect`, `useRouter`, `usePathname`, `getPathname`: Next.js navigation that keeps the current language. Use them instead of `next/link` and `next/navigation` for app links.
+- `Link`, `redirect`, `useRouter`, `usePathname`, `getPathname`: Next.js navigation that keeps the current language. Use them instead of `next/link` and `next/navigation` for app links. `Link` also reports to the [navigation status](../navigationStatus/README.md) while it waits for its page, which shows the loader; `navigation.ts` has the plain Next.js link.
 - `useLanguage()`: `{ language, languages, setLanguage }` for the language selector (Settings, S4.4).
 - `splitLocale(pathname)`: `"/pl/users"` → `{ locale: "pl", path: "/users" }`.
 - `messages/en.json`, `pl.json`: the `common` namespace (texts shared by unrelated features).
