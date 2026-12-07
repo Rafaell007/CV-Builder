@@ -195,7 +195,6 @@ describe("projects", () => {
       ["domain", { domain: "a".repeat(101) }],
       ["description", { description: "" }],
       ["description", { description: "a".repeat(2001) }],
-      ["environmentIds", { environmentIds: [MISSING_ID, MISSING_ID] }],
     ])(
       "rejects an invalid %s with a field error (AC-15 to AC-18, AC-23)",
       async (field, overrides) => {
@@ -226,10 +225,36 @@ describe("projects", () => {
       });
     });
 
-    it("rejects a skill that does not exist (AC-46)", async () => {
+    it("rejects a technology that does not exist (AC-46)", async () => {
       const { body } = await graphqlRequest(app, CREATE, {
         cookies: admin,
         variables: { input: input({ environmentIds: [MISSING_ID] }) },
+      });
+
+      expect(body.errors?.[0]?.extensions).toMatchObject({
+        code: "BAD_USER_INPUT",
+        fieldErrors: [expect.objectContaining({ field: "environmentIds" })],
+      });
+      await expect(prisma.project.count()).resolves.toBe(0);
+    });
+
+    it("rejects the same technology twice", async () => {
+      const { body } = await graphqlRequest(app, CREATE, {
+        cookies: admin,
+        variables: { input: input({ environmentIds: [typescript, typescript] }) },
+      });
+
+      expect(body.errors?.[0]?.extensions).toMatchObject({
+        code: "BAD_USER_INPUT",
+        fieldErrors: [expect.objectContaining({ field: "environmentIds" })],
+      });
+      await expect(prisma.project.count()).resolves.toBe(0);
+    });
+
+    it("rejects a technology id that is not a UUID", async () => {
+      const { body } = await graphqlRequest(app, CREATE, {
+        cookies: admin,
+        variables: { input: input({ environmentIds: ["not-an-id"] }) },
       });
 
       expect(body.errors?.[0]?.extensions).toMatchObject({
