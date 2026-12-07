@@ -1,7 +1,7 @@
 import { act } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { setNavigationPending } from "@/shared/navigationStatus/store";
 import { renderWithProviders, screen } from "@/shared/testing";
+import { setNavigationPending } from "../store";
 import { NAVIGATION_LOADER_DELAY_MS } from "./navigationLoader.constants";
 import { NavigationLoader } from "./NavigationLoader";
 
@@ -13,7 +13,7 @@ afterEach(() => {
 
 describe("NavigationLoader", () => {
   it("shows nothing while no navigation is pending", () => {
-    renderWithProviders(<NavigationLoader />);
+    renderWithProviders(<NavigationLoader label="Loading" />);
 
     act(() => vi.advanceTimersByTime(1000));
 
@@ -21,7 +21,7 @@ describe("NavigationLoader", () => {
   });
 
   it("shows the loader when a navigation takes longer than the delay", () => {
-    renderWithProviders(<NavigationLoader />);
+    renderWithProviders(<NavigationLoader label="Loading" />);
 
     act(() => setNavigationPending("test", true));
     act(() => vi.advanceTimersByTime(NAVIGATION_LOADER_DELAY_MS - 1));
@@ -34,7 +34,7 @@ describe("NavigationLoader", () => {
   });
 
   it("never shows the loader for a fast navigation", () => {
-    renderWithProviders(<NavigationLoader />);
+    renderWithProviders(<NavigationLoader label="Loading" />);
 
     act(() => setNavigationPending("test", true));
     act(() => vi.advanceTimersByTime(NAVIGATION_LOADER_DELAY_MS - 50));
@@ -45,7 +45,7 @@ describe("NavigationLoader", () => {
   });
 
   it("hides the loader when the navigation ends", () => {
-    renderWithProviders(<NavigationLoader />);
+    renderWithProviders(<NavigationLoader label="Loading" />);
     act(() => setNavigationPending("test", true));
     act(() => vi.advanceTimersByTime(NAVIGATION_LOADER_DELAY_MS));
 

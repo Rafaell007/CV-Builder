@@ -5,6 +5,7 @@
   "breadcrumbs": "Breadcrumbs",
   "details": "Details",
   "preview": "Preview",
+  "loading": "Loading",
   "toast": {
     "label": "Notification",
     "close": "Close notification",

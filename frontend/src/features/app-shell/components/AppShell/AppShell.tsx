@@ -3,7 +3,6 @@
 import { Suspense, type ReactNode } from "react";
 import { useSidebarCollapsed } from "../../hooks";
 import { AppSidebar } from "../AppSidebar";
-import { NavigationLoader } from "../NavigationLoader";
 import styles from "./AppShell.module.css";
 
 /** Layout of the signed-in pages: the sidebar by role and the page next to it. */
@@ -19,7 +18,6 @@ export function AppShell({ children }: { children: ReactNode }) {
         <AppSidebar collapsed={collapsed} onToggle={toggle} />
       </Suspense>
       <main className={styles.main}>{children}</main>
-      <NavigationLoader />
     </div>
   );
 }

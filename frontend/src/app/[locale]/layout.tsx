@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { DeviceErrorGate } from "@/features/device-error";
 import { NoInternetGate } from "@/features/no-internet";
 import { ApolloClientProvider } from "@/shared/apollo";
+import { NavigationLoader } from "@/shared/navigationStatus";
 // The folder, not the shared/components barrel: a Server Component would pull every component into the server graph.
 import { ToastProvider } from "@/shared/components/Toast";
 import { routing } from "@/shared/i18n";
@@ -60,6 +61,8 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[lo
                 <DeviceErrorGate>
                   <NoInternetGate>{children}</NoInternetGate>
                 </DeviceErrorGate>
+                {/* Once for every page: the signed-in pages and the sign-in pages show the loader while a link waits. */}
+                <NavigationLoader label={t("loading")} />
               </ToastProvider>
             </PreferencesProvider>
           </ApolloClientProvider>
