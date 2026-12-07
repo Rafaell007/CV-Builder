@@ -23,6 +23,7 @@ export * from "./MultiSelect";
 export * from "./NoInternetState";
 export * from "./OtpField";
 export * from "./PageHeader";
+export * from "./PageSkeleton";
 export * from "./PageState";
 export * from "./Pagination";
 export * from "./PasswordField";

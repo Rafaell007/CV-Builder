@@ -1,0 +1,142 @@
+/*
+ * Sizes measured on the Employees list in the running app (1440 and 768): header 56 with the breadcrumb at left 20,
+ * toolbar 56 with a 320 × 40 search field at left 20, table header 59 (58 and its line), rows 73 apart. The columns
+ * are the Employees columns in their real widths: avatar, First Name, Last Name, Email, Department, Position and the
+ * actions column (74 wide, 56 on tablet). Tablet shows no Department and no Position.
+ */
+.skeleton {
+  /* Fades in, so a fast response is over before it shows and a slow one does not flash (as PageState). */
+  animation: skeleton-fade-in 400ms ease-in both;
+}
+
+@keyframes skeleton-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.block {
+  display: block;
+  background: var(--color-surface);
+  animation: skeleton-pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes skeleton-pulse {
+  50% {
+    opacity: 0.5;
+  }
+}
+
+/* The height and the left gap of the PageHeader; the breadcrumb is a 24 high line at top 16. */
+.header {
+  box-sizing: border-box;
+  height: var(--space-14);
+  padding: var(--space-4) 0 0 20px;
+}
+
+.title {
+  width: 96px;
+  height: var(--space-6);
+  border-radius: var(--radius-small);
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  height: var(--space-14);
+  padding: 0 20px;
+}
+
+.search {
+  width: 100%;
+  max-width: 320px;
+  height: var(--space-10);
+  border-radius: var(--radius-pill);
+}
+
+/* One grid for the table header and every row, so the columns line up. */
+.line {
+  display: grid;
+  grid-template-columns: 101fr 175fr 174fr 240fr 207fr 219fr 74px;
+  align-items: center;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.headRow {
+  box-sizing: border-box;
+  height: 59px;
+}
+
+.row {
+  box-sizing: border-box;
+  height: 73px;
+}
+
+.cell {
+  padding: 0 var(--space-4);
+}
+
+.avatar {
+  width: var(--space-10);
+  height: var(--space-10);
+  border-radius: var(--radius-round);
+}
+
+.bar {
+  width: var(--bar-width, 70%);
+  height: var(--space-4);
+  border-radius: var(--radius-small);
+}
+
+.cell:nth-child(2) {
+  --bar-width: 70%;
+}
+
+.cell:nth-child(3) {
+  --bar-width: 65%;
+}
+
+.cell:nth-child(4) {
+  --bar-width: 85%;
+}
+
+.cell:nth-child(5) {
+  --bar-width: 70%;
+}
+
+.cell:nth-child(6) {
+  --bar-width: 60%;
+}
+
+/* The header labels are shorter than the texts under them, and every second row is a little shorter than the one above. */
+.headRow .bar {
+  width: calc(var(--bar-width, 70%) * 0.7);
+}
+
+.row:nth-child(even) .bar {
+  width: calc(var(--bar-width, 70%) * 0.8);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton,
+  .block {
+    animation: none;
+  }
+}
+
+/* Tablet (keep 1023.98px in sync with DESKTOP_MIN_WIDTH): the search field is 276 wide, Department and Position are not shown, the actions column is 56 wide. */
+@media (max-width: 1023.98px) {
+  .search {
+    max-width: 276px;
+  }
+
+  .line {
+    grid-template-columns: 94fr 161fr 160fr 191fr 56px;
+  }
+
+  .cell:nth-child(5),
+  .cell:nth-child(6) {
+    display: none;
+  }
+}
