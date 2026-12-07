@@ -9,4 +9,4 @@ Keeps the keyboard focus on the page after a client navigation.
 - Nothing moves when the focus goes to another element (a modal, the next field), or when the element is still shown (a click on an empty area).
 - `main[tabindex="-1"]` has no focus ring (`shared/styles/global.css`): the focus is only a starting point, not a control.
 
-Used by: `app/[locale]/(auth)/layout.tsx` and `app/[locale]/(app)/layout.tsx`, so the links inside a signed-in page (tabs, breadcrumbs) are covered too.
+Used by: `app/[locale]/(auth)/layout.tsx`. The signed-in pages have the same gap for links inside a page (tabs, breadcrumbs) and are not covered yet; the same component can go into the `(app)` layout.
