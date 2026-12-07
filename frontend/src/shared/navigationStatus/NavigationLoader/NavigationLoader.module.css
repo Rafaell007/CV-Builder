@@ -1,4 +1,4 @@
-/* Figma: the loader is in the middle of the screen, over the sidebar too, on the same dimmed layer as the modals. The layer takes the clicks, so a second click cannot start a second navigation. */
+/* Figma: the loader is in the middle of the screen, over the sidebar too, on the same dimmed layer as the modals. The layer takes the pointer clicks, so a second click cannot start a second navigation. The keyboard still reaches the page behind it. */
 .overlay {
   position: fixed;
   inset: 0;
