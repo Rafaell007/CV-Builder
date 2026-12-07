@@ -20,3 +20,8 @@ body {
   font: var(--text-body);
   letter-spacing: var(--text-body-ls);
 }
+
+/* `RestoreFocus` focuses the <main> after a navigation so the first Tab goes to the first control. It is a focus target, not a control: no ring. */
+main[tabindex="-1"]:focus {
+  outline: none;
+}
