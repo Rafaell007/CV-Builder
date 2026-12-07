@@ -2,4 +2,5 @@
 export { NavigationLoader } from "./NavigationLoader";
 export { NavigationPendingReporter } from "./NavigationPendingReporter";
 export { useNavigationPending } from "./useNavigationPending";
+export { useReportNavigationPending } from "./useReportNavigationPending";
 export { useTrackedNavigation } from "./useTrackedNavigation";

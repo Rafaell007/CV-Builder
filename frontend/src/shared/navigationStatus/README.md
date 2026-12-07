@@ -6,6 +6,7 @@ Tells the app that a navigation waits for its page, so the app can show the load
 
 - `NavigationPendingReporter`: place it inside a `Link`. It uses `useLinkStatus` and reports while that link is pending. The `Link` of `@/shared/i18n` already contains it, so every app link reports.
 - `useTrackedNavigation()`: for a navigation that is not a link (a click on a table row). `navigate(() => router.push(path))` runs it in a transition that counts as pending. It returns React's `startTransition`.
+- `useReportNavigationPending(pending)`: the base of the two above, for any other wait that ends in a page change. `useSignOut` uses it: Logout is a request followed by a full page load, and the old page stays on screen until the sign-in page arrives.
 - `useNavigationPending()`: `true` while any of them is pending. `NavigationLoader` reads it.
 - `store/`: the state for `useSyncExternalStore`. Each reporter has an id, so two navigations at once keep the loader until the last one ends. The server value is `false`.
 
