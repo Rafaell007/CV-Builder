@@ -9,4 +9,4 @@ Keeps the keyboard focus on the page after a client navigation.
 - Nothing moves when the focus goes to another element (a modal, the next field), or when the element is still shown (a click on an empty area).
 - `main[tabindex="-1"]` has no focus ring (`shared/styles/global.css`): the focus is only a starting point, not a control.
 
-Used by: `app/[locale]/(auth)/layout.tsx`. The signed-in pages have the same gap for links inside a page (tabs, breadcrumbs) and are not covered yet; the same component can go into the `(app)` layout.
+Used by: `app/[locale]/(auth)/layout.tsx`. Do not put it in the `(app)` layout as it is: there the sidebar comes before `<main>` in the DOM, so a focus on `<main>` sends the next Tab into the page and skips the sidebar (found in Safari after sign in). The signed-in pages have the same gap for links inside a page (tabs, breadcrumbs). A fix needs a different target for the focus, such as the start of the document, and a check by hand in Safari.
