@@ -213,10 +213,15 @@
   color: var(--color-input-disabled-text);
 }
 
-/* Browser autofill paints its own background and cannot be overridden with `background`. Delaying the background
-   transition keeps the field transparent, so it shows the surface under it (page or modal) like Figma. A cover
-   colour would not match the modal and would leave strips in the control's padding. */
+/* Browser autofill paints its own background and cannot be overridden with `background`. Two layers keep the field
+   looking like Figma:
+   1. Delaying the background transition keeps the field transparent, so it shows the surface under it. It works only
+      when the field already exists without autofill: after a client navigation (Back to sign in, the Sign in tab) the
+      form is inserted already autofilled, there is no earlier state to transition from, and the browser colour shows.
+   2. An inset shadow in the colour of the surface under the field covers that colour. --field-surface is the page
+      background; a modal sets its own (Modal.module.css). Field's padding is outside the input, so no strip shows. */
 .input:autofill {
   transition: background-color 0s 600000s;
   -webkit-text-fill-color: var(--color-text);
+  box-shadow: inset 0 0 0 100px var(--field-surface, var(--color-bg));
 }

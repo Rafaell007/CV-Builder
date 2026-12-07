@@ -4,7 +4,7 @@ The shared frame of TextField, PasswordField and Textarea: the bordered box, the
 
 - `Field`: renders the box around its children (the control, plus e.g. the password toggle), a Radix `Label` and the text below. The error replaces the helper text.
 - `useFieldIds`: ids for the label, helper and error, and `controlProps` (`id`, `aria-invalid`, `aria-describedby`) to spread onto the control.
-- `fieldInputClassName`: the shared look of the control itself (value text, disabled colour, autofill). Put it on the `<input>` / `<textarea>`.
+- `fieldInputClassName`: the shared look of the control itself (value text, disabled colour, autofill). Put it on the `<input>` / `<textarea>`. Autofill: the browser colour is kept off the field twice, by a delayed background transition and by an inset shadow in `--field-surface` (the page background; `Modal` sets the modal background). The transition alone fails when a form is inserted already autofilled, for example after a client navigation (Back to sign in); that showed as a blue-grey block on the sign-in fields. A new surface that holds fields (not the page, not a modal) must set `--field-surface`.
 
 States are CSS only, read from the control: focus, filled, `aria-invalid`, `disabled`. "Filled" uses `:placeholder-shown`, so **the control must have `placeholder=" "`**; the label plays the placeholder's role.
 

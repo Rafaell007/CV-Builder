@@ -24,6 +24,8 @@
   background: var(--color-modal-bg);
   color: var(--color-text);
   --color-select-label: var(--color-modal-field-label);
+  /* The surface under the fields, for the autofill cover of Field. */
+  --field-surface: var(--color-modal-bg);
 }
 
 /* Figma Create user (desktop): 860 wide; the tablet frame keeps 620 */
