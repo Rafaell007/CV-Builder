@@ -3,9 +3,11 @@
 import { Toast } from "radix-ui";
 import { useMemo, useRef, useState, type ReactNode } from "react";
 import { ToastContext, type ToastContextValue } from "../ToastContext";
+import { DURATION_BY_VARIANT } from "../toast.constants";
 import type { ToastContent, ToastEntry, ToastVariant } from "../Toast.types";
 import { addToast, closeToast, removeToast } from "../utils";
 import { ToastItem } from "./ToastItem";
+import { useToastTimers } from "./useToastTimers";
 import styles from "./ToastProvider.module.css";
 
 export interface ToastProviderProps {
@@ -22,12 +24,16 @@ export interface ToastProviderProps {
 export function ToastProvider({ closeLabel, label, viewportLabel, children }: ToastProviderProps) {
   const [toasts, setToasts] = useState<ToastEntry[]>([]);
   const nextId = useRef(0);
+  const startTimer = useToastTimers();
 
   const value = useMemo<ToastContextValue>(() => {
     const show = (variant: ToastVariant) => (content: ToastContent) => {
       nextId.current += 1;
       const toast: ToastEntry = { ...content, id: String(nextId.current), variant, open: true };
       setToasts((current) => addToast(current, toast));
+      startTimer(DURATION_BY_VARIANT[variant], () =>
+        setToasts((current) => closeToast(current, toast.id)),
+      );
     };
 
     return {
@@ -36,7 +42,7 @@ export function ToastProvider({ closeLabel, label, viewportLabel, children }: To
       warning: show("warning"),
       info: show("info"),
     };
-  }, []);
+  }, [startTimer]);
 
   function handleOpenChange(id: string, open: boolean) {
     if (!open) setToasts((current) => closeToast(current, id));
@@ -49,7 +55,7 @@ export function ToastProvider({ closeLabel, label, viewportLabel, children }: To
   return (
     <ToastContext value={value}>
       {children}
-      {/* Radix closes each toast after 5 s, paused on hover, focus and window blur.
+      {/* The provider closes each toast (`useToastTimers`); Radix only shows them and never times them.
           It is a sibling of the children, not their parent: the viewport updates the Radix provider
           after hydration, and a provider around the children makes React render the whole page twice
           while the server HTML is still streaming in (two copies of the page in the DOM for ~300 ms). */}
