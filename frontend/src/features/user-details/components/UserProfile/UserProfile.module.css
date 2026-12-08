@@ -34,8 +34,10 @@
   opacity: 0.5;
 }
 
-/* The loader of Figma over the avatar row. The layer has no background; it only takes the pointer clicks. */
+/* The loader of Figma over the avatar row. The layer has no background; it only takes the pointer clicks. With no dark
+   layer behind it, the ring track is a mid grey (the border colour), which shows in both themes. */
 .avatarLoader {
+  --loader-track: var(--color-border);
   position: absolute;
   inset: 0;
   z-index: 1;
