@@ -30,13 +30,11 @@ export function useCvLayout(cvId: string) {
   // Built once: the links keep `from`; the plain paths find the active tab (the pathname has no query).
   const links = toCvTabLinks(cvId, from);
   const tabs: TabItem[] = links.map(({ tab, href }) => ({ label: t(`tabs.${tab}`), href }));
-  const activeTab =
-    tabs[
-      Math.max(
-        0,
-        links.findIndex(({ path }) => isPathActive(path, pathname)),
-      )
-    ]!;
+  const activeIndex = Math.max(
+    0,
+    links.findIndex(({ path }) => isPathActive(path, pathname)),
+  );
+  const activeTab = tabs[activeIndex]!;
   // The tab links have `?from=...`, so the Tabs must get the current route with the same query.
   const activeTabHref = toActiveTabHref(pathname, from);
 
@@ -55,6 +53,7 @@ export function useCvLayout(cvId: string) {
     pathname: activeTabHref,
     breadcrumbs,
     title: activeTab.label,
+    previewOpen: links[activeIndex]!.tab === "preview",
     breadcrumbsLabel: common("common.breadcrumbs"),
     tabsLabel: t("tabs.label"),
     retry,

@@ -10,6 +10,11 @@
   padding: var(--space-6) var(--space-4) 0;
 }
 
+/* The width and the top space of the Preview tab, so the skeleton stands where the document will. */
+.previewLoading {
+  composes: page from "../CvPreview/CvPreview.module.css";
+}
+
 .link {
   margin-top: var(--space-6);
   color: inherit;

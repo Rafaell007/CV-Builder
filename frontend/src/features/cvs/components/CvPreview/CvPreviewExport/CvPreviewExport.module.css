@@ -13,6 +13,12 @@
   margin: 0 auto;
 }
 
+/* No preview data yet: the button is not shown, and it keeps its place, so nothing moves when it appears. Hidden
+   elements are out of the tab order and the accessibility tree. */
+.hidden {
+  visibility: hidden;
+}
+
 /* 160 × 40 in Figma. Two classes, so the height wins over the shared Button whatever order the stylesheets load in. */
 .toolbar .export {
   height: var(--space-10);

@@ -39,6 +39,7 @@ export const Desktop: Story = {
     await expect(await canvas.findByText("Rostislav Harlanov")).toBeVisible();
     await expect(canvas.getByRole("table", { name: "Professional skills" })).toBeVisible();
     await expect(canvas.getByText("SaaS Media Platform")).toBeVisible();
+    await expect(canvas.getByRole("button", { name: "EXPORT PDF" })).toBeEnabled();
   },
 };
 
@@ -65,6 +66,11 @@ export const Loading: Story = {
     const skeleton = await canvas.findByRole("status", { name: "Loading CV preview" });
     // The skeleton fades in, so it is not visible until the fade ends.
     await waitFor(() => expect(skeleton).toBeVisible());
+    // The EXPORT PDF button waits for the document: it is not shown, and it cannot be used.
+    // A hidden button has no accessible name, so it is found by its role: it is the only button of the tab.
+    const exportButton = canvas.getByRole("button", { hidden: true });
+    await expect(exportButton).not.toBeVisible();
+    await expect(exportButton).toBeDisabled();
   },
 };
 

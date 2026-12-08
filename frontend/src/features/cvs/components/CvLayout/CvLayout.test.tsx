@@ -42,6 +42,16 @@ describe("CvLayout", () => {
     expect(screen.queryByText("Tab page")).not.toBeInTheDocument();
   });
 
+  it("shows the skeleton of the CV document, not list rows, while the CV loads on the Preview tab", () => {
+    route.pathname = "/cvs/1/preview";
+    setup({ mocks: [cvMock(frontendCv)] });
+
+    const loading = screen.getByRole("status", { name: "Loading CV" });
+    // The list rows of PageState are plain divs; the CV skeleton has the bars of the document sections.
+    expect(loading.querySelectorAll("span").length).toBeGreaterThan(10);
+    expect(screen.getByRole("navigation", { name: "CV sections" })).toBeInTheDocument();
+  });
+
   it("shows the page and the breadcrumbs CVs, the CV name and the tab", async () => {
     setup({ mocks: [cvMock(frontendCv)] });
 

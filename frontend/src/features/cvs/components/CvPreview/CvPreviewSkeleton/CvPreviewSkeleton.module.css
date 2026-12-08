@@ -1,0 +1,87 @@
+/* The same layout as the document, so each bar sits where its section will be. The classes come from CvPreview. */
+.skeleton {
+  composes: document from "../CvPreview.module.css";
+  animation: fade-in 400ms ease-in both;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.overview {
+  composes: overview from "../CvPreview.module.css";
+}
+
+.aside {
+  composes: aside from "../CvPreview.module.css";
+}
+
+.main {
+  composes: main from "../CvPreview.module.css";
+}
+
+/* The vertical line of the document is red; here it is grey and pulses like the bars. Only the colour changes, so the
+   width (and its removal on mobile) stays the one of the document. The extra class wins over the composed rule. */
+.overview > .main {
+  border-left-color: var(--color-surface);
+  animation: pulse-line 1.4s ease-in-out infinite;
+}
+
+.section {
+  composes: section from "../CvPreview.module.css";
+}
+
+.block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.table {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+/* A grey text line. The surface colour is the one of the other skeletons (PageState). */
+.bar {
+  display: block;
+  height: var(--space-4);
+  border-radius: var(--radius-menu);
+  background: var(--color-surface);
+  animation: pulse 1.4s ease-in-out infinite;
+}
+
+/* The name and the section titles. */
+.tall {
+  height: var(--space-6);
+}
+
+/* The skeleton fades in, so a fast response is over before it shows and a slow one does not flash. */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.5;
+  }
+}
+
+@keyframes pulse-line {
+  50% {
+    border-left-color: color-mix(in srgb, var(--color-surface) 50%, transparent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton,
+  .overview > .main,
+  .bar {
+    animation: none;
+  }
+}
