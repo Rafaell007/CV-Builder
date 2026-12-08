@@ -1,6 +1,7 @@
-import { screen, within } from "@testing-library/react";
+import { screen, waitFor, within } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { renderWithProviders, type RenderWithProvidersOptions } from "@/shared/testing";
+import { meMock, userMock } from "@/features/user-details/user-details.mocks";
 import { frontendCv } from "../../cvs.mocks";
 import { cvCodeErrorMock, cvMock, cvNetworkErrorMock } from "../../useCv/cv.mocks";
 import { CvLayout } from "./CvLayout";
@@ -129,6 +130,66 @@ describe("CvLayout", () => {
         "/en/cvs/1/skills",
       );
     });
+  });
+
+  describe("as an Admin", () => {
+    const names = (items: HTMLElement[]) => items.map((item) => item.textContent);
+
+    it("starts the breadcrumbs with the employee that owns the CV and links to the profile", async () => {
+      route.pathname = "/cvs/1/skills";
+      setup({ mocks: [meMock("ADMIN"), cvMock(frontendCv), userMock("10")] });
+      await screen.findByText("Tab page");
+
+      expect(
+        await within(breadcrumbs()).findByRole("link", { name: "Emma Employee" }),
+      ).toHaveAttribute("href", "/en/users/10/profile");
+      expect(names(within(breadcrumbs()).getAllByRole("listitem"))).toEqual([
+        "Emma Employee",
+        "CVs",
+        "Frontend Developer",
+        "Skills",
+      ]);
+    });
+
+    it("shows a placeholder for the employee name while the page loads, then the name", async () => {
+      setup({ mocks: [meMock("ADMIN"), { ...cvMock(frontendCv), delay: 50 }, userMock("10")] });
+
+      // The role arrives first. Then the first item has no text: a pulsing bar (aria-hidden) stands in for the name.
+      await waitFor(() => {
+        const first = within(breadcrumbs()).getAllByRole("listitem")[0]!;
+        expect(first.querySelector("[aria-hidden='true']")).not.toBeNull();
+      });
+      expect(within(breadcrumbs()).getAllByRole("listitem")[0]).not.toHaveTextContent(/\S/);
+
+      expect(
+        await within(breadcrumbs()).findByRole("link", { name: "Emma Employee" }),
+      ).toBeInTheDocument();
+    });
+
+    it("shows no placeholder when the CV is not found", async () => {
+      setup({ mocks: [meMock("ADMIN"), cvCodeErrorMock(frontendCv.id, "NOT_FOUND")] });
+      await screen.findByRole("alert");
+
+      expect(names(within(breadcrumbs()).getAllByRole("listitem"))).toEqual(["CVs", "Details"]);
+    });
+
+    it("keeps the short breadcrumbs when the employee cannot be loaded", async () => {
+      setup({ mocks: [meMock("ADMIN"), cvMock(frontendCv)] });
+      await screen.findByText("Tab page");
+
+      expect(names(within(breadcrumbs()).getAllByRole("listitem"))).toEqual([
+        "CVs",
+        "Frontend Developer",
+        "Details",
+      ]);
+    });
+  });
+
+  it("does not show the employee to a user that is not an Admin", async () => {
+    setup({ mocks: [meMock("USER"), cvMock(frontendCv), userMock("10")] });
+    await screen.findByText("Tab page");
+
+    expect(within(breadcrumbs()).queryByText("Emma Employee")).not.toBeInTheDocument();
   });
 
   it("marks the tab of the route and names it in the breadcrumbs", async () => {

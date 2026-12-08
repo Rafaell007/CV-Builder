@@ -66,4 +66,18 @@ describe("Breadcrumbs", () => {
 
     expect(screen.getByRole("navigation", { name: "Okruszki" })).toBeInTheDocument();
   });
+
+  it("shows a placeholder, not the label, for an item that is loading", () => {
+    renderWithProviders(
+      <Breadcrumbs
+        items={[{ label: "", loading: true }, { label: "CVs", href: "/cvs" }, { label: "Skills" }]}
+        label="Breadcrumbs"
+      />,
+    );
+
+    const items = screen.getAllByRole("listitem");
+    expect(items).toHaveLength(3);
+    expect(items[0]).not.toHaveTextContent(/\S/);
+    expect(screen.getByRole("link", { name: "CVs" })).toBeInTheDocument();
+  });
 });

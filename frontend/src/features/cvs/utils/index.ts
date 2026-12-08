@@ -8,6 +8,7 @@ export {
   toCvTabPath,
   toScopeUserId,
   toUserCvsPath,
+  toUserProfilePath,
   withScope,
   type CvTabLink,
 } from "./cvs.utils";
