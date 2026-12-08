@@ -29,7 +29,7 @@ export function UserProfile({ userId }: UserProfileProps) {
 
   return (
     <section className={styles.profile} aria-labelledby={nameId}>
-      <div className={styles.avatarRow}>
+      <div className={`${styles.avatarRow} ${avatar.busy ? styles.avatarRowBusy : ""}`}>
         <ProfileAvatar
           name={name}
           src={avatarUrl}
