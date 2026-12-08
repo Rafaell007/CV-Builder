@@ -1,4 +1,4 @@
-import { screen, waitFor, within } from "@testing-library/react";
+import { act, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { renderWithProviders } from "@/shared/testing";
 import type { ToastContent, ToastVariant } from "../Toast.types";
@@ -100,6 +100,92 @@ describe("ToastProvider", () => {
     await vi.advanceTimersByTimeAsync(5000);
 
     await waitFor(() => expect(shownToasts()).toHaveLength(0));
+  });
+
+  // The toast must not wait for the user: the 5 s count from the moment it is shown (KAN: toasts hanging).
+  describe("closes a toast 5 seconds after it was shown, whatever the user does", () => {
+    async function showFirst() {
+      vi.useFakeTimers({ shouldAdvanceTime: true });
+      const view = renderToasts([
+        { variant: "success", title: "First" },
+        { variant: "success", title: "Second" },
+      ]);
+      await view.user.click(screen.getByRole("button", { name: "Show First" }));
+      return view;
+    }
+
+    it("when a second toast is shown 3 seconds later", async () => {
+      const { user } = await showFirst();
+      await vi.advanceTimersByTimeAsync(3000);
+      await user.click(screen.getByRole("button", { name: "Show Second" }));
+
+      await vi.advanceTimersByTimeAsync(2100);
+
+      await waitFor(() =>
+        expect(shownToasts().map((toast) => toast.textContent)).toEqual([
+          expect.stringContaining("Second"),
+        ]),
+      );
+    });
+
+    it("when the pointer rests on the toasts for a while and then leaves", async () => {
+      const { user } = await showFirst();
+      await user.hover(within(toastArea()).getByRole("listitem"));
+      await vi.advanceTimersByTimeAsync(1000);
+      await user.unhover(within(toastArea()).getByRole("listitem"));
+
+      await vi.advanceTimersByTimeAsync(4100);
+
+      await waitFor(() => expect(shownToasts()).toHaveLength(0));
+    });
+
+    it("when the window loses focus and gets it back", async () => {
+      await showFirst();
+      act(() => void window.dispatchEvent(new Event("blur")));
+      await vi.advanceTimersByTimeAsync(1000);
+      act(() => void window.dispatchEvent(new Event("focus")));
+
+      await vi.advanceTimersByTimeAsync(4100);
+
+      await waitFor(() => expect(shownToasts()).toHaveLength(0));
+    });
+
+    it("when the user clicks somewhere in the page", async () => {
+      const { user } = await showFirst();
+      await vi.advanceTimersByTimeAsync(1000);
+      await user.click(document.body);
+
+      await vi.advanceTimersByTimeAsync(4100);
+
+      await waitFor(() => expect(shownToasts()).toHaveLength(0));
+    });
+
+    it("when the pointer stays on the toasts", async () => {
+      const { user } = await showFirst();
+      await user.hover(within(toastArea()).getByRole("listitem"));
+
+      await vi.advanceTimersByTimeAsync(5100);
+
+      await waitFor(() => expect(shownToasts()).toHaveLength(0));
+    });
+
+    it("when the focus is inside the toasts", async () => {
+      const { user } = await showFirst();
+      await user.keyboard("[F8]");
+
+      await vi.advanceTimersByTimeAsync(5100);
+
+      await waitFor(() => expect(shownToasts()).toHaveLength(0));
+    });
+
+    it("when the window never gets its focus back", async () => {
+      await showFirst();
+      act(() => void window.dispatchEvent(new Event("blur")));
+
+      await vi.advanceTimersByTimeAsync(5100);
+
+      await waitFor(() => expect(shownToasts()).toHaveLength(0));
+    });
   });
 
   // WCAG 2.2.1 (timing adjustable): an error the user has to act on must not vanish on its own.
