@@ -142,7 +142,7 @@ describe("CvLayout", () => {
 
       expect(
         await within(breadcrumbs()).findByRole("link", { name: "Emma Employee" }),
-      ).toHaveAttribute("href", "/en/users/10");
+      ).toHaveAttribute("href", "/en/users/10/profile");
       expect(names(within(breadcrumbs()).getAllByRole("listitem"))).toEqual([
         "Emma Employee",
         "CVs",

@@ -10,6 +10,7 @@ import {
   toCvTabPath,
   toScopeUserId,
   toUserCvsPath,
+  toUserProfilePath,
   withScope,
 } from "./cvs.utils";
 
@@ -166,5 +167,11 @@ describe("toActiveTabHref", () => {
     expect(toActiveTabHref("/cvs/12/skills", "/users/10/cvs")).toBe(
       toCvTabLinks("12", "/users/10/cvs")[1]!.href,
     );
+  });
+});
+
+describe("toUserProfilePath", () => {
+  it("gives the route of the Profile tab of the employee", () => {
+    expect(toUserProfilePath("10")).toBe("/users/10/profile");
   });
 });

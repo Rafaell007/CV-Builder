@@ -36,6 +36,11 @@ export function toCvTabPath(cvId: string, tab: CvTab, from?: string): string {
   return from === undefined ? path : `${path}?${new URLSearchParams({ from })}`;
 }
 
+/** The Profile tab of an employee: the first page of the user. `/users/{id}` alone has no page. */
+export function toUserProfilePath(userId: string): string {
+  return `/users/${userId}/profile`;
+}
+
 /** The User CVs tab of an employee: the page that a CV opened from it returns to. */
 export function toUserCvsPath(userId: string): string {
   return `/users/${userId}/cvs`;

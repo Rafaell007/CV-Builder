@@ -9,7 +9,7 @@ import { UserDocument } from "@/shared/graphql";
 import { usePathname } from "@/shared/i18n";
 import { getUserDisplayName, isPathActive } from "@/shared/utils";
 import { useCv } from "../../useCv";
-import { toActiveTabHref, toCvReturnPath, toCvTabLinks } from "../../utils";
+import { toActiveTabHref, toCvReturnPath, toCvTabLinks, toUserProfilePath } from "../../utils";
 
 /** What the shell shows in place of the tab page: the page itself, a loading state or one of the failures. */
 export type CvLayoutView = "ready" | "loading" | "notFound" | "forbidden" | "failed";
@@ -58,7 +58,7 @@ export function useCvLayout(cvId: string) {
   const ownerCrumb: BreadcrumbItem[] = !isAdmin
     ? []
     : owner
-      ? [{ label: getUserDisplayName(owner), href: `/users/${owner.id}` }]
+      ? [{ label: getUserDisplayName(owner), href: toUserProfilePath(owner.id) }]
       : view === "loading" || ownerLoading
         ? [{ label: "", loading: true }]
         : [];
