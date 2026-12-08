@@ -20,6 +20,8 @@ export interface ProfileFormProps {
   canEdit: boolean;
   /** The owner, email not verified yet (`canVerifyEmail`): VERIFY EMAIL shows left of UPDATE. */
   canVerifyEmail?: boolean;
+  /** True while an avatar upload or removal runs: UPDATE is disabled until it ends. */
+  avatarBusy?: boolean;
 }
 
 /**
@@ -27,7 +29,12 @@ export interface ProfileFormProps {
  * below 1024px (Figma tablet). Read-only fields stay focusable (keyboard access), unlike disabled ones. The Department
  * and Position options were preloaded on the server by the page (PLAN D6), so the browser sends no request for them.
  */
-export function ProfileForm({ user, canEdit, canVerifyEmail = false }: ProfileFormProps) {
+export function ProfileForm({
+  user,
+  canEdit,
+  canVerifyEmail = false,
+  avatarBusy = false,
+}: ProfileFormProps) {
   const t = useTranslations("userDetails.profile.form");
   const tVerify = useTranslations("userDetails.profile.verifyEmail");
   const verifyEmail = useVerifyEmailRequest();
@@ -123,8 +130,8 @@ export function ProfileForm({ user, canEdit, canVerifyEmail = false }: ProfileFo
                 {tVerify("button")}
               </Button>
             )}
-            {/* Disabled until a value really changes (spaces around a name do not count). */}
-            <Button type="submit" disabled={!hasChanged} loading={pending}>
+            {/* Disabled until a value really changes (spaces around a name do not count), and while the avatar loads. */}
+            <Button type="submit" disabled={!hasChanged || avatarBusy} loading={pending}>
               {t("update")}
             </Button>
           </div>
