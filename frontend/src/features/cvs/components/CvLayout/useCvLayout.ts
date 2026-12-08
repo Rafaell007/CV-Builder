@@ -17,7 +17,7 @@ export type CvLayoutView = "ready" | "loading" | "notFound" | "forbidden" | "fai
 /**
  * The state of the CV shell (the part that all tabs of a CV share): loads the CV, decides what to show and
  * builds the tabs and the breadcrumbs `CVs › {CV name} › {tab}`. For an Admin they start with the owner of the CV:
- * `Employees › {employee name} › CVs › {CV name} › {tab}`, so the Admin sees whose CV it is and can go back to the
+ * `{employee name} › CVs › {CV name} › {tab}`, so the Admin sees whose CV it is and can go back to the
  * profile in one click. The employee is read with the `user` query; while it loads or when it fails, the short
  * breadcrumbs stay. The tab page is shown only when the backend
  * returned the CV, so a direct link to another tab cannot get around the access check.
@@ -55,12 +55,7 @@ export function useCvLayout(cvId: string) {
   const view: CvLayoutView = cv ? "ready" : loading || failure === undefined ? "loading" : failure;
 
   const breadcrumbs: BreadcrumbItem[] = [
-    ...(isAdmin && owner
-      ? [
-          { label: common("appShell.nav.employees"), href: "/users" },
-          { label: getUserDisplayName(owner), href: `/users/${owner.id}` },
-        ]
-      : []),
+    ...(isAdmin && owner ? [{ label: getUserDisplayName(owner), href: `/users/${owner.id}` }] : []),
     { label: common("appShell.nav.cvs"), href: from ?? "/cvs" },
     ...(cv ? [{ label: cv.name, highlighted: true }] : []),
     { label: activeTab.label },

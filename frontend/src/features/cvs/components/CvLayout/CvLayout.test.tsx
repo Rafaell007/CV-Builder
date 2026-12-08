@@ -144,16 +144,11 @@ describe("CvLayout", () => {
         await within(breadcrumbs()).findByRole("link", { name: "Emma Employee" }),
       ).toHaveAttribute("href", "/en/users/10");
       expect(names(within(breadcrumbs()).getAllByRole("listitem"))).toEqual([
-        "Employees",
         "Emma Employee",
         "CVs",
         "Frontend Developer",
         "Skills",
       ]);
-      expect(within(breadcrumbs()).getByRole("link", { name: "Employees" })).toHaveAttribute(
-        "href",
-        "/en/users",
-      );
     });
 
     it("keeps the short breadcrumbs when the employee cannot be loaded", async () => {
@@ -173,7 +168,6 @@ describe("CvLayout", () => {
     await screen.findByText("Tab page");
 
     expect(within(breadcrumbs()).queryByText("Emma Employee")).not.toBeInTheDocument();
-    expect(within(breadcrumbs()).queryByText("Employees")).not.toBeInTheDocument();
   });
 
   it("marks the tab of the route and names it in the breadcrumbs", async () => {
