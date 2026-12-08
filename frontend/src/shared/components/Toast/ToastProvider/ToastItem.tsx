@@ -1,14 +1,14 @@
 import { Toast } from "radix-ui";
 import type { AnimationEvent } from "react";
 import { CloseButton } from "../../CloseButton";
-import { ANNOUNCEMENT_BY_VARIANT, DURATION_BY_VARIANT } from "../toast.constants";
+import { ANNOUNCEMENT_BY_VARIANT } from "../toast.constants";
 import type { ToastContent, ToastVariant } from "../Toast.types";
 import styles from "./ToastItem.module.css";
 
 export interface ToastItemProps extends ToastContent {
   variant: ToastVariant;
   open: boolean;
-  /** Called with `false` by the close button, Escape, a swipe and the timer. */
+  /** Called with `false` by the close button, Escape and a swipe. */
   onOpenChange: (open: boolean) => void;
   /** Called when the exit animation has ended, so the toast can leave the list. */
   onExitComplete: () => void;
@@ -38,7 +38,8 @@ export function ToastItem({
       open={open}
       onOpenChange={onOpenChange}
       type={ANNOUNCEMENT_BY_VARIANT[variant]}
-      duration={DURATION_BY_VARIANT[variant]}
+      // Radix pauses its timer on hover, focus and window blur, so the provider times the toast instead.
+      duration={Infinity}
       onAnimationEnd={handleAnimationEnd}
       className={`${styles.toast} ${styles[variant]}`}
     >

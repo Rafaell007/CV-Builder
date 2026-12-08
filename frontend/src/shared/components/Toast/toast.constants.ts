@@ -4,8 +4,8 @@ import type { ToastVariant } from "./Toast.types";
 export const MAX_VISIBLE_TOASTS = 3;
 
 /**
- * How long a toast stays open, in ms. Errors stay until the user closes them (WCAG 2.2.1, timing adjustable):
- * the user has to read them and often act. The others close after Radix's default 5 s.
+ * How long a toast stays open, in ms, counted from the moment it is shown. Errors stay until the user closes them
+ * (WCAG 2.2.1, timing adjustable): the user has to read them and often act. The others close after 5 s.
  */
 export const DURATION_BY_VARIANT = {
   success: 5000,
