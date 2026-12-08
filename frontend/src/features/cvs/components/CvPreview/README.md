@@ -17,7 +17,7 @@ The document sections (KAN-158) are presentational: props in, JSX out. No data f
 
 ## CvPreviewSkeleton
 
-`CvPreviewSkeleton({ label })`: the loading state. Grey pulsing bars in the places of the CV sections: name and position, the two columns, the projects and the skills table. It reuses the layout classes of the document (`composes` from `CvPreview.module.css`), so the bars follow the same widths, columns and gaps, also on tablet and mobile. The bars are only a hint of text lines; they hold no data. It fades in after 400ms, as the `PageState` skeleton does. Change it when a section of the document is added or moved.
+`CvPreviewSkeleton({ label })`: the loading state. Grey pulsing bars in the places of the CV sections: name and position, the two columns, the projects and the skills table. It reuses the layout classes of the document (`composes` from `CvPreview.module.css`), so the bars follow the same widths, columns and gaps, also on tablet and mobile. The bars are only a hint of text lines; they hold no data. It fades in after 400ms, as the `PageState` skeleton does. Change it when a section of the document is added or moved. `CvPreview` shows it while the preview loads, and `CvLayout` shows it while the CV itself loads on the Preview tab, so the page has one loading state, not the list rows first.
 
 ## CvPreviewExport (S7.6, KAN-119)
 
