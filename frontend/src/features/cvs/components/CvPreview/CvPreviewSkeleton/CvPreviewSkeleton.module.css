@@ -22,6 +22,13 @@
   composes: main from "../CvPreview.module.css";
 }
 
+/* The vertical line of the document is red; here it is grey and pulses like the bars. Only the colour changes, so the
+   width (and its removal on mobile) stays the one of the document. The extra class wins over the composed rule. */
+.overview > .main {
+  border-left-color: var(--color-surface);
+  animation: pulse-line 1.4s ease-in-out infinite;
+}
+
 .section {
   composes: section from "../CvPreview.module.css";
 }
@@ -65,8 +72,15 @@
   }
 }
 
+@keyframes pulse-line {
+  50% {
+    border-left-color: color-mix(in srgb, var(--color-surface) 50%, transparent);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .skeleton,
+  .overview > .main,
   .bar {
     animation: none;
   }
