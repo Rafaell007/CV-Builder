@@ -1,6 +1,6 @@
-﻿import { act, screen } from "@testing-library/react";
+﻿import { act, fireEvent, screen, waitFor } from "@testing-library/react";
 import { Suspense } from "react";
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { renderWithProviders } from "@/shared/testing";
 import {
   departmentOptionsMock,
@@ -166,5 +166,37 @@ describe("UserProfile", () => {
 
     expect(await screen.findByRole("button", { name: "Update" })).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Verify email" })).not.toBeInTheDocument();
+  });
+
+  describe("while an avatar upload runs", () => {
+    afterEach(() => vi.unstubAllGlobals());
+
+    it("covers the avatar row with the loader and disables UPDATE until the upload ends", async () => {
+      let finish: (response: Response) => void = () => undefined;
+      vi.stubGlobal(
+        "fetch",
+        vi.fn(() => new Promise<Response>((resolve) => (finish = resolve))),
+      );
+      await setup(userMock("10"), "en", "ADMIN");
+      fireEvent.change(await screen.findByRole("textbox", { name: /First Name/ }), {
+        target: { value: "Changed" },
+      });
+      const update = screen.getByRole("button", { name: "Update" });
+      expect(update).toBeEnabled();
+
+      fireEvent.change(screen.getByLabelText("Upload avatar image"), {
+        target: { files: [new File([new Uint8Array(10)], "photo.png", { type: "image/png" })] },
+      });
+
+      expect(await screen.findByRole("status", { name: "Updating avatar" })).toBeInTheDocument();
+      expect(update).toBeDisabled();
+
+      await act(async () => finish(new Response(null, { status: 400 })));
+
+      await waitFor(() =>
+        expect(screen.queryByRole("status", { name: "Updating avatar" })).not.toBeInTheDocument(),
+      );
+      expect(update).toBeEnabled();
+    });
   });
 });

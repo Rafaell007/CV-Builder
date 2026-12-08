@@ -17,6 +17,7 @@
  * 792: 71px. The upload group's top is the avatar's top + 28.
  */
 .avatarRow {
+  position: relative;
   display: flex;
   align-items: flex-start;
   justify-content: center;
@@ -26,6 +27,22 @@
 
 .upload {
   margin-top: 28px;
+}
+
+/* While an upload or a removal runs: the avatar and the upload control are half opaque, with no layer behind the loader. */
+.avatarRowBusy > :not(.avatarLoader) {
+  opacity: 0.5;
+}
+
+/* The loader of Figma over the avatar row. The layer has no background; it only takes the pointer clicks. With no dark
+   layer behind it, the ring track is a mid grey (the border colour), which shows in both themes. */
+.avatarLoader {
+  --loader-track: var(--color-border);
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: grid;
+  place-items: center;
 }
 
 /* 768 › USER PROFILE: avatar right edge 334 → hint 359 (the group's left edge): 25px; group top = avatar top + 27. */

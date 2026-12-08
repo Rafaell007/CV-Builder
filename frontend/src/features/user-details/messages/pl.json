@@ -14,6 +14,7 @@
       "remove": "Usuń awatar",
       "uploaded": "Awatar zaktualizowany",
       "removed": "Awatar usunięty",
+      "loading": "Aktualizowanie awatara",
       "errors": {
         "uploadFailed": "Nie udało się przesłać awatara",
         "removeFailed": "Nie udało się usunąć awatara",
