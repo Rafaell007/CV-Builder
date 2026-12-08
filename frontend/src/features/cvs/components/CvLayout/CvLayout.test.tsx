@@ -1,4 +1,4 @@
-import { screen, within } from "@testing-library/react";
+import { screen, waitFor, within } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { renderWithProviders, type RenderWithProvidersOptions } from "@/shared/testing";
 import { meMock, userMock } from "@/features/user-details/user-details.mocks";
@@ -149,6 +149,28 @@ describe("CvLayout", () => {
         "Frontend Developer",
         "Skills",
       ]);
+    });
+
+    it("shows a placeholder for the employee name while the page loads, then the name", async () => {
+      setup({ mocks: [meMock("ADMIN"), { ...cvMock(frontendCv), delay: 50 }, userMock("10")] });
+
+      // The role arrives first. Then the first item has no text: a pulsing bar (aria-hidden) stands in for the name.
+      await waitFor(() => {
+        const first = within(breadcrumbs()).getAllByRole("listitem")[0]!;
+        expect(first.querySelector("[aria-hidden='true']")).not.toBeNull();
+      });
+      expect(within(breadcrumbs()).getAllByRole("listitem")[0]).not.toHaveTextContent(/\S/);
+
+      expect(
+        await within(breadcrumbs()).findByRole("link", { name: "Emma Employee" }),
+      ).toBeInTheDocument();
+    });
+
+    it("shows no placeholder when the CV is not found", async () => {
+      setup({ mocks: [meMock("ADMIN"), cvCodeErrorMock(frontendCv.id, "NOT_FOUND")] });
+      await screen.findByRole("alert");
+
+      expect(names(within(breadcrumbs()).getAllByRole("listitem"))).toEqual(["CVs", "Details"]);
     });
 
     it("keeps the short breadcrumbs when the employee cannot be loaded", async () => {

@@ -18,9 +18,9 @@ export type CvLayoutView = "ready" | "loading" | "notFound" | "forbidden" | "fai
  * The state of the CV shell (the part that all tabs of a CV share): loads the CV, decides what to show and
  * builds the tabs and the breadcrumbs `CVs › {CV name} › {tab}`. For an Admin they start with the owner of the CV:
  * `{employee name} › CVs › {CV name} › {tab}`, so the Admin sees whose CV it is and can go back to the
- * profile in one click. The employee is read with the `user` query; while it loads or when it fails, the short
- * breadcrumbs stay. The tab page is shown only when the backend
- * returned the CV, so a direct link to another tab cannot get around the access check.
+ * profile in one click. The employee is read with the `user` query. While the CV or the employee loads, a pulsing
+ * placeholder takes the place of the name; when a request fails, the short breadcrumbs stay. The tab page is shown
+ * only when the backend returned the CV, so a direct link to another tab cannot get around the access check.
  * The name is left out of the breadcrumbs while the CV loads and after a failure: nothing is shown that the
  * backend did not give to this user.
  */
@@ -31,7 +31,7 @@ export function useCvLayout(cvId: string) {
   const { cv, loading, failure, retry } = useCv(cvId);
   const { isAdmin } = useCurrentUser();
   // The same query and cache entry as the User Details layout, so an Admin who came from the profile has the name.
-  const { data: ownerData } = useQuery(UserDocument, {
+  const { data: ownerData, loading: ownerLoading } = useQuery(UserDocument, {
     variables: { id: cv?.userId ?? "" },
     skip: !isAdmin || !cv,
   });
@@ -54,8 +54,17 @@ export function useCvLayout(cvId: string) {
   // Data first: a refresh in the background must not replace a page that is already shown.
   const view: CvLayoutView = cv ? "ready" : loading || failure === undefined ? "loading" : failure;
 
+  // Only an Admin sees the owner. A failed request shows nothing, so the short breadcrumbs stay.
+  const ownerCrumb: BreadcrumbItem[] = !isAdmin
+    ? []
+    : owner
+      ? [{ label: getUserDisplayName(owner), href: `/users/${owner.id}` }]
+      : view === "loading" || ownerLoading
+        ? [{ label: "", loading: true }]
+        : [];
+
   const breadcrumbs: BreadcrumbItem[] = [
-    ...(isAdmin && owner ? [{ label: getUserDisplayName(owner), href: `/users/${owner.id}` }] : []),
+    ...ownerCrumb,
     { label: common("appShell.nav.cvs"), href: from ?? "/cvs" },
     ...(cv ? [{ label: cv.name, highlighted: true }] : []),
     { label: activeTab.label },
