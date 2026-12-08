@@ -11,6 +11,7 @@ import { CvPreviewGeneral } from "./CvPreviewGeneral";
 import { CvPreviewHeader } from "./CvPreviewHeader";
 import { CvPreviewProjects } from "./CvPreviewProjects";
 import { CvPreviewSkills } from "./CvPreviewSkills";
+import { CvPreviewSkeleton } from "./CvPreviewSkeleton";
 import { CvPreviewSkillsTable } from "./CvPreviewSkillsTable";
 import { CvPreviewSummary } from "./CvPreviewSummary";
 
@@ -22,7 +23,7 @@ export interface CvPreviewProps {
  * The content of the Preview tab (PLAN S7.5, KAN-160): the CV as a printable document, with the loading, error
  * (Retry), and unauthorized states. All data comes from the backend, which also decides who may see the CV.
  * The page `h1` (the CV name) is in `CvLayout`, so the document starts with `h2` headings. Above the document is the
- * EXPORT PDF action (S7.6, KAN-119), disabled while there is no preview data. The export (`useExportCvPdf`) runs
+ * EXPORT PDF action (S7.6, KAN-119), hidden and disabled while there is no preview data. The export (`useExportCvPdf`) runs
  * here, in the container, and `CvPreviewExport` only gets its state as props.
  */
 export function CvPreview({ cvId }: CvPreviewProps) {
@@ -31,13 +32,12 @@ export function CvPreview({ cvId }: CvPreviewProps) {
   const { exporting, exportPdf } = useExportCvPdf(cvId);
 
   const stateLabels: Partial<PageStateLabels> = {
-    loading: t("states.loading"),
     error: t("states.error"),
     retry: t("states.retry"),
   };
 
   function content(): ReactNode {
-    if (loading && !preview) return <PageState kind="loading" labels={stateLabels} />;
+    if (loading && !preview) return <CvPreviewSkeleton label={t("states.loading")} />;
     // No Retry here: the CV is missing or not allowed, and asking again gives the same answer. No CV data is shown.
     if (unauthorized) {
       return <PageState kind="error" labels={{ error: t("states.unauthorized") }} />;
@@ -73,7 +73,7 @@ export function CvPreview({ cvId }: CvPreviewProps) {
     );
   }
 
-  // EXPORT PDF is on the page in every state, and disabled until the preview data is there (AC-26, AC-48).
+  // EXPORT PDF is in the page in every state, but it shows and works only when the preview data is there (AC-26, AC-48).
   return (
     <div className={styles.page}>
       <CvPreviewExport
