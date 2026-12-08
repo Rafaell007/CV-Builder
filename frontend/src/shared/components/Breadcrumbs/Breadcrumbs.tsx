@@ -9,6 +9,8 @@ export interface BreadcrumbItem {
   href?: string;
   /** Shows the item in red, for example the user in Employees › User › Profile. */
   highlighted?: boolean;
+  /** The label is not known yet: a pulsing bar of the size of a name takes its place, and `label` is not shown. */
+  loading?: boolean;
   /** Decorative icon before the label (24×24). */
   icon?: ReactNode;
 }
@@ -41,7 +43,9 @@ export function Breadcrumbs({ items, label }: BreadcrumbsProps) {
               {index > 0 && (
                 <ChevronRightIcon className={styles.separator} width={20} height={20} />
               )}
-              {isCurrent || !item.href ? (
+              {item.loading ? (
+                <span className={styles.placeholder} aria-hidden="true" />
+              ) : isCurrent || !item.href ? (
                 <span className={className} aria-current={isCurrent ? "page" : undefined}>
                   {content}
                 </span>

@@ -57,3 +57,25 @@
   outline: 2px solid var(--color-focus-ring);
   outline-offset: 2px;
 }
+
+/* The size of a name, so the items after it do not move when the name arrives. */
+.placeholder {
+  width: 120px;
+  height: var(--space-4);
+  border-radius: var(--radius-small);
+  background: var(--color-surface);
+  /* The same pulse as the skeleton rows of the list pages (PageState). */
+  animation: pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.5;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .placeholder {
+    animation: none;
+  }
+}
