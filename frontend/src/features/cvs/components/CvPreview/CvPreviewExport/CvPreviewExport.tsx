@@ -5,7 +5,7 @@ import { Button } from "@/shared/components";
 import styles from "./CvPreviewExport.module.css";
 
 export interface CvPreviewExportProps {
-  /** True while the preview data is missing (loading, failed, no access): no PDF is made from incomplete data. */
+  /** True while the preview data is missing (loading, failed, no access): no PDF is made from incomplete data. The button is also not shown then. */
   disabled: boolean;
   /** The PDF is being made. The button shows its spinner. */
   exporting: boolean;
@@ -14,15 +14,16 @@ export interface CvPreviewExportProps {
 }
 
 /**
- * The EXPORT PDF action of the Preview tab (S7.6, AC-20, AC-26 to AC-28). The button is disabled without preview
- * data and shows a spinner while the PDF is made. A hidden status text tells screen readers about the running export.
+ * The EXPORT PDF action of the Preview tab (S7.6, AC-20, AC-26 to AC-28). Without preview data the button is hidden
+ * and disabled (one flag, so it is never visible and disabled, or hidden and usable). It shows a spinner while the PDF
+ * is made. A hidden status text tells screen readers about the running export.
  * The export itself (`useExportCvPdf`) runs in `CvPreview`; this component only shows its state.
  */
 export function CvPreviewExport({ disabled, exporting, onExport }: CvPreviewExportProps) {
   const t = useTranslations("cvs.preview.export");
 
   return (
-    <div className={styles.toolbar}>
+    <div className={`${styles.toolbar} ${disabled ? styles.hidden : ""}`}>
       <Button
         variant="text"
         className={styles.export}

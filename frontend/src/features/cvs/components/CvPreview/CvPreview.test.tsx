@@ -49,15 +49,18 @@ describe("CvPreview", () => {
     expect(screen.getByRole("button", { name: "EXPORT PDF" })).toBeEnabled();
   });
 
-  it("disables EXPORT PDF while loading, after an error and without access (AC-26, AC-48)", async () => {
+  it("hides and disables EXPORT PDF while loading and after an error, and shows it once loaded (AC-26, AC-48)", async () => {
+    // The button is hidden by CSS, which jsdom does not load: `CvPreview.stories.tsx` checks it in a real browser.
+    const exportButton = { name: "EXPORT PDF" };
     const loading = renderWithProviders(<CvPreview cvId={CV_ID} />, { mocks: [cvPreviewMock()] });
-    expect(screen.getByRole("button", { name: "EXPORT PDF" })).toBeDisabled();
+    expect(screen.getByRole("button", exportButton)).toBeDisabled();
     await screen.findByText("Anna Kowalska");
+    expect(screen.getByRole("button", { name: "EXPORT PDF" })).toBeEnabled();
     loading.unmount();
 
     renderWithProviders(<CvPreview cvId={CV_ID} />, { mocks: [cvPreviewErrorMock(CV_ID)] });
     await screen.findByText("Failed to load CV preview");
-    expect(screen.getByRole("button", { name: "EXPORT PDF" })).toBeDisabled();
+    expect(screen.getByRole("button", exportButton)).toBeDisabled();
   });
 
   it("shows the error and loads again after Retry (AC-46)", async () => {
