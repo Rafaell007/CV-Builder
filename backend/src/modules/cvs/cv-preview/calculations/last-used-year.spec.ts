@@ -30,6 +30,15 @@ describe("lastUsedYear", () => {
     expect(lastUsedYear("react", [projectUsing(["react"], null)], NOW)).toBe(2026);
   });
 
+  it("gives the current year when the end date is in the future", () => {
+    expect(lastUsedYear("react", [projectUsing(["react"], "2027-02-28")], NOW)).toBe(2026);
+  });
+
+  it("gives the end year when the end date is in the past", () => {
+    expect(lastUsedYear("react", [projectUsing(["react"], "2026-06-14")], NOW)).toBe(2026);
+    expect(lastUsedYear("react", [projectUsing(["react"], "2025-12-31")], NOW)).toBe(2025);
+  });
+
   it("treats an active project as more recent than a finished one", () => {
     const projects = [projectUsing(["react"], "2025-06-30"), projectUsing(["react"], null)];
 

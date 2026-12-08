@@ -4,8 +4,17 @@ import { inTimeZoneUtcMinus11 } from "./time-zone.testing";
 
 const NOW = new Date("2026-06-15T00:00:00Z");
 
-function projectUsing(skillIds: string[], start: string): PreviewProject {
-  return { skillIds, domain: "IoT", startDate: new Date(`${start}T00:00:00Z`), endDate: null };
+function projectUsing(
+  skillIds: string[],
+  start: string,
+  end: string | null = null,
+): PreviewProject {
+  return {
+    skillIds,
+    domain: "IoT",
+    startDate: new Date(`${start}T00:00:00Z`),
+    endDate: end === null ? null : new Date(`${end}T00:00:00Z`),
+  };
 }
 
 // The worked example of the docs page: two projects, four CV skills, current year 2026.
@@ -121,5 +130,29 @@ describe("experienceYears", () => {
     const projects = [projectUsing(["react"], "2024-02-29")];
 
     expect(experienceYears("react", projects, new Date("2028-02-29T00:00:00Z"))).toBe(4);
+  });
+
+  it("gives 1 when the project started this year and ends in the future", () => {
+    const projects = [projectUsing(["react"], "2026-01-01", "2027-02-28")];
+
+    expect(experienceYears("react", projects, new Date("2026-12-08T00:00:00Z"))).toBe(1);
+  });
+
+  it("gives 1 when the project has not started and ends in the future", () => {
+    const projects = [projectUsing(["react"], "2027-01-01", "2027-02-28")];
+
+    expect(experienceYears("react", projects, NOW)).toBe(1);
+  });
+
+  it("keeps the real years when the project ends in the future", () => {
+    const projects = [projectUsing(["react"], "2022-03-01", "2027-02-28")];
+
+    expect(experienceYears("react", projects, NOW)).toBe(4);
+  });
+
+  it("gives 0 when the project that ended in the past started this year", () => {
+    const projects = [projectUsing(["react"], "2026-01-01", "2026-03-01")];
+
+    expect(experienceYears("react", projects, NOW)).toBe(0);
   });
 });
