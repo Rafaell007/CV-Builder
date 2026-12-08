@@ -2,6 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import { useId } from "react";
+import { Loader } from "@/shared/components/Loader";
 import { AVATAR_MAX_MB } from "../../user-details.constants";
 import { useAvatarActions } from "../../useAvatarActions";
 import { AvatarUpload } from "../AvatarUpload";
@@ -16,7 +17,7 @@ export interface UserProfileProps {
 
 /**
  * Content of the Profile tab (PLAN S6.3): the avatar with the upload control and the Remove button (only for who may
- * edit), the name, the email and "A member since …", then the profile form (read-only unless `canEdit`).
+ * edit; a loader covers them while an upload or a removal runs, and UPDATE is disabled), the name, the email and "A member since …", then the profile form (read-only unless `canEdit`).
  */
 export function UserProfile({ userId }: UserProfileProps) {
   const t = useTranslations("userDetails.profile.avatar");
@@ -46,13 +47,23 @@ export function UserProfile({ userId }: UserProfileProps) {
             />
           </div>
         )}
+        {avatar.busy && (
+          <div className={styles.avatarLoader}>
+            <Loader label={t("loading")} />
+          </div>
+        )}
       </div>
       <h2 id={nameId} className={styles.name}>
         {name}
       </h2>
       {email && <p className={styles.email}>{email}</p>}
       {memberSince && <p className={styles.memberSince}>{memberSince}</p>}
-      <ProfileForm user={user} canEdit={canEdit} canVerifyEmail={canVerifyEmail} />
+      <ProfileForm
+        user={user}
+        canEdit={canEdit}
+        canVerifyEmail={canVerifyEmail}
+        avatarBusy={avatar.busy}
+      />
     </section>
   );
 }
