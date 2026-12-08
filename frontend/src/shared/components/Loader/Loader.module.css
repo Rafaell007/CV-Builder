@@ -17,9 +17,9 @@
   stroke-width: 8;
 }
 
-/* White at 35 %: the track reads light on the dark overlay in both themes. */
+/* White at 35 %: the track reads light on the dark overlay in both themes. A place without that overlay sets `--loader-track`. */
 .track {
-  stroke: color-mix(in srgb, var(--color-text-on-primary) 35%, transparent);
+  stroke: var(--loader-track, color-mix(in srgb, var(--color-text-on-primary) 35%, transparent));
 }
 
 /* The circle is 2 * pi * 36 = 226.2 long; the arc is a quarter of it. */
