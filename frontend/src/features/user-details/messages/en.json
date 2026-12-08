@@ -14,6 +14,7 @@
       "remove": "Remove avatar",
       "uploaded": "Avatar updated",
       "removed": "Avatar removed",
+      "loading": "Updating avatar",
       "errors": {
         "uploadFailed": "Failed to upload avatar",
         "removeFailed": "Failed to remove avatar",
