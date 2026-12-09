@@ -1,4 +1,4 @@
-import { assertSeedAllowed } from "./guard";
+import { assertDemoSeedAllowed, assertSeedAllowed } from "./guard";
 
 const LOCAL_URL = "postgresql://cv_builder:cv_builder@localhost:5432/cv_builder";
 const REMOTE_URL = "postgresql://owner:secret@ep-demo.eu-central-1.aws.neon.tech/cv_builder";
@@ -112,5 +112,24 @@ describe("assertSeedAllowed", () => {
         expect.objectContaining({ message: expect.not.stringContaining("secret") }),
       );
     });
+  });
+});
+
+describe("assertDemoSeedAllowed", () => {
+  it("seeds a local database", () => {
+    expect(() => assertDemoSeedAllowed(LOCAL_URL, {})).not.toThrow();
+  });
+
+  it("refuses a local database that ends in _test", () => {
+    expect(() =>
+      assertDemoSeedAllowed("postgresql://u:p@localhost:5432/cv_builder_test", {}),
+    ).toThrow(/cv_builder_test.*E2E/s);
+  });
+
+  it("keeps every refusal of assertSeedAllowed", () => {
+    expect(() => assertDemoSeedAllowed(LOCAL_URL, { NODE_ENV: "production" })).toThrow(
+      /production/,
+    );
+    expect(() => assertDemoSeedAllowed(REMOTE_URL, {})).toThrow(/SEED_ALLOW_REMOTE/);
   });
 });
