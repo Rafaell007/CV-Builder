@@ -1,5 +1,5 @@
 import type { Catalogs } from "./catalogs";
-import { CVS } from "./cvs.data";
+import { CVS, type CvSeed } from "./cvs.data";
 import { idOf, type Db, type IdsByName } from "./ids";
 
 // A CV has no unique key, so one that already exists (same owner and name) is left as it is.
@@ -8,8 +8,9 @@ export async function seedCvs(
   catalogs: Catalogs,
   userIds: IdsByName,
   projectIds: IdsByName,
+  cvs: readonly CvSeed[] = CVS,
 ): Promise<void> {
-  for (const cv of CVS) {
+  for (const cv of cvs) {
     const userId = idOf(userIds, cv.ownerEmail);
     const existing = await db.cv.findFirst({ where: { userId, name: cv.name } });
     if (existing) continue;

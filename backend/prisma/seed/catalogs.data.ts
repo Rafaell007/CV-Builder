@@ -49,7 +49,7 @@ export const SKILL_CATEGORIES: SkillCategorySeed[] = [
   {
     name: "Backend",
     type: "Technology",
-    skills: ["NestJS", "Node.js", "Express", "Spring Boot", "Django", "GraphQL"],
+    skills: ["NestJS", "Node.js", "Express", "Spring Boot", "Django", "GraphQL", "REST"],
   },
   {
     name: "Databases",

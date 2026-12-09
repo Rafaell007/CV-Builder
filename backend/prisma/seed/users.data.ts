@@ -1,7 +1,7 @@
 import { Mastery, Proficiency, Role } from "../../src/generated/prisma/enums";
 import { SEED_EMAILS } from "./credentials";
 
-interface UserSeed {
+export interface UserSeed {
   email: string;
   role: Role;
   firstName: string;

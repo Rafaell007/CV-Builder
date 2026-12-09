@@ -38,3 +38,15 @@ export function assertSeedAllowed(connectionString: string, env: NodeJS.ProcessE
     );
   }
 }
+
+// The demo seed adds users, projects and CVs that the E2E specs do not expect, so it also refuses a test database.
+export function assertDemoSeedAllowed(connectionString: string, env: NodeJS.ProcessEnv): void {
+  assertSeedAllowed(connectionString, env);
+
+  const databaseName = parseConnectionString(connectionString).pathname.slice(1);
+  if (TEST_DATABASE_NAME.test(databaseName)) {
+    throw new Error(
+      `Refusing to seed demo data into "${databaseName}": the E2E specs count the rows of db:seed. Use db:seed for a test database.`,
+    );
+  }
+}
