@@ -10,6 +10,8 @@ type NotFoundScreenProps = {
   messageLine1: string;
   messageLine2: string;
   goBackLabel: string;
+  /** Centers the screen in the space of its parent (for example the content of a page) and not in the whole window. */
+  embedded?: boolean;
 };
 
 // The 404 screen. Texts come as props, because global-not-found has no language to translate with.
@@ -18,11 +20,12 @@ export function NotFoundScreen({
   messageLine1,
   messageLine2,
   goBackLabel,
+  embedded = false,
 }: NotFoundScreenProps) {
   const goBack = useGoBack();
 
   return (
-    <div className={styles.screen}>
+    <div className={embedded ? styles.embedded : styles.screen}>
       <ErrorScreen
         title={title}
         message={
