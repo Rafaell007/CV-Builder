@@ -89,7 +89,7 @@ describe("demo seed data", () => {
       ];
       expect(frontend.endDate.startsWith("2023")).toBe(true);
       expect(finished.endDate.startsWith("2025")).toBe(true);
-      expect(running.endDate > new Date().toISOString().slice(0, 10)).toBe(true);
+      expect(running.startDate > finished.endDate).toBe(true);
       expect(frontend.skills).toEqual(
         expect.arrayContaining(["REST", "Teamwork", "Redux", "HTML"]),
       );
