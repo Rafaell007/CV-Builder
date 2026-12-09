@@ -52,7 +52,7 @@ function emailOf(firstName: string, lastName: string): string {
 
 function buildUser(index: number): { user: UserSeed; cv: CvSeed } {
   const person = PEOPLE[index]!;
-  const profile = PROFILES[person.position]!;
+  const profile = PROFILES[person.position];
   const rng = new Rng(index * 7919 + 1);
   const email = emailOf(person.firstName, person.lastName);
 

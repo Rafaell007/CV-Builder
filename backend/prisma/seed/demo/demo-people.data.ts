@@ -21,7 +21,17 @@ const ALL_LEVELS = [
   Mastery.EXPERT,
 ];
 
-export const PROFILES: Record<string, PositionProfile> = {
+type PositionName =
+  | "Frontend Developer"
+  | "Backend Developer"
+  | "Fullstack Developer"
+  | "QA Engineer"
+  | "UI/UX Designer"
+  | "DevOps Engineer"
+  | "Project Manager"
+  | "Business Analyst";
+
+export const PROFILES: Record<PositionName, PositionProfile> = {
   "Frontend Developer": {
     department: "Engineering",
     skills: [
@@ -173,7 +183,7 @@ export const PROFILES: Record<string, PositionProfile> = {
 interface PersonSeed {
   firstName: string;
   lastName: string;
-  position: keyof typeof PROFILES;
+  position: PositionName;
   // A language name from LANGUAGES in catalogs.data.ts.
   native: string;
 }
