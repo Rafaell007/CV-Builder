@@ -52,6 +52,7 @@ Pass one file to run one scenario. A scenario that only observes writes what it 
 | `admin-creates-cv.spec.ts` | KAN-144 | An admin creates a CV on the User CVs tab of an employee. Records who owns the new CV. |
 | `date-reasons.spec.ts` | KAN-170 | The Add project modal after the project was narrowed (stale form), in English and Polish, and the days sent and shown in `Pacific/Auckland` and `America/Los_Angeles`. It asserts, because the results are known. |
 | `auth-and-language.spec.ts` | none | Signs in through the sign-in page, opens a page in Polish, logs out and checks that the session cookie is gone. |
+| `list-pagination-visible.spec.ts` | none | Adds 12 employees, scrolls the Employees list to the bottom at 1708×900 and asserts that the page buttons end at least 24 px above the window edge. Records the layout numbers in `observations.jsonl`. |
 
 CI runs all of them in the `scenarios` job of `.github/workflows/ci.yml`, in parallel with the `e2e` job. It uploads the screenshots and `observations.jsonl` as the artifact `run-skill-output`. A scenario that only observes cannot fail on a regression, so open the artifact when you review a change that touches these pages. I could not run this job locally. It ran only as far as the same script with `RUN_SKIP_DOCKER=1`.
 
