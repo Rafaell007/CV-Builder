@@ -217,7 +217,7 @@ test.describe("CV Skills page, as an admin", () => {
       await signIn(context, USER_EMAIL);
       await page.goto(`/en/cvs/${adminCvId}/skills`);
 
-      await expect(page.getByRole("alert").filter({ hasText: "CV not found" })).toBeVisible();
+      await expect(page.getByRole("heading", { name: "Hmm..." })).toBeVisible();
       await expect(page.getByRole("button", { name: "ADD SKILL" })).toBeHidden();
     } finally {
       await deleteCvsByName(adminContext, PREFIX);

@@ -72,7 +72,7 @@ test("an employee gets a not found page for the CV of another user, an admin ope
     text: (await page.locator("main").innerText()).replace(/\s+/g, " ").slice(0, 200),
   });
   await page.screenshot({ path: `${OUT}/details-other-user-employee.png` });
-  await expect.soft(page.getByText(/not found/i).first()).toBeVisible();
+  await expect.soft(page.getByRole("heading", { name: "Hmm..." })).toBeVisible();
   await expect(page.getByRole("textbox", { name: "Name" })).toBeHidden();
 
   await signIn(context, ADMIN_EMAIL);

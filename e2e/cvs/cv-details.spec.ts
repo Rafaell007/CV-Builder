@@ -87,7 +87,7 @@ test.describe("CV Details page, as a user", () => {
 });
 
 test.describe("CV Details page, access", () => {
-  test("a user who opens the CV of another user sees CV not found, on every tab", async ({
+  test("a user who opens the CV of another user sees the not found screen, on every tab", async ({
     browser,
     page,
     context,
@@ -100,7 +100,7 @@ test.describe("CV Details page, access", () => {
 
       for (const tab of ["details", "skills"]) {
         await page.goto(`/en/cvs/${adminCvId}/${tab}`);
-        await expect(page.getByRole("alert").filter({ hasText: "CV not found" })).toBeVisible();
+        await expect(page.getByRole("heading", { name: "Hmm..." })).toBeVisible();
         await expect(tabs(page)).toBeHidden();
         await expect(page.getByText(`${PREFIX} admin 1`)).toBeHidden();
       }
@@ -108,6 +108,18 @@ test.describe("CV Details page, access", () => {
       await deleteCvsByName(adminContext, PREFIX);
       await adminContext.close();
     }
+  });
+
+  test("a CV id that is not a UUID shows the same not found screen, without Retry", async ({
+    page,
+    context,
+  }) => {
+    await signIn(context, USER_EMAIL);
+
+    await page.goto("/en/cvs/not-a-uuid/details");
+
+    await expect(page.getByRole("heading", { name: "Hmm..." })).toBeVisible();
+    await expect(page.getByRole("button", { name: "Retry" })).toBeHidden();
   });
 
   test("an admin opens the CV of a user from the list", async ({ context, page }) => {
