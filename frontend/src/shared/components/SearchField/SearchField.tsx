@@ -46,6 +46,8 @@ export function SearchField({
     <div className={[styles.searchField, className].filter(Boolean).join(" ")}>
       <SearchIcon className={styles.icon} />
       <input
+        // Chrome reports a field with neither id nor name (autofill hint); the caller can give another name.
+        name="search"
         {...props}
         type="search"
         aria-label={label}
