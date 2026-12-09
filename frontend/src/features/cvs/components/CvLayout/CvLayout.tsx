@@ -16,8 +16,9 @@ export interface CvLayoutProps {
 
 /**
  * The shell that every tab of a CV shares: the breadcrumbs, the four tabs and the states of loading the CV
- * (loading, failed with Retry, and one not-found screen for a missing CV and for a CV that is not allowed). The backend decides who may open the CV. While the CV loads,
- * the Preview tab shows the skeleton of the CV document, the other tabs show the list rows.
+ * (loading, failed with Retry, not found). The backend decides who may open the CV. A missing CV, the CV of another
+ * user and an id that is not a UUID all show the same not found screen, so the screen does not tell which CV ids
+ * exist. While the CV loads, the Preview tab shows the skeleton of the CV document, the other tabs show the list rows.
  */
 export function CvLayout({ cvId, children }: CvLayoutProps) {
   const t = useTranslations("cvs.details");
@@ -58,7 +59,6 @@ export function CvLayout({ cvId, children }: CvLayoutProps) {
         );
       case "notFound":
       case "forbidden":
-        // The same screen for both, so the user cannot tell a CV that does not exist from one of another user.
         return (
           <NotFoundScreen
             embedded

@@ -47,7 +47,7 @@ Pass one file to run one scenario. A scenario that only observes writes what it 
 
 | File | Ticket | What it does |
 |---|---|---|
-| `cv-details-access.spec.ts` | KAN-147, KAN-146 | An employee opens their CV from the list (row click and View) and returns with the breadcrumb. An employee opens a CV of another user and gets `CV not found`. An admin opens a CV of an employee. Records the URL that each route opens. |
+| `cv-details-access.spec.ts` | KAN-147, KAN-146 | An employee opens their CV from the list (row click and View) and returns with the breadcrumb. An employee opens a CV of another user and gets the not found screen (`Hmm...`). An admin opens a CV of an employee. Records the URL that each route opens. |
 | `cvs-page-visual.spec.ts` | KAN-145 | The CVs page, the row menu and the Create, Update and Delete modals at 1440 and 768 pixels wide, in the light and dark themes, with screenshots. Records which element has the focus after each menu or modal closes. |
 | `admin-creates-cv.spec.ts` | KAN-144 | An admin creates a CV on the User CVs tab of an employee. Records who owns the new CV. |
 | `date-reasons.spec.ts` | KAN-170 | The Add project modal after the project was narrowed (stale form), in English and Polish, and the days sent and shown in `Pacific/Auckland` and `America/Los_Angeles`. It asserts, because the results are known. |
