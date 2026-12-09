@@ -81,4 +81,19 @@ describe("SearchField", () => {
 
     expect(onSearch).not.toHaveBeenCalled();
   });
+
+  it("has a name, so the browser does not report a form field without id or name", () => {
+    const { input } = setup();
+
+    expect(input).toHaveAttribute("name", "search");
+  });
+
+  it("keeps the name that the caller gives", () => {
+    renderWithProviders(<SearchField label="Search CVs" name="cv-search" onSearch={vi.fn()} />);
+
+    expect(screen.getByRole("searchbox", { name: "Search CVs" })).toHaveAttribute(
+      "name",
+      "cv-search",
+    );
+  });
 });
