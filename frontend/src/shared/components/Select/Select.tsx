@@ -68,7 +68,8 @@ export function Select({
       {...(readOnly
         ? { open: false, onValueChange: ignoreValueChange }
         : { onValueChange, onOpenChange })}
-      name={name}
+      // Inside a form Radix adds a hidden native <select>; without a name Chrome reports it (autofill hint).
+      name={name ?? controlId}
       disabled={disabled}
       required={required}
     >

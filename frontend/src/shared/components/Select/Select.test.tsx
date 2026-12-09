@@ -167,4 +167,16 @@ describe("Select", () => {
     expect(select).toBeDisabled();
     expect(screen.queryByRole("listbox")).not.toBeInTheDocument();
   });
+
+  it("gives the hidden native select inside a form a name, also when the caller gives none", () => {
+    const { container } = renderWithProviders(
+      <form>
+        <TestSelect />
+      </form>,
+    );
+
+    const hidden = container.querySelector("select");
+    expect(hidden).not.toBeNull();
+    expect(hidden).toHaveAttribute("name");
+  });
 });
