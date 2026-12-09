@@ -11,6 +11,7 @@ const route = vi.hoisted(() => ({ pathname: "/cvs/1/details", search: "" }));
 vi.mock("next/navigation", async (importOriginal) => ({
   ...(await importOriginal<typeof import("next/navigation")>()),
   useSearchParams: () => new URLSearchParams(route.search),
+  useRouter: () => ({ back: vi.fn(), push: vi.fn() }),
 }));
 
 vi.mock("@/shared/i18n", async (importOriginal) => ({
@@ -168,7 +169,7 @@ describe("CvLayout", () => {
 
     it("shows no placeholder when the CV is not found", async () => {
       setup({ mocks: [meMock("ADMIN"), cvCodeErrorMock(frontendCv.id, "NOT_FOUND")] });
-      await screen.findByRole("alert");
+      await screen.findByRole("heading", { name: "Hmm..." });
 
       expect(names(within(breadcrumbs()).getAllByRole("listitem"))).toEqual(["CVs", "Details"]);
     });
@@ -203,20 +204,20 @@ describe("CvLayout", () => {
     expect(within(breadcrumbs()).getByText("Projects")).toHaveAttribute("aria-current", "page");
   });
 
-  it("shows CV not found, without the page, the tabs and the CV name, when the backend answers NOT_FOUND", async () => {
+  it("shows the not found screen, without the page, the tabs and the CV name, when the backend answers NOT_FOUND", async () => {
     setup({ mocks: [cvCodeErrorMock(frontendCv.id, "NOT_FOUND")] });
 
-    expect(await screen.findByRole("alert")).toHaveTextContent("CV not found");
-    expect(screen.getByRole("link", { name: "Back to CVs" })).toHaveAttribute("href", "/en/cvs");
+    expect(await screen.findByRole("heading", { name: "Hmm..." })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Go back" })).toBeInTheDocument();
     expect(screen.queryByText("Tab page")).not.toBeInTheDocument();
     expect(screen.queryByRole("navigation", { name: "CV sections" })).not.toBeInTheDocument();
     expect(within(breadcrumbs()).queryByText("Frontend Developer")).not.toBeInTheDocument();
   });
 
-  it("shows No access, without the page, when the backend answers FORBIDDEN", async () => {
+  it("shows the same not found screen, without the page, when the backend answers FORBIDDEN", async () => {
     setup({ mocks: [cvCodeErrorMock(frontendCv.id, "FORBIDDEN")] });
 
-    expect(await screen.findByRole("alert")).toHaveTextContent("No access");
+    expect(await screen.findByRole("heading", { name: "Hmm..." })).toBeInTheDocument();
     expect(screen.queryByText("Tab page")).not.toBeInTheDocument();
     expect(screen.queryByRole("navigation", { name: "CV sections" })).not.toBeInTheDocument();
   });

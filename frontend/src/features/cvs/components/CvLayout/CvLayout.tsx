@@ -2,8 +2,8 @@
 
 import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
-import { ErrorScreen, PageHeader, PageState, Tabs } from "@/shared/components";
-import { Link } from "@/shared/i18n";
+import { NotFoundScreen } from "@/features/not-found";
+import { PageHeader, PageState, Tabs } from "@/shared/components";
 import { CvPreviewSkeleton } from "../CvPreview/CvPreviewSkeleton";
 import { useCvLayout } from "./useCvLayout";
 import styles from "./CvLayout.module.css";
@@ -16,11 +16,12 @@ export interface CvLayoutProps {
 
 /**
  * The shell that every tab of a CV shares: the breadcrumbs, the four tabs and the states of loading the CV
- * (loading, failed with Retry, not found, no access). The backend decides who may open the CV. While the CV loads,
+ * (loading, failed with Retry, and one not-found screen for a missing CV and for a CV that is not allowed). The backend decides who may open the CV. While the CV loads,
  * the Preview tab shows the skeleton of the CV document, the other tabs show the list rows.
  */
 export function CvLayout({ cvId, children }: CvLayoutProps) {
   const t = useTranslations("cvs.details");
+  const notFound = useTranslations("notFound");
   const {
     view,
     tabs,
@@ -57,12 +58,15 @@ export function CvLayout({ cvId, children }: CvLayoutProps) {
         );
       case "notFound":
       case "forbidden":
+        // The same screen for both, so the user cannot tell a CV that does not exist from one of another user.
         return (
-          <ErrorScreen title={t(`${view}.title`)} message={t(`${view}.message`)} announce>
-            <Link href="/cvs" className={styles.link}>
-              {t(`${view}.back`)}
-            </Link>
-          </ErrorScreen>
+          <NotFoundScreen
+            embedded
+            title={notFound("title")}
+            messageLine1={notFound("messageLine1")}
+            messageLine2={notFound("messageLine2")}
+            goBackLabel={notFound("goBack")}
+          />
         );
     }
   }

@@ -44,7 +44,7 @@ export const NotFound: Story = {
   parameters: { apollo: { mocks: [cvCodeErrorMock(backendCv.id, "NOT_FOUND")] } },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await expect(await canvas.findByRole("alert")).toHaveTextContent("CV not found");
+    await expect(await canvas.findByRole("heading", { name: "Hmm..." })).toBeInTheDocument();
     await expect(canvas.queryByText("Tab page")).not.toBeInTheDocument();
   },
 };
@@ -52,7 +52,9 @@ export const NotFound: Story = {
 export const Forbidden: Story = {
   parameters: { apollo: { mocks: [cvCodeErrorMock(backendCv.id, "FORBIDDEN")] } },
   play: async ({ canvasElement }) => {
-    await expect(await within(canvasElement).findByRole("alert")).toHaveTextContent("No access");
+    await expect(
+      await within(canvasElement).findByRole("heading", { name: "Hmm..." }),
+    ).toBeInTheDocument();
   },
 };
 
