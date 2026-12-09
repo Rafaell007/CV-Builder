@@ -68,7 +68,7 @@ Each bullet is one `test()`. The name of the spec file is in bold.
 - UPDATE is disabled until a change, saves the change and keeps it after a reload.
 - An empty required field shows its message and keeps UPDATE disabled.
 - A click on a tab opens its route, and a reload keeps it.
-- A user who opens the CV of another user sees CV not found, on every tab.
+- A user who opens the CV of another user sees the not found screen, on every tab. A CV id that is not a UUID shows the same screen.
 - An admin opens the CV of a user from the list.
 
 **cv-preview-export.spec.ts**

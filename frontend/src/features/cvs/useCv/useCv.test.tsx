@@ -36,6 +36,17 @@ describe("useCv", () => {
     expect(result().cv).toBeUndefined();
   });
 
+  it("reports notFound when the id is not a valid UUID (BAD_USER_INPUT), so it looks like an unknown id", async () => {
+    const { result } = setup(
+      { mocks: [cvCodeErrorMock("not-a-uuid", "BAD_USER_INPUT")] },
+      "not-a-uuid",
+    );
+
+    await waitFor(() => expect(result().failure).toBe("notFound"));
+
+    expect(result().cv).toBeUndefined();
+  });
+
   it("reports forbidden when the backend answers FORBIDDEN", async () => {
     const { result } = setup({ mocks: [cvCodeErrorMock(frontendCv.id, "FORBIDDEN")] });
 

@@ -2,8 +2,8 @@
 
 import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
-import { ErrorScreen, PageHeader, PageState, Tabs } from "@/shared/components";
-import { Link } from "@/shared/i18n";
+import { NotFoundScreen } from "@/features/not-found";
+import { PageHeader, PageState, Tabs } from "@/shared/components";
 import { CvPreviewSkeleton } from "../CvPreview/CvPreviewSkeleton";
 import { useCvLayout } from "./useCvLayout";
 import styles from "./CvLayout.module.css";
@@ -16,11 +16,13 @@ export interface CvLayoutProps {
 
 /**
  * The shell that every tab of a CV shares: the breadcrumbs, the four tabs and the states of loading the CV
- * (loading, failed with Retry, not found, no access). The backend decides who may open the CV. While the CV loads,
- * the Preview tab shows the skeleton of the CV document, the other tabs show the list rows.
+ * (loading, failed with Retry, not found). The backend decides who may open the CV. A missing CV, the CV of another
+ * user and an id that is not a UUID all show the same not found screen, so the screen does not tell which CV ids
+ * exist. While the CV loads, the Preview tab shows the skeleton of the CV document, the other tabs show the list rows.
  */
 export function CvLayout({ cvId, children }: CvLayoutProps) {
   const t = useTranslations("cvs.details");
+  const notFound = useTranslations("notFound");
   const {
     view,
     tabs,
@@ -58,11 +60,13 @@ export function CvLayout({ cvId, children }: CvLayoutProps) {
       case "notFound":
       case "forbidden":
         return (
-          <ErrorScreen title={t(`${view}.title`)} message={t(`${view}.message`)} announce>
-            <Link href="/cvs" className={styles.link}>
-              {t(`${view}.back`)}
-            </Link>
-          </ErrorScreen>
+          <NotFoundScreen
+            embedded
+            title={notFound("title")}
+            messageLine1={notFound("messageLine1")}
+            messageLine2={notFound("messageLine2")}
+            goBackLabel={notFound("goBack")}
+          />
         );
     }
   }

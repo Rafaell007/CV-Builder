@@ -81,16 +81,6 @@
       "loading": "Ładowanie CV",
       "error": "Nie udało się wczytać szczegółów CV",
       "retry": "Spróbuj ponownie"
-    },
-    "notFound": {
-      "title": "Nie znaleziono CV",
-      "message": "To CV nie istnieje albo nie masz do niego dostępu.",
-      "back": "Wróć do listy CV"
-    },
-    "forbidden": {
-      "title": "Brak dostępu",
-      "message": "Nie masz uprawnień do otwarcia tego CV.",
-      "back": "Wróć do listy CV"
     }
   },
   "delete": {

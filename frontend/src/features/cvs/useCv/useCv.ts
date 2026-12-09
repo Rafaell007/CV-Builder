@@ -39,13 +39,17 @@ export function useCv(id: string): UseCvResult {
   return {
     cv: data?.cv,
     loading,
+    // An id that is not a UUID (`invalid`) must look like an id that does not exist. Otherwise the Retry screen
+    // for a wrong id and the not-found screen for a right id of another user tell which CV ids exist.
     // Network and server errors are the only ones where Retry can help, so the page gets `failed` for them.
     failure:
       kind === undefined
         ? undefined
-        : kind === "notFound" || kind === "forbidden"
-          ? kind
-          : "failed",
+        : kind === "invalid"
+          ? "notFound"
+          : kind === "notFound" || kind === "forbidden"
+            ? kind
+            : "failed",
     // The error is already in the hook state, so the rejected promise of refetch needs no second handler.
     retry: () => void refetch().catch(() => undefined),
   };

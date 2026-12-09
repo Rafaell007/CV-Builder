@@ -897,11 +897,9 @@ Requirements:
 
 ## Not Found State
 
-Displayed when the selected CV does not exist or cannot be retrieved.
+Displayed when the selected CV does not exist, belongs to another user, or has an id in the URL that is not a valid UUID.
 
-Example:
-
-`CV not found`
+All three cases show the same screen, so the page does not reveal which CV ids exist. The screen is the Not Found page (see [Not Found Page](08-not-found-page.md)): the title `Hmm...`, the message and the GO BACK button.
 
 The page must not attempt to load or modify projects for a non-existent CV.
 
@@ -913,9 +911,7 @@ The page must not attempt to load or modify projects for a non-existent CV.
 
 Displayed when the authenticated user does not have permission to access the selected CV.
 
-Example:
-
-`You are not authorized to access this CV`
+The CV of another user shows the Not Found State. There is no separate message for it.
 
 The frontend must not expose CV project data after an authorization failure.
 
