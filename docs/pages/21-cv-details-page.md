@@ -511,11 +511,11 @@ Requirements:
 
 ### Not Found State
 
-Displayed when the requested CV does not exist.
+Displayed when the requested CV does not exist, when it belongs to another user, and when the CV id in the URL is not a valid UUID.
 
-Example:
+All three cases show the same screen, so the page does not reveal which CV ids exist.
 
-`CV not found`
+The screen is the Not Found page (see [Not Found Page](08-not-found-page.md)): the title `Hmm...`, the message and the GO BACK button. It is centered in the content area under the header.
 
 The UI must not display an empty form when the requested CV does not exist.
 
@@ -524,9 +524,9 @@ The UI must not display an empty form when the requested CV does not exist.
 
 Displayed when the authenticated user does not have permission to access the selected CV.
 
-The application must not expose the requested CV data.
+The CV of another user shows the Not Found State. There is no separate message for it.
 
-The exact UI behavior for unauthorized access should follow the application's global authorization/error-handling strategy.
+The application must not expose the requested CV data.
 
 
 ---

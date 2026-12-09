@@ -680,9 +680,7 @@ Requirements:
 
 Displayed when the current user does not have permission to access the selected CV.
 
-Example:
-
-`You are not authorized to access this CV`
+The CV of another user, a CV that does not exist and an id in the URL that is not a valid UUID all show the same screen, so the page does not reveal which CV ids exist. The screen is the Not Found page (see [Not Found Page](08-not-found-page.md)): the title `Hmm...`, the message and the GO BACK button.
 
 Requirements:
 
