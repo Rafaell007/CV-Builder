@@ -8,6 +8,8 @@ import {
 } from "../catalogs.data";
 import { createAvatarPng } from "./avatar-image";
 import { ALL_PROJECTS, DEMO_CVS, DEMO_USERS } from "./demo-users";
+import type { ProjectSeed } from "../projects.data";
+import { SHOWCASE_PROJECTS } from "./showcase-projects.data";
 
 const skillNames = new Set(SKILL_CATEGORIES.flatMap((category) => category.skills));
 const languageNames = new Set(LANGUAGES.map((language) => language.name));
@@ -67,5 +69,31 @@ describe("demo seed data", () => {
     expect(detectImageType(png)).toBe("image/png");
     expect(png.equals(createAvatarPng(1))).toBe(true);
     expect(png.equals(createAvatarPng(2))).toBe(false);
+  });
+
+  describe("showcase projects", () => {
+    it("have names that no other seeded project has, and only catalog skills", () => {
+      const names = [...ALL_PROJECTS, ...SHOWCASE_PROJECTS].map((project) => project.name);
+      expect(new Set(names).size).toBe(names.length);
+      for (const project of SHOWCASE_PROJECTS) {
+        expect(project.skills.filter((skill) => !skillNames.has(skill))).toEqual([]);
+        expect(project.startDate <= project.endDate).toBe(true);
+      }
+    });
+
+    it("are one frontend project until 2023, one fullstack project until 2025 and one that is running", () => {
+      const [frontend, finished, running] = SHOWCASE_PROJECTS as [
+        ProjectSeed,
+        ProjectSeed,
+        ProjectSeed,
+      ];
+      expect(frontend.endDate.startsWith("2023")).toBe(true);
+      expect(finished.endDate.startsWith("2025")).toBe(true);
+      expect(running.endDate > new Date().toISOString().slice(0, 10)).toBe(true);
+      expect(frontend.skills).toEqual(
+        expect.arrayContaining(["REST", "Teamwork", "Redux", "HTML"]),
+      );
+      expect(running.skills).toEqual(expect.arrayContaining(["Next.js", "NestJS", "MongoDB"]));
+    });
   });
 });
