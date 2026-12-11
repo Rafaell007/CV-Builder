@@ -91,12 +91,12 @@ describe("cv pdf export", () => {
     await app.close();
   });
 
-  it("gives the owner a real PDF file with a name made from the CV name (AC-20, AC-22)", async () => {
+  it("gives the owner a real PDF file with a name made from the last name and the first name (AC-20, AC-22)", async () => {
     const { body } = await call(ann, annCv);
 
     expect(body.errors).toBeUndefined();
     const pdf = body.data?.["exportCvPdf"] as { fileName: string; base64: string };
-    expect(pdf.fileName).toBe("разработчик-frontend.pdf");
+    expect(pdf.fileName).toBe("Kowalska-Анна.pdf");
     const bytes = Buffer.from(pdf.base64, "base64");
     expect(bytes.subarray(0, 5).toString("latin1")).toBe("%PDF-");
     expect(bytes.length).toBeGreaterThan(1000);
@@ -107,7 +107,7 @@ describe("cv pdf export", () => {
 
     expect(body.errors).toBeUndefined();
     const pdf = body.data?.["exportCvPdf"] as { fileName: string; base64: string };
-    expect(pdf.fileName).toBe("разработчик-frontend.pdf");
+    expect(pdf.fileName).toBe("Kowalska-Анна.pdf");
     expect(Buffer.from(pdf.base64, "base64").subarray(0, 5).toString("latin1")).toBe("%PDF-");
   });
 
@@ -121,7 +121,7 @@ describe("cv pdf export", () => {
     const { body } = await call(admin, annCv);
 
     expect(body.errors).toBeUndefined();
-    expect(body.data?.["exportCvPdf"]).toMatchObject({ fileName: "разработчик-frontend.pdf" });
+    expect(body.data?.["exportCvPdf"]).toMatchObject({ fileName: "Kowalska-Анна.pdf" });
   });
 
   it("exports a CV with no skills and no projects", async () => {

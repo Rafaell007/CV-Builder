@@ -25,6 +25,12 @@ export class CvPreview {
   @Field(() => String, { nullable: true })
   fullName!: string | null;
 
+  /** Not in the GraphQL schema: only the PDF file name needs the two names apart. Null when the owner has none. */
+  firstName!: string | null;
+
+  /** Not in the GraphQL schema: see `firstName`. */
+  lastName!: string | null;
+
   /** Null when the owner has no position assigned. */
   @Field(() => String, { nullable: true })
   position!: string | null;

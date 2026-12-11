@@ -28,7 +28,7 @@ export class CvPdfService {
 
     try {
       const bytes = await this.renderer.render(buildCvPdfDefinition(preview, locale));
-      return { fileName: toPdfFileName(preview.name), base64: bytes.toString("base64") };
+      return { fileName: toPdfFileName(preview), base64: bytes.toString("base64") };
     } catch (error) {
       // The details go to the log only. The client gets a message without internal information.
       this.logger.error(`PDF of CV ${cvId} failed`, error instanceof Error ? error.stack : error);

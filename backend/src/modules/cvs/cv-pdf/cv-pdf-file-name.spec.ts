@@ -1,32 +1,62 @@
 import { toPdfFileName } from "./cv-pdf-file-name";
 
+const NO_OWNER = { lastName: null, firstName: null, position: null };
+
 describe("toPdfFileName", () => {
-  it("joins the words of the CV name with hyphens (AC-22)", () => {
-    expect(toPdfFileName("Software Engineer with 5 years of experience")).toBe(
-      "software-engineer-with-5-years-of-experience.pdf",
-    );
+  it("joins last name, first name and position with hyphens", () => {
+    expect(
+      toPdfFileName({
+        lastName: "Nowak",
+        firstName: "Anna",
+        position: "Senior Developer",
+        name: "Main CV",
+      }),
+    ).toBe("Nowak-Anna-Senior-Developer.pdf");
   });
 
-  it("removes punctuation and repeated separators", () => {
-    expect(toPdfFileName("  Ann's CV -- (final)!  ")).toBe("ann-s-cv-final.pdf");
+  it("leaves out a part that the owner does not have", () => {
+    expect(
+      toPdfFileName({ lastName: "Nowak", firstName: "Anna", position: null, name: "Main CV" }),
+    ).toBe("Nowak-Anna.pdf");
+    expect(
+      toPdfFileName({ lastName: null, firstName: "Anna", position: "Developer", name: "Main CV" }),
+    ).toBe("Anna-Developer.pdf");
   });
 
-  it("removes accents from Latin letters", () => {
-    expect(toPdfFileName("Łukasz Żółć – Café")).toBe("łukasz-zołc-cafe.pdf");
+  it("removes punctuation, repeated separators and accents from Latin letters", () => {
+    expect(
+      toPdfFileName({
+        lastName: " Żółć-Nowak ",
+        firstName: "Zoë (Ann)",
+        position: "Café, Dev!",
+        name: "x",
+      }),
+    ).toBe("Zołc-Nowak-Zoe-Ann-Cafe-Dev.pdf");
   });
 
   it("keeps Cyrillic letters", () => {
-    expect(toPdfFileName("Разработчик Frontend")).toBe("разработчик-frontend.pdf");
+    expect(
+      toPdfFileName({ lastName: "Иванов", firstName: "Анна", position: null, name: "x" }),
+    ).toBe("Иванов-Анна.pdf");
   });
 
-  it("gives cv.pdf when the name has no letter or digit", () => {
-    expect(toPdfFileName("!!! ---")).toBe("cv.pdf");
+  it("uses the CV name in lower case when the owner has no name and no position", () => {
+    expect(toPdfFileName({ ...NO_OWNER, name: "Software Engineer, 5 years" })).toBe(
+      "software-engineer-5-years.pdf",
+    );
+  });
+
+  it("gives cv.pdf when nothing has a letter or digit", () => {
+    expect(toPdfFileName({ ...NO_OWNER, name: "!!! ---" })).toBe("cv.pdf");
   });
 
   it("cuts a very long name and leaves no hyphen at the end", () => {
-    const name = `${"a".repeat(99)} b`;
-
-    const result = toPdfFileName(name);
+    const result = toPdfFileName({
+      lastName: "a".repeat(99),
+      firstName: "b",
+      position: null,
+      name: "x",
+    });
 
     expect(result).toBe(`${"a".repeat(99)}.pdf`);
   });

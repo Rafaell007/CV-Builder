@@ -16,6 +16,8 @@ function preview(overrides: Partial<CvPreview> = {}): CvPreview {
     education: "MSc Computer Science",
     description: "Frontend developer",
     fullName: "Anna Nowak",
+    firstName: "Anna",
+    lastName: "Nowak",
     position: "Developer",
     languages: [
       { name: "English", proficiency: Proficiency.C1 },

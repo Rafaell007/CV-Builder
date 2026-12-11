@@ -102,6 +102,8 @@ export class CvPreviewService {
       cvId,
       ...cv,
       fullName: toFullName(owner),
+      firstName: owner.firstName,
+      lastName: owner.lastName,
       position: owner.position?.name ?? null,
       languages: toLanguages(owner),
       domains: uniqueDomains(previewProjects),

@@ -12,8 +12,10 @@ const PREVIEW: CvPreview = {
   name: "Senior Developer",
   education: "MSc",
   description: "",
-  fullName: null,
-  position: null,
+  fullName: "Anna Nowak",
+  firstName: "Anna",
+  lastName: "Nowak",
+  position: "Developer",
   languages: [],
   domains: [],
   skillGroups: [],
@@ -34,11 +36,11 @@ beforeEach(() => {
 });
 
 describe("CvPdfService.export", () => {
-  it("returns the file name from the CV name and the file as base64", async () => {
+  it("returns the file name from the owner and the position, and the file as base64", async () => {
     const result = await service.export(USER, "cv-1", "en");
 
     expect(result).toEqual({
-      fileName: "senior-developer.pdf",
+      fileName: "Nowak-Anna-Developer.pdf",
       base64: Buffer.from("%PDF-test").toString("base64"),
     });
   });
