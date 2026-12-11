@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
+import { DemoReturnKey } from "@/features/demo-return";
 import { DeviceErrorGate } from "@/features/device-error";
 import { NoInternetGate } from "@/features/no-internet";
 import { ApolloClientProvider } from "@/shared/apollo";
@@ -58,6 +59,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[lo
                 label={t("toast.label")}
                 viewportLabel={t("toast.viewport")}
               >
+                <DemoReturnKey />
                 <DeviceErrorGate>
                   <NoInternetGate>{children}</NoInternetGate>
                 </DeviceErrorGate>
