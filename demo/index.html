@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CV Builder demo</title>
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <style>
+      * { box-sizing: border-box; margin: 0; }
+      html, body { height: 100%; background: #1c1c1e; color: #f5f5f7; font-family: Roboto, system-ui, sans-serif; overflow: hidden; }
+      .slide { position: absolute; inset: 0; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 2rem; padding: 6vw; text-align: center; }
+      .slide.active { display: flex; }
+      h1 { font-size: clamp(2.5rem, 7vw, 6rem); }
+      p { font-size: clamp(1.25rem, 3vw, 2.5rem); color: #b8b8be; }
+      .logo { display: block; width: min(40vh, 40vw); transition: transform 0.2s; }
+      a.logo:hover { transform: scale(1.05); }
+
+      /* Slide #0. Everything below happens on this one slide, one step for each key press (see "steps" in the script). */
+      #intro { overflow: hidden; }
+      .document { position: absolute; left: 50%; top: 50%; translate: -50% -50%; }
+      .document.main { height: 30vh; z-index: 1; }
+      .document.satellite {
+        height: 15vh; z-index: 0; scale: 0;
+        translate: calc(-50% + var(--x)) calc(-50% + var(--y)); rotate: var(--r);
+        transition: translate 0.8s ease-in, rotate 0.8s ease-in, opacity 0.6s;
+      }
+      .document.satellite.pop { animation: pop 0.45s cubic-bezier(0.2, 1.5, 0.4, 1) forwards; }
+      .document.satellite.faded { opacity: 0.5; }
+      .document.satellite.gone { opacity: 0; }
+      @keyframes pop { from { scale: 0; } to { scale: 1; } }
+      .arrows { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 2; }
+      .arrows polyline { fill: none; stroke: #c63031; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+      .arrows path { fill: #c63031; }
+      /* The dot of a selected document. The main document has none. */
+      .dot { fill: #c63031; transform-box: fill-box; transform-origin: center; scale: 0; transition: scale 0.25s cubic-bezier(0.2, 1.6, 0.4, 1); }
+      .selected .dot { scale: 1; }
+      .main .dot { display: none; }
+      /* The "CV" lettering replaces the lines of the main document. */
+      .satellite .cv { display: none; }
+      .main .lines, .main .cv { transition: opacity 0.5s; }
+      .main .cv { opacity: 0; }
+      .main.lettered .lines { opacity: 0; }
+      .main.lettered .cv { opacity: 1; }
+      .palm { position: fixed; left: 0; top: 0; width: 1px; height: 1px; overflow: visible; pointer-events: none; display: none; z-index: 3; }
+      /* The CV Builder icon starts small inside the document and slowly grows past it. Then it is a link. */
+      .finale { position: absolute; left: 50%; top: 50%; translate: -50% -50%; height: 30.6vh; z-index: 2; pointer-events: none; }
+      .finale img { display: block; height: 100%; scale: 0.39; opacity: 0; transition: scale 1.6s cubic-bezier(0.45, 0, 0.55, 1), opacity 0.5s; }
+      .finale.show img { scale: 1; opacity: 1; }
+      .finale-title { position: absolute; top: 100%; left: 50%; translate: -50% 1.7vh; white-space: nowrap; font-size: clamp(1.7rem, 5.1vh, 3.4rem); font-weight: 700; color: #f5f5f7; opacity: 0; transition: opacity 1s; }
+      .finale.show .finale-title { opacity: 1; transition-delay: 1.2s; }
+      .finale.link { pointer-events: auto; }
+      .finale.link img { transition: scale 0.2s; }
+      .finale.link:hover img { scale: 1.05; }
+
+      /* The slide number and hint are small and quiet, so they do not distract the audience. */
+      .hint { position: fixed; bottom: 1rem; right: 1.5rem; font-size: 0.875rem; color: #55555a; }
+    </style>
+  </head>
+  <body>
+    <!-- Slide #0 is the whole story in one slide. Keep the logo slide: it opens the app. -->
+    <section class="slide" id="intro">
+      <svg class="arrows" aria-hidden="true"></svg>
+      <svg class="document main" viewBox="-2 -2 124 164" role="img" aria-label="Document">
+        <path d="M0 0H86L120 34V160H0Z" fill="#f5f5f7" stroke="#2e2e2e" stroke-width="3" stroke-linejoin="round" />
+        <path d="M86 0V34H120" fill="#d8d8de" stroke="#2e2e2e" stroke-width="3" stroke-linejoin="round" />
+        <path class="lines" d="M18 62H102M18 84H102M18 106H72" stroke="#b8b8be" stroke-width="5" stroke-linecap="round" />
+        <text class="cv" x="60" y="108" text-anchor="middle" font-family="Roboto, system-ui, sans-serif" font-weight="700" font-size="54" fill="#2e2e2e">CV</text>
+        <circle class="dot" cx="60" cy="82" r="11" />
+      </svg>
+      <svg class="palm" aria-hidden="true">
+        <!-- The palm: the fingertip is at the origin. The script sets its scale. -->
+        <g id="palm-shape" fill="#ffffff" stroke="#2e2e2e" stroke-width="20" stroke-linejoin="round" stroke-linecap="round">
+          <path d="M192 305V59A31 31 0 0 1 254 59V135C254 108 320 108 320 145C320 118 385 118 385 165C385 138 445 138 445 190V350C445 440 380 490 300 490C260 490 235 475 210 450L80 320C55 295 75 265 105 270Z" />
+          <path d="M254 135V245M320 150V245M385 170V245" fill="none" />
+        </g>
+      </svg>
+      <a class="finale" href="http://localhost:3000" onclick="sessionStorage.setItem('appVisited', '1')" aria-label="Open CV Builder"><img src="icon.svg" alt="" /><span class="finale-title">CV Builder</span></a>
+    </section>
+    <section class="slide"></section>
+    <section class="slide">
+      <h1>The solution</h1>
+      <p>Text of the third slide</p>
+    </section>
+    <section class="slide" data-app>
+      <a class="logo" href="http://localhost:3000" onclick="sessionStorage.setItem('appVisited', '1')" aria-label="Open CV Builder"><img class="logo" src="icon.svg" alt="CV Builder" /></a>
+    </section>
+    <section class="slide">
+      <h1>End</h1>
+      <p>Thank you</p>
+    </section>
+    <div class="hint">Space: next · Backspace: back</div>
+
+    <script>
+      const APP_URL = "http://localhost:3000";
+      const slides = [...document.querySelectorAll(".slide")];
+      let index = Math.min(Math.max(Number(location.hash.slice(1)) || 0, 0), slides.length - 1);
+
+      function show() {
+        slides.forEach((slide, i) => slide.classList.toggle("active", i === index));
+        history.replaceState(null, "", `#${index}`);
+      }
+
+      // Set when the app was opened from this page. After the demo, Space on a slide that opens the app goes on to the next slide.
+      const VISITED = "appVisited";
+
+      function openApp() {
+        sessionStorage.setItem(VISITED, "1");
+        location.href = APP_URL;
+      }
+
+      const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+      // Ten documents around the first one: [x in vw, y in vh, rotation in degrees], from its centre. Slightly disordered on purpose.
+      const SATELLITES = [
+        [-3, -33, 4], [20, -27, -7], [34, -5, 6], [30, 22, -4], [14, 33, 7],
+        [-9, 32, -6], [-26, 27, 5], [-36, 2, -8], [-31, -22, 6], [-17, -31, -3],
+      ];
+      // The four documents the palm touches, in the order it touches them (indexes into SATELLITES).
+      const SELECTED = [1, 3, 6, 8];
+
+      const intro = document.getElementById("intro");
+      const mainDocument = intro.querySelector(".document.main");
+      const arrowLayer = intro.querySelector(".arrows");
+      const palm = intro.querySelector(".palm");
+      const finale = intro.querySelector(".finale");
+      const satellites = SATELLITES.map(([x, y, rotation]) => {
+        const copy = mainDocument.cloneNode(true);
+        copy.classList.replace("main", "satellite");
+        copy.setAttribute("aria-hidden", "true");
+        copy.style.setProperty("--x", x + "vw");
+        copy.style.setProperty("--y", y + "vh");
+        copy.style.setProperty("--r", rotation + "deg");
+        intro.append(copy);
+        return copy;
+      });
+      const chosen = SELECTED.map((i) => satellites[i]);
+      const others = satellites.filter((element) => !chosen.includes(element));
+
+      const POP_STEP = 130;
+      const POP_TIME = 450;
+      const GROW_TIME = 450;
+      const GROW_STEP = 40;
+      const GAP = 8;
+      const HEAD = 14;
+      const MERGE_TIME = 800;
+      const MERGE_STEP = 120;
+      let arrowsVisible = false;
+
+      const centreOf = (element) => {
+        const box = element.getBoundingClientRect();
+        return { x: box.left + box.width / 2, y: box.top + box.height / 2 };
+      };
+
+      // The point where the line from the centre of a box to a target leaves the box, GAP pixels further out.
+      function edgePoint(box, target) {
+        const cx = box.left + box.width / 2;
+        const cy = box.top + box.height / 2;
+        const dx = target.x - cx;
+        const dy = target.y - cy;
+        const scale = Math.min((box.width / 2 + GAP) / Math.abs(dx || 1e-6), (box.height / 2 + GAP) / Math.abs(dy || 1e-6));
+        return { x: cx + dx * scale, y: cy + dy * scale };
+      }
+
+      // Each arrow bends 2 or 3 times on its way. Bend: [how far along the arrow (0 to 1), how far to the side (a share of the length)].
+      // Chosen once when the arrows start, so they keep their shape when the window is resized.
+      let bends = [];
+
+      function randomBends() {
+        const count = 2 + Math.floor(Math.random() * 2);
+        return Array.from({ length: count }, (_, j) => [
+          (j + 1) / (count + 1) + (Math.random() - 0.5) * 0.08,
+          (Math.random() < 0.5 ? -1 : 1) * (0.1 + Math.random() * 0.25),
+        ]);
+      }
+
+      // The start and the end of the arrow from document i to the middle document.
+      function endpoints(i) {
+        const target = mainDocument.getBoundingClientRect();
+        const box = satellites[i].getBoundingClientRect();
+        return {
+          from: edgePoint(box, centreOf(mainDocument)),
+          to: edgePoint(target, { x: box.left + box.width / 2, y: box.top + box.height / 2 }),
+        };
+      }
+
+      // Every corner of the arrow from document i, from its start to its end.
+      function linePoints(i, bendList) {
+        const { from, to } = endpoints(i);
+        const length = Math.hypot(to.x - from.x, to.y - from.y);
+        const side = { x: -(to.y - from.y) / length, y: (to.x - from.x) / length };
+        return [
+          from,
+          ...bendList.map(([along, offset]) => ({
+            x: from.x + (to.x - from.x) * along + side.x * offset * length,
+            y: from.y + (to.y - from.y) * along + side.y * offset * length,
+          })),
+          to,
+        ];
+      }
+
+      function segmentsCross(a, b, c, d) {
+        const turn = (p, q, r) => Math.sign((q.x - p.x) * (r.y - p.y) - (q.y - p.y) * (r.x - p.x));
+        return turn(a, b, c) !== turn(a, b, d) && turn(c, d, a) !== turn(c, d, b);
+      }
+
+      // How many times the arrows cross each other.
+      function countCrossings(lines) {
+        let crossings = 0;
+        for (let i = 0; i < lines.length; i += 1) {
+          for (let j = i + 1; j < lines.length; j += 1) {
+            for (let a = 0; a < lines[i].length - 1; a += 1) {
+              for (let b = 0; b < lines[j].length - 1; b += 1) {
+                if (segmentsCross(lines[i][a], lines[i][a + 1], lines[j][b], lines[j][b + 1])) crossings += 1;
+              }
+            }
+          }
+        }
+        return crossings;
+      }
+
+      // Tries random shapes until the arrows cross each other here and there (6 to 12 times). Keeps the closest one if none fits.
+      function chooseBends() {
+        let best = null;
+        for (let attempt = 0; attempt < 300; attempt += 1) {
+          const candidate = satellites.map(randomBends);
+          const crossings = countCrossings(candidate.map((list, i) => linePoints(i, list)));
+          if (crossings >= 6 && crossings <= 12) return candidate;
+          const distance = Math.abs(crossings - 9);
+          if (!best || distance < best.distance) best = { candidate, distance };
+        }
+        return best.candidate;
+      }
+
+      // The first part of a bent line, as long as progress (0 to 1) of its full length. Also the direction of its last piece.
+      function partOfLine(points, progress) {
+        const lengths = points.slice(1).map((point, i) => Math.hypot(point.x - points[i].x, point.y - points[i].y));
+        let remaining = lengths.reduce((sum, length) => sum + length, 0) * progress;
+        const part = [points[0]];
+        let angle = 0;
+        for (let i = 0; i < lengths.length && remaining > 0; i += 1) {
+          const share = Math.min(remaining / lengths[i], 1);
+          const end = { x: points[i].x + (points[i + 1].x - points[i].x) * share, y: points[i].y + (points[i + 1].y - points[i].y) * share };
+          angle = Math.atan2(points[i + 1].y - points[i].y, points[i + 1].x - points[i].x);
+          part.push(end);
+          remaining -= lengths[i];
+        }
+        return { part, angle };
+      }
+
+      // Draws every arrow, each one grown to its own progress (0 to 1).
+      function drawArrows(progressOf) {
+        arrowLayer.replaceChildren();
+        satellites.forEach((_, i) => {
+          const progress = progressOf(i);
+          if (progress <= 0) return;
+          const points = linePoints(i, bends[i]);
+          const { part, angle } = partOfLine(points, progress);
+          const tip = part[part.length - 1];
+          const line = document.createElementNS("http://www.w3.org/2000/svg", "polyline");
+          line.setAttribute("points", part.map((point) => point.x + "," + point.y).join(" "));
+          const head = document.createElementNS("http://www.w3.org/2000/svg", "path");
+          head.setAttribute("d", "M0 0L-" + HEAD + " -5L-" + HEAD + " 5Z");
+          head.setAttribute("transform", "translate(" + tip.x + " " + tip.y + ") rotate(" + (angle * 180) / Math.PI + ")");
+          arrowLayer.append(line, head);
+        });
+      }
+
+      // The page may be resized after the arrows are drawn: keep them on the documents.
+      addEventListener("resize", () => arrowsVisible && drawArrows(() => 1));
+
+      // Press 1: the documents pop up.
+      async function popDocuments() {
+        // Random order: Fisher-Yates shuffle.
+        const order = [...satellites];
+        for (let i = order.length - 1; i > 0; i -= 1) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [order[i], order[j]] = [order[j], order[i]];
+        }
+        order.forEach((element, i) => setTimeout(() => element.classList.add("pop"), i * POP_STEP));
+        await wait((satellites.length - 1) * POP_STEP + POP_TIME);
+      }
+
+      // Press 2: the arrows grow.
+      function growArrows() {
+        bends = chooseBends();
+        arrowsVisible = true;
+        return new Promise((resolve) => {
+          const start = performance.now();
+          const frame = (now) => {
+            const elapsed = now - start;
+            drawArrows((i) => Math.min(Math.max((elapsed - i * GROW_STEP) / GROW_TIME, 0), 1));
+            if (elapsed < GROW_TIME + (satellites.length - 1) * GROW_STEP) requestAnimationFrame(frame);
+            else resolve();
+          };
+          requestAnimationFrame(frame);
+        });
+      }
+
+      // Moves the palm so its fingertip is at (x, y).
+      let palmAt = { x: 0, y: 0 };
+      function movePalm(x, y, time) {
+        const move = palm.animate(
+          [{ translate: palmAt.x + "px " + palmAt.y + "px" }, { translate: x + "px " + y + "px" }],
+          { duration: time, easing: "ease-in-out", fill: "forwards" },
+        );
+        palmAt = { x, y };
+        return move.finished;
+      }
+
+      // Press 3: the arrows go away. The palm touches four documents and leaves a dot on each. Then it leaves and the others fade.
+      async function selectDocuments() {
+        arrowsVisible = false;
+        arrowLayer.replaceChildren();
+        palm.querySelector("#palm-shape").setAttribute("transform", "scale(" + innerHeight / 3600 + ") translate(-223 -18)");
+        const first = centreOf(chosen[0]);
+        palmAt = { x: first.x, y: innerHeight + 40 };
+        palm.style.translate = palmAt.x + "px " + palmAt.y + "px";
+        palm.style.display = "block";
+        for (const [i, element] of chosen.entries()) {
+          const target = centreOf(element);
+          await movePalm(target.x, target.y + 60, i === 0 ? 600 : 450);
+          await movePalm(target.x, target.y, 180);
+          element.classList.add("selected");
+          await wait(150);
+        }
+        await movePalm(palmAt.x, innerHeight + 60, 600);
+        palm.style.display = "none";
+        others.forEach((element) => element.classList.add("faded"));
+        await wait(600);
+      }
+
+      // Second part of press 3: the faded documents and the dots go away. The four documents move into the middle one and disappear.
+      // The lines of the middle document become "CV".
+      async function mergeDocuments() {
+        others.forEach((element) => element.classList.add("gone"));
+        chosen.forEach((element) => element.classList.remove("selected"));
+        await wait(600);
+        others.forEach((element) => { element.style.display = "none"; });
+        chosen.forEach((element, i) => {
+          element.style.transitionDelay = i * MERGE_STEP + "ms";
+          element.style.setProperty("--x", "0vw");
+          element.style.setProperty("--y", "0vh");
+          element.style.setProperty("--r", "0deg");
+        });
+        await wait(MERGE_TIME + chosen.length * MERGE_STEP + 100);
+        chosen.forEach((element) => { element.style.display = "none"; });
+        mainDocument.classList.add("lettered");
+        await wait(600);
+      }
+
+      // Press 4: the CV Builder icon appears inside the document and slowly grows past it. Then it is a link.
+      async function revealLogo() {
+        finale.classList.add("show");
+        await wait(1700);
+        finale.classList.add("link");
+        // From now on this slide opens the app, like the logo slide.
+        intro.setAttribute("data-app", "");
+      }
+
+      // Press 3 runs both parts, with a short pause between them so the faded documents can be seen.
+      async function selectAndMerge() {
+        await selectDocuments();
+        await wait(800);
+        await mergeDocuments();
+      }
+
+      const steps = [popDocuments, growArrows, selectAndMerge, revealLogo];
+      let stepIndex = 0;
+      let busy = false;
+
+      async function runStep() {
+        busy = true;
+        await steps[stepIndex++]();
+        busy = false;
+      }
+
+      function next() {
+        // On slide #0 every press runs one step. A press during a step does nothing.
+        if (index === 0 && stepIndex < steps.length) {
+          if (!busy) runStep();
+          return;
+        }
+        const opensApp = slides[index].hasAttribute("data-app");
+        if (opensApp && !sessionStorage.getItem(VISITED)) openApp();
+        else if (index < slides.length - 1) { index += 1; show(); }
+      }
+
+      function back() {
+        if (index > 0) { index -= 1; show(); }
+      }
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key === " " || event.key === "ArrowRight" || event.key === "PageDown") { event.preventDefault(); next(); }
+        else if (event.key === "Backspace" || event.key === "ArrowLeft" || event.key === "PageUp") { event.preventDefault(); back(); }
+      });
+
+      show();
+    </script>
+  </body>
+</html>
