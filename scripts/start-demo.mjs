@@ -33,6 +33,8 @@ const hosts = [
     url: "http://localhost:3000",
     command: "pnpm --filter @cv-builder/frontend start",
   },
+  // The slide show you open first. Its last slide opens the frontend.
+  { name: "slides", url: "http://localhost:5000", command: "node demo/serve.mjs" },
 ];
 
 const width = Math.max(...hosts.map((host) => host.name.length));
